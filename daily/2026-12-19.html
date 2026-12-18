@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-19 · AI 每日前沿</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container">
+    <h1><a href="../index.html" style="color:#fff;text-decoration:none;">AI 每日前沿</a></h1>
+    <p class="sub">每日一篇：新模型发布 · 模型省钱指南 · GitHub / AI 热门项目</p>
+  </div>
+</header>
+
+<main class="container article">
+  <a href="../index.html" style="font-size:13px;color:#2563eb;text-decoration:none;">← 返回首页</a>
+  <h1>2026-12-19 · 每日 AI 前沿</h1>
+  <p class="meta">生成时间：2026-12-19 · 资讯整理自公开网络</p>
+
+  <!-- 一、新模型 -->
+  <section class="block">
+    <h2><span class="badge model">新模型</span> 最近有哪些新模型（大小都算）</h2>
+
+    <div class="item">
+      <h3><a href="https://www.infoq.cn/aibriefs" target="_blank">Meta 发布 Muse Glimmer 1.5：30B 稠密多模态，单卡消费级 GPU 可跑</a></h3>
+      <span class="src">来源：InfoQ / IT时代网 · 2026-12-19</span>
+      <p>Meta 今日发布 Muse Glimmer 1.5：30B 稠密多模态模型，从 Muse Wonder 蒸馏而来，Apache 2.0 开放权重，可在单张消费级 GPU 或 Mac 上本地运行。相比初版新增视频输入，上下文扩到 100 万 token，提供 NVFP4 / INT4 量化权重；官方基准 SWE-Bench Verified 达 76.0%，超过参数量更大的对比模型，并支持长序列工具调用与失败后自主重试。</p>
+      <span class="tag">开源</span><span class="tag">30B</span><span class="tag">端侧可跑</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://news.sulat.com/2026/12/18/mistral-5/" target="_blank">Mistral 5 Nano / Flash 开源预览：Nano 单张 H100 可跑</a></h3>
+      <span class="src">来源：Sulat News / GIGAZINE · 2026-12-18</span>
+      <p>Mistral 与英伟达合作发布 Mistral 5 Nano 与 Flash 两个开放权重预览版，均支持 100 万 token 上下文：Nano 总参 95.2B、激活 6.7B，单张 H100/H200（FP8）即可运行；Flash 总参 422B、激活 24B。Artificial Analysis 智能指数 Flash 40.4、Nano 36，性能接近 Claude Haiku 5.5 一档；权重免费使用（仅托管服务与年营收超 10 亿美元的组织受限）。</p>
+      <span class="tag">开源权重</span><span class="tag">MoE</span><span class="tag">1M 上下文</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://finance.sina.com.cn/tjhz/2026-12-18/doc-inkepnwq6081192.shtml" target="_blank">国产三连：DeepSeek-V4.1-Flash-1214、GLM-5.4、MiniMax-M4 上线</a></h3>
+      <span class="src">来源：新浪财经 · 2026-12-18</span>
+      <p>国家超算互联网 MaaS 特惠活动升级，同步接入三款新热点模型：DeepSeek-V4.1-Flash-1214（新增原生 Computer Use，可后台读屏、点击、输入并连续执行长程任务）、智谱 GLM-5.4（MoE 稀疏架构，面向长程 Agent 与多文件复杂开发优化）、MiniMax-M4。</p>
+      <span class="tag">国产旗舰</span><span class="tag">Computer Use</span><span class="tag">Agent</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://arxiv.org/html/2610.29523v1" target="_blank">Perplexity 开源 pplx-embed-v2-late：0.6B 与 9B 可非对称部署</a></h3>
+      <span class="src">来源：arXiv · 2026-12</span>
+      <p>一对 0.6B / 9B 的多语言多模态 late-interaction 嵌入模型，在文本、图像、视觉文档检索基准上均达同尺寸最优；两者从 18B 教师模型表征蒸馏、共享同一嵌入空间，因此可"大模型建索引 + 小模型低延迟查询"非对称部署，已在 Hugging Face 开源。</p>
+      <span class="tag">嵌入模型</span><span class="tag">检索</span>
+    </div>
+  </section>
+
+  <!-- 二、省钱指南 -->
+  <section class="block">
+    <h2><span class="badge save">省钱</span> 模型怎么用更便宜</h2>
+
+    <div class="item">
+      <h3>国家超算互联网：0.1 元 = 1 亿 Tokens，新老用户都能领（至 12-31）</h3>
+      <span class="src">来源：新浪财经 · 2026-12-18</span>
+      <p>MaaS 特惠升级：即日起至 12 月 31 日，新用户 0.1 元可获 1 亿 Tokens 额度（GLM-5.4、GLM-5.3-Flash、DeepSeek-V4.1-Flash-1017、Qwen3.8 等）；老用户首次参与同样享 0.1 元 1 亿 Tokens（GLM-5.3-Flash）；SCNet 客户端用户每日还可领 3000 万词元，登录即得。Token Plan 最低 27 元/月调用全量热点模型，DeepSeek 系列套餐内低于 5 折，Auto 模型每晚 21:00 至次日 9:00 免费。</p>
+    </div>
+
+    <div class="item">
+      <h3>Mistral 5 Flash 仅 $0.21/$0.60，Nano 再减半</h3>
+      <span class="src">来源：Sulat News · 2026-12-18</span>
+      <p>Mistral 5 Flash 的 API 价为每百万 token 输入 $0.21、输出 $0.60；Nano 直接砍半（输入 $0.105、输出 $0.30）。这几乎是把"接近 Haiku 5.5 水平"的能力打到十分之一价位，批量任务与低延迟场景的性价比新选项。</p>
+    </div>
+
+    <div class="item">
+      <h3>年末倒计时：Gemini 3.8 Flash 明年起价格翻倍</h3>
+      <span class="src">来源：Google AI 官方价格页 · 2026-12</span>
+      <p>Gemini Developer API 现价（至 2026-12-31）输入 $0.75 / 输出 $3.75 / 上下文缓存 $0.075（每百万 token）；2027 年 1 月 1 日起全部翻倍为 $1.50 / $7.50 / $0.15，缓存存储也从 $0.50 涨到 $1.00 每百万 token/小时——想省钱就趁这个月把长任务跑完。</p>
+    </div>
+
+    <div class="item">
+      <h3>腾讯 TokenHub：所有语言模型送 100 万 Tokens，有效期 1 年</h3>
+      <span class="src">来源：腾讯云文档 · 2026-12</span>
+      <p>每个主账号一次免费体验额度：所有语言模型各送 100 万 Tokens、有效期 1 年（活动至 12-31）；另外混元生 3D Hy3D 3.6 送 500 积分、生视频 50 积分。Hy4 推理费另按 5 折结算至 12-31 23:59。</p>
+    </div>
+
+    <div class="item">
+      <h3>长期免费：GLM 4.5 Flash 在 Z.ai 完全免费、ChatGPT Pro 用户月领最高 $500 API 额度</h3>
+      <span class="src">来源：LiteLLM / OpenAI Developers · 2026-12</span>
+      <p>GLM 4.5 Flash 在 Z.ai 免费（128K 上下文、最大输出 32K，截至 12-18 核实）；此外符合条件的 ChatGPT Pro 与 Business 订阅用户，每月可领最高 500 美元 API 额度，用于构建应用与 Agent（Pro 相当于把订阅费原额返成 API 额度）。</p>
+    </div>
+  </section>
+
+  <!-- 三、GitHub 热门 -->
+  <section class="block">
+    <h2><span class="badge repo">GitHub</span> GitHub 与 AI 热门项目</h2>
+
+    <div class="item">
+      <h3><a href="https://m.weibo.cn/detail/5377618065231750" target="_blank">12-18 热榜前三全破千星：skills / claude-code-best-practice / openai-plugins</a></h3>
+      <span class="src">来源：GitHub Trending 日报 · 2026-12-18</span>
+      <p>① mattpocock/skills（+1,242，登顶）：给真工程师的技能集，直接来自作者自己的 .agents 目录；② shanraisshan/claude-code-best-practice（+1,179）：从"氛围编程"到智能体工程；③ openai/plugins（+1,117）：OpenAI 官方插件集。第 4 名新面孔 Leonxlnx/cinetic（+812）用代码做电影级发布片，让编码智能体当导演。</p>
+      <span class="tag">热榜前三</span><span class="tag">Agent Skills</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://ossradar.net/trending/ai-repos-this-week" target="_blank">周榜：freefall（+29k）登顶，Orca（+19k）紧随</a></h3>
+      <span class="src">来源：OSS Radar · 2026-12-18</span>
+      <p>本周 AI 仓库星标增速榜：walidboulanouar/freefall（+29k）是"OpenAI Skydive"的头号开源替代——macOS 上的语音 + 屏幕 agent，说一句它就点，兼容任何模型；stablyai/orca（+17,689）多智能体并行编排（桌面/移动/远程运行时，总星 193k）；ccch1mneyyy/dsh-Go（+17k）是 DeepSeek Harness 的安卓客户端。前三名一周内合计约 6.5 万星。</p>
+      <span class="tag">周榜第一</span><span class="tag">语音 Agent</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://gh.ai225.com/weekly/2026-12-18" target="_blank">context-mode：让工具输出不进上下文，最多省 99% 字节</a></h3>
+      <span class="src">来源：AI225 周榜 · 2026-12-18</span>
+      <p>免费本地插件，把工具输出挡在编码智能体的上下文窗口之外，配沙箱与 SQLite FTS5 全文检索按需取用，文档称上下文字节最多减少 99%——既省钱又缓解上下文膨胀。</p>
+      <span class="tag">省钱</span><span class="tag">上下文优化</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://gh.ai225.com/weekly/2026-12-18" target="_blank">Decepticon：19k 星的红队自主入侵智能体</a></h3>
+      <span class="src">来源：AI225 周榜 · 2026-12-18</span>
+      <p>面向授权红队行动的自主攻击智能体（19,191 星、周增 3,252）：按侦察、利用、提权、横向移动、C2 阶段执行攻击链，16 个按杀伤链阶段组织的专业智能体，可在 Kali 沙箱中运行命令——务必只在明确授权环境使用。</p>
+      <span class="tag">安全</span><span class="tag">红队</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://startupcorners.com/digest/devtools-digest-2026-12-18" target="_blank">其余看点：openai 插件、gemini-skills、vllm-ascend、trueforge</a></h3>
+      <span class="src">来源：StartupCorners / GitHub Trending · 2026-12-18</span>
+      <p>google-gemini/gemini-skills（+711，Gemini API 与智能体交互的官方技能集）、vllm-project/vllm-ascend（+136，vLLM 昇腾适配）、truefoundry/trueforge（开源 agent harness 运行时）、cloudflare/cloudflare-os（Workers 上的 agent 工作区）都在榜——"给 Agent 装技能 + 给它一个运行时"是当下最集中的方向。</p>
+      <span class="tag">官方技能</span><span class="tag">推理基建</span>
+    </div>
+  </section>
+
+  <p style="font-size:12px;color:#6b7280;margin-top:26px;">说明：内容基于公开网络资讯整理，仅作信息汇总，不构成任何使用建议；价格与额度以各厂商官方实时页面为准。</p>
+</main>
+
+<footer class="container">
+  <p>由豆包定时任务自动生成 · 内容基于公开网络资讯整理，仅供学习参考</p>
+</footer>
+</body>
+</html>
