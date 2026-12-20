@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-21 · AI 每日前沿</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container">
+    <h1><a href="../index.html" style="color:#fff;text-decoration:none;">AI 每日前沿</a></h1>
+    <p class="sub">每日一篇：新模型发布 · 模型省钱指南 · GitHub / AI 热门项目</p>
+  </div>
+</header>
+
+<main class="container article">
+  <a href="../index.html" style="font-size:13px;color:#2563eb;text-decoration:none;">← 返回首页</a>
+  <h1>2026-12-21 · 每日 AI 前沿</h1>
+  <p class="meta">生成时间：2026-12-21 · 资讯整理自公开网络</p>
+
+  <!-- 一、新模型 -->
+  <section class="block">
+    <h2><span class="badge model">新模型</span> 最近有哪些新模型（大小都算）</h2>
+
+    <div class="item">
+      <h3><a href="https://m.huxiu.com/ainews/17079.html" target="_blank">OpenAI GPT-Live-1.2：边说边听边看，全双工视频进 ChatGPT 与 API</a></h3>
+      <span class="src">来源：虎嗅 / OpenAI 官方 · 2026-12-18 发布，12-20 起国内集中报道</span>
+      <p>GPT-Live-1.2 把 GPT-Live-1 的全双工音频架构扩展到视频：同一场对话里持续处理摄像头或共享屏幕画面，同时决定何时自己开口、何时把复杂推理交给前沿模型。它已成为 Plus / Pro / Business / Enterprise 用户在 ChatGPT、Codex 与 dot 里的默认语音模型，Free 和 Go 用户使用音画能力受限的 GPT-Live-1.2 Quip。iOS/Android 可直接开实时视频和共享屏幕；新增 15 种音色含普通话、埃及阿拉伯语等，聊天端共 41 种、11 种语言。开发者可通过 API 使用，含全双工视频，API 音色增至 40 种，按会话时长与后端模型/工具分别计费。</p>
+      <span class="tag">实时语音</span><span class="tag">全双工视频</span><span class="tag">API 已开放</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.163.com/dy/article/LEGMJLV605198NMR.html" target="_blank">Google Gemini Helium：智能追平 Claude Opus 5.5，单任务成本只要三成</a></h3>
+      <span class="src">来源：网易科技 / 36氪 / MIT 科技评论 · 2026-12-18</span>
+      <p>接替 Gemini 4 Hydrogen，定价完全不变（输入 $1.50 / 输出 $7.50 每百万 token，缓存输入 95% 折扣，100 万上下文）。关键在 token 效率：默认思考档就能达到上代最高档的智能水平，输出 token 少 40% 以上。AA Intelligence Index v5.1 上 xhigh 档 55 分，与 Claude Opus 5.5 持平、高于 GPT-6.2 Sol 的 54；单任务 $3.80 vs Opus 的 $11.99。Terminal-Bench 4.1 拿到 62%（Opus 5.5 为 59%），AA-Briefcase 演示文稿类 1,884 分登顶。已上线 Gemini API、AI Studio、Antigravity 与 Gemini App。注意：幻觉率从 8% 升到 18%，档位越低越高，重要事实仍需核对。</p>
+      <span class="tag">旗舰</span><span class="tag">token 效率</span><span class="tag">已全面上线</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://gmt8press.com/flash/detail/1662857" target="_blank">NVIDIA 首个开放权重决策模型 Nemotron 3.5 Decision：8B，只干"选一个"</a></h3>
+      <span class="src">来源：GMT EIGHT · 2026-12-21</span>
+      <p>NVIDIA 发布 Nemotron 3.5 Decision，8B 参数、开放权重，定位是给 Agent 做"结构化决策"——在用户给定的一组选项里挑最优解，输出选择与概率，用于文本分类、路由打分这类高频小任务。相比把整段上下文丢给大模型判断，用 8B 决策模型做前置分流是当下最主流的降本结构；NVIDIA 同时在 NIM 上给了免费 endpoint。</p>
+      <span class="tag">小模型</span><span class="tag">开放权重</span><span class="tag">Agent 路由</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://pasqualepillitteri.it/en/news/43613/perplexity-hydra-1-flash-modello-open-mit-en" target="_blank">Perplexity Hydra 1 Flash：321B MoE、MIT 许可，专为"一群 agent 共享同一套权重"设计</a></h3>
+      <span class="src">来源：Pasquale Pillitteri / Hugging Face · 2026-12-15 发布，12-17 起技术圈扩散</span>
+      <p>321B 总参、288 专家中激活 8 个，从智谱 GLM-5.3-Flash 出发、纯强化学习训练，MIT 许可可在 Hugging Face 下载，配套的 agent 系统用 Rust 写成、Apache 2.0。它的思路很特别：不是一个模型服务多个用户，而是同一套权重复制成多个副本互相通信、分工搜索，命令行一条 <code>hydra chat --model perplexity/hydra-1-flash --peers 4</code> 就起四个 agent。上下文 1,048,576 token，FP8 权重约 328GB。</p>
+      <span class="tag">开源 MIT</span><span class="tag">321B MoE</span><span class="tag">多副本协作</span>
+    </div>
+  </section>
+
+  <!-- 二、省钱指南 -->
+  <section class="block">
+    <h2><span class="badge save">省钱</span> 模型怎么用更便宜</h2>
+
+    <div class="item">
+      <h3><a href="https://eu.36kr.com/zh/p/4118320609660928" target="_blank">价格没降，账单降了 68%：Helium 的成本账该怎么算</a></h3>
+      <span class="src">来源：36氪 / Artificial Analysis · 2026-12-19</span>
+      <p>Gemini Helium 单价与上代一模一样，但"完成同一件事"便宜得多：同为 50 分智能，Hydrogen 每任务 $3.61、Helium $2.28，降 37%；对 Opus 5.5 则是 $3.80 vs $11.99，只要 32%。编程场景 medium 档预估成本降 20–30%，xhigh 档部分任务速度翻倍；内部实测重复读文件少 54%、开发者回滚编辑少 40%。套餐侧还有一个数字：SemiAnalysis 估算 200 美元/月的 Google AI Ultra 所附 Helium 额度折合 API 价值约 10,416 美元、约 72 亿 token。给高频 agent 调用做主力模型，这是当前最省的一档旗舰。</p>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://pasqualepillitteri.it/en/news/43613/perplexity-hydra-1-flash-modello-open-mit-en" target="_blank">Hydra 1 Flash 的隐藏成本：搜索单独计费，能占六成</a></h3>
+      <span class="src">来源：Perplexity 技术报告解读 · 2026-12-17</span>
+      <p>API 报价看着便宜：输入 $0.15、输出 $0.50、缓存 $0.03 每百万 token，比很多中端模型低一个量级；MIT 权重还能自托管，彻底绕开按量计费。但报告里写明：搜索与网页读取单独计费，即使低 effort 档也约占六成花费。省钱用法是"自托管权重 + 自己接搜索"，或者只用它做无检索的推理；纯 API 跑网页研究，账单并不会低。</p>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.infoq.cn/aibriefs" target="_blank">NVIDIA NIM 上的免费 endpoint：Nemotron 3.5 全家都能白嫖试</a></h3>
+      <span class="src">来源：NVIDIA build.nvidia.com / InfoQ · 2026-12-21</span>
+      <p>NIM 模型库里一批 Nemotron 3.5 模型标着 Free Endpoint：Decision 8B（结构化决策）、Bolt E4B（轻量推理与工具调用）、Super VL 120B-A12B（早期访问的多模态推理）。另外 Kimi K3.1 Pro（3T 级、100 万上下文、开放权重）也提供免费 endpoint 与可下载权重。做选型评测或低频调用，先用免费额度跑通再接自建，是最省的做法。</p>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.infoq.cn/aibriefs" target="_blank">Antigravity 远程代理向免费 / Plus / Pro 试用用户开放</a></h3>
+      <span class="src">来源：InfoQ · 2026-12-21</span>
+      <p>Google Antigravity 的远程代理能力开始向免费、Plus 与 Pro 试用用户开放——意味着不必先买最高档订阅，也能把"云端跑长任务、本地只出指令"这条链路试一遍。配合 Helium 已原生接入 Antigravity 编排层（当高频执行模型，规划交给 Neon / Carbon），是一套低成本的多智能体组合。</p>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.infoq.cn/aibriefs" target="_blank">斯坦福两门课免费：CS336 从零造 LLM，CS329Z Agent 工程课件与录像公开</a></h3>
+      <span class="src">来源：InfoQ · 2026-12-21</span>
+      <p>CS336《Language Modelling from Scratch》由 Percy Liang 与 Tatsu Hashimoto 讲授，动手从零构建一个大语言模型；CS329Z《AI Agent 工程》已结课，课件与录像全部公开，含 Claude Code、SWE-agent、OpenHands 的构建方式以及 MCP、GRPO 与评测设计。想省掉"买课 + 踩坑"的成本，这两门是目前最实在的免费资源。</p>
+    </div>
+  </section>
+
+  <!-- 三、GitHub 热门 -->
+  <section class="block">
+    <h2><span class="badge repo">GitHub</span> GitHub 与 AI 热门项目</h2>
+
+    <div class="item">
+      <h3><a href="https://meetnewai.com/github-ai" target="_blank">本周 AI 增星前三：orca +18,263、dsh-Go +14,830、sculta +10,689</a></h3>
+      <span class="src">来源：MeetNewAI（12-13 至 12-20 快照）· 2026-12-20</span>
+      <p>stablyai/orca 总星已到 197,499，仍是"一个人带一支 agent 团队"方向的第一选择；ccch1mneyyy/dsh-Go（66,234 星）把 DeepSeek Harness 搬到安卓；wrong-nebula/sculta（33,435 星）那套 1.2MB 纯 Rust 3D 建模引擎还在持续吸星。这三个项目分别对应编排、移动端、专业工具三条线，也基本代表了当下 AI 开源的三类刚需。</p>
+      <span class="tag">周榜前三</span><span class="tag">Agent 编排</span><span class="tag">3D 工具</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://ossradar.net/trending/ai-repos-this-week" target="_blank">freefall 一周 +36k 登顶：Skydive 的开源替代，说一句它就点</a></h3>
+      <span class="src">来源：OSS Radar · 2026-12-20</span>
+      <p>walidboulanouar/freefall 是 OpenAI Skydive 的头号开源替代：macOS 上的语音 + 屏幕 agent，用语音指挥它点击操作，兼容任意模型后端，一周涨 3.6 万星。同一个赛道还有跨平台的 opensky（6.5k 星）和 10–14MB 的 Rust 版本 DeskDive——"语音操作电脑"这一层正在被快速开源化，本周 AI 前十合计约 13 万星。</p>
+      <span class="tag">语音 Agent</span><span class="tag">周榜第一</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.infoq.cn/aibriefs" target="_blank">"MIT + NO CLAUDE" 许可证：开源社区开始用协议封禁 Anthropic</a></h3>
+      <span class="src">来源：InfoQ / 华尔街见闻 · 2026-12-21</span>
+      <p>Anthropic 宣布自下一代 Opus 起封锁预训练全链条的 AI 研究用途（数据、分词器、架构、优化器、扩展），并推迟下一次重大预训练至少六周。反应来得很快：杨立昆等人在社媒发起 #DeClaude，数百用户取消订阅，开源社区则推出 "MIT + NO CLAUDE" 排他许可——代码依旧 MIT，但禁止 Anthropic 及其模型使用，并开始从代码库层面封禁。这是第一次有规模地把"许可证"当成对模型厂商的反制工具，值得盯着看它会不会变成模板。</p>
+      <span class="tag">许可证</span><span class="tag">生态反制</span><span class="tag">#DeClaude</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://ossradar.net/trending/ai-repos-this-week" target="_blank">dsh-our-free-model：本地路由网关，把 170+ 家模型额度接给本机 agent</a></h3>
+      <span class="src">来源：OSS Radar · 2026-12-20</span>
+      <p>Ebony-Vinyl/dsh-our-free-model 的做法是"复用各家客户端登录态"：在本机起一个 AI 路由网关，把 170+ 家模型的额度统一成 OpenAI 兼容接口，让本地 agent 直接调用 kimi k3.1 pro、deepseek v4.1 flash 等前沿模型。同类项目本周热度都不低——把已有订阅的额度榨干，是开发者现在最直接的省钱路径，但要注意各家条款对"转接"的限制。</p>
+      <span class="tag">省钱</span><span class="tag">本地网关</span><span class="tag">额度复用</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://zicq.com/en/rankings/github" target="_blank">总榜仍在涨：rea 504.8k、openclaw 396.5k、superpowers 340.9k</a></h3>
+      <span class="src">来源：ZICQ 12 月榜 · 2026-12-20</span>
+      <p>morluto/rea（逆向工程一切，504.8k 星）继续霸榜，openclaw/openclaw（跨平台"真能做事"的 agent，396.5k）、obra/superpowers（agent 技能框架，340.9k）、affaan-m/ECC（harness 性能优化，325.1k）紧随；firecrawl（222k）仍是 agent 联网的默认底座。同期 anomalyco/opencode 以 Rust 重写、单周 +1,830 排进前 40，说明"agent 本体"比"agent 包装"更耐涨。</p>
+      <span class="tag">总榜</span><span class="tag">Agent 基建</span>
+    </div>
+  </section>
+
+  <p style="font-size:12px;color:#6b7280;margin-top:26px;">说明：内容基于公开网络资讯整理，仅作信息汇总，不构成任何使用建议；价格与额度以各厂商官方实时页面为准。</p>
+</main>
+
+<footer class="container">
+  <p>由豆包定时任务自动生成 · 内容基于公开网络资讯整理，仅供学习参考</p>
+</footer>
+</body>
+</html>
