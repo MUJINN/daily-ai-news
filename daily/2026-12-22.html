@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-22 · AI 每日前沿</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container">
+    <h1><a href="../index.html" style="color:#fff;text-decoration:none;">AI 每日前沿</a></h1>
+    <p class="sub">每日一篇：新模型发布 · 模型省钱指南 · GitHub / AI 热门项目</p>
+  </div>
+</header>
+
+<main class="container article">
+  <a href="../index.html" style="font-size:13px;color:#2563eb;text-decoration:none;">← 返回首页</a>
+  <h1>2026-12-22 · 每日 AI 前沿</h1>
+  <p class="meta">生成时间：2026-12-22 · 资讯整理自公开网络</p>
+
+  <!-- 一、新模型 -->
+  <section class="block">
+    <h2><span class="badge model">新模型</span> 最近有哪些新模型（大小都算）</h2>
+
+    <div class="item">
+      <h3><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank">Claude Opus 5.6 / Sonnet 5.6 双发：编程反超 GPT-6.3 Astra，价格一分不涨</a></h3>
+      <span class="src">来源：Anthropic 官方 / 新浪科技·爱范儿 / ITmedia · 美东 2026-12-21 发布，北京时间 12-22 凌晨</span>
+      <p>憋了三个月，Anthropic 一次放出两款。Opus 5.6 在真实软件工程基准 FrontierCode 2.0 上拿到 57.6%，比 Opus 5.5 提升超 10 个百分点；次旗舰 Sonnet 5.6 在该项上甚至超过 OpenAI 十天前发布的 GPT-6.3 Astra。AA 综合智能指数 v5.1 分别为 65 分与 59 分。提升重点除了代码，还有视觉与空间感知——构建仿真与可视化、读密集图表、做 3D 模型、自己生成图与视频都明显更强，并催生了新产物类型 Claude 3D Builds。定价完全不变（Opus $4/$20、Sonnet $2/$10 每百万 token），已在 Claude 应用、Claude Code、API 及 AWS / Google Cloud / Microsoft Foundry 上线。两款模型改为"思考始终开启"，只能调推理强度、不能关闭。</p>
+      <span class="tag">旗舰</span><span class="tag">次旗舰</span><span class="tag">加量不加价</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.cnbc.com/amp/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html" target="_blank">OpenAI 推 Voyager 计划，首款模型 GPT-Ada：会设计芯片，两天写完一个 JS 引擎</a></h3>
+      <span class="src">来源：CNBC / Sulat AI &amp; Tech News / 凤凰网科技 · 美东 2026-12-21</span>
+      <p>Voyager 是面向少数企业与研究机构的"前沿能力早接触"计划，按使用场景授权，首个模型 GPT-Ada 并不对普通 ChatGPT 用户开放。它能按文字规格生成 64 位 RISC-V 处理器核心设计——在最高推理档下，90% 的设计核心同时满足 OpenAI 三项验收标准，通过设计平均达到参考核心约 5 倍的预估吞吐；机器人侧能完成从 3D 打印机里取花瓶这类陌生任务，实验室真机与仿真均超前代。OpenAI 一位工程师用 GPT-Ada 代理两天造出 JavaScript 引擎 jillclimb（安全 Rust，Apache 2.0 开源）。GitHub 已把它放进 Copilot 私测，AMD、Epic Games、Shopify、Higgsfield 等是首批合作方。</p>
+      <span class="tag">内部前沿模型</span><span class="tag">芯片设计</span><span class="tag">限量开放</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://neurohive.io/en/news/nemotron-labs-cascade-3-nvidia-open-coding-model/" target="_blank">NVIDIA 开源 Cascade-3-30B-A3B：3B 激活，笔记本 CPU 也有 45 tokens/s</a></h3>
+      <span class="src">来源：Neurohive / NVIDIA Nemotron-Labs · 2026-12-20</span>
+      <p>Nemotron-Labs 放出面向 agentic coding 的开放权重模型 Cascade-3-30B-A3B：总参 30B、每 token 只激活约 3B，量化后在一台 48GB 内存笔记本的纯 CPU 上也能跑到约 45 tokens/s。SWE-bench Verified 75.7（上一代 Cascade 2 只有 50.2），NL2Repo 从空文件夹按规格从零写出可安装 Python 库得 55.6，CyberGym 漏洞 PoC 复现 74.5。权重在 Hugging Face 以 OpenMDW 1.1 许可发布，允许免费任意使用，包括商用。</p>
+      <span class="tag">开源</span><span class="tag">30B MoE</span><span class="tag">端侧可跑</span>
+    </div>
+  </section>
+
+  <!-- 二、省钱指南 -->
+  <section class="block">
+    <h2><span class="badge save">省钱</span> 模型怎么用更便宜</h2>
+
+    <div class="item">
+      <h3><a href="https://shiftdelete.net/en/claude-opus-5-6-sonnet-5-6-launch-pricing-benchmarks" target="_blank">Claude 圣诞档：付费档额度翻倍到 1 月 3 日，外加一次免费重置（12/24 前用掉）</a></h3>
+      <span class="src">来源：ShiftDelete / Anthropic 官方公告 / Kingofgeek · 2026-12-21</span>
+      <p>符合条件的 Pro、Max、Ultra、Team 及按席位企业版，从 12 月 21 日到 2027 年 1 月 3 日 16:00 PT，5 小时与每周上限的消耗按一半计算，等于额度翻倍；12 月 21 日 10:00 PT 前创建、且已在该档位的账号还会自动获得一次额度重置，须在 12 月 24 日 23:59 PT 前用完（北京时间 12 月 25 日下午）。免费档和 API 不参与。两个提醒：Sonnet 5.6 虽单价不变，但在 Claude Code 默认设置下会加载更多工具，实际成本比 5.5 高约 10%，Anthropic 官方的建议是调低推理强度——即便如此仍优于 Sonnet 5.5；Opus 5.6 的 Fast 模式是价格翻倍换最高 2.5 倍速度（$8/$40），只在赶时间时开。</p>
+      <span class="tag">额度翻倍</span><span class="tag">免费重置</span><span class="tag">成本陷阱</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://inferencehub.org/best/free-llm-apis" target="_blank">12 月免费 API 池盘点：OpenRouter 11 个、OpenCode Zen 12 个免费模型怎么挑</a></h3>
+      <span class="src">来源：Inference Hub（更新至 2026-12-19）/ 聚模合 / Vaaya · 2026-12</span>
+      <p>OpenRouter 的 <code>:free</code> 模型现有 11 个（Nemotron 3 Ultra、Nemotron 3.5 Super VL / Lightning、Gemma 4 26B / 31B、Flint 1.1、LFM3-1.7B、智谱 GLM 5.3 百万上下文等），限额 20 次/分钟、每天 50 次，累计充值满 $10 后升到每天 1,000 次，邮箱注册即可、不绑卡。OpenCode Zen 另有 12 个免费档模型（Big Pickle、DeepSeek V4.1 Flash Free、MiMo-V2.6-Flash Free、Nemotron 3.5 Lightning Free 等）。注意两条变化：百度 ERNIE 5.5 Flash Preview 已转付费移出免费名单，Dots3-Note Preview 于 11 月 25 日再次下线。批量小任务优先走免费档，把贵模型留给需要长思考的环节，是最稳的省法。</p>
+      <span class="tag">免费额度</span><span class="tag">零成本起步</span><span class="tag">限额 50/天</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://agentdeals.dev/llm-api-pricing" target="_blank">NVIDIA NIM 免费 endpoint 仍开着，但 gpt-oss 已被清出免费名单</a></h3>
+      <span class="src">来源：AgentDeals LLM API Pricing（2026-11-30 更新）/ build.nvidia.com · 2026-12</span>
+      <p>build.nvidia.com 上标着 Free Endpoint 的模型仍可零成本调用，包括 GLM 5.3 Flash、MiniMax M3.1 Flash、Step 5 Preview、Poolside Laguna XS 2.1、Mistral Large 4（1T-A52B）、Nemotron 3 Ultra，以及 Nemotron 3.5 Decision 这类小模型，限额最高约 40 次/分钟，人多时会限流。两个坑：一是 openai/gpt-oss-20b 已于 11 月 18 日下线、gpt-oss-120b 更早，DeepSeek V4.1 Flash 也已于 11 月 16 日退役，老教程里的 model id 现在会直接报错；二是 Trial Terms 只允许测试与评估，不能上生产，且 NVIDIA 明确可拿你的内容改进模型——别往里灌敏感数据。</p>
+      <span class="tag">免费 endpoint</span><span class="tag">试用条款</span><span class="tag">已下线提醒</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://aicoreupdates.com/article/scaledown-review-five-free-ai-task-models-0-05-catch" target="_blank">ScaleDown：五个单任务模型 12 月免费不限量，之后 $0.05/百万输入、输出免费</a></h3>
+      <span class="src">来源：AI Core Updates / ScaleDown 官网 · 2026-12-15 起至 12-31</span>
+      <p>这家纽约创业公司拿了 Menlo Ventures 领投的 500 万美元 pre-seed，把五个"约束解码"单任务模型（分类、抽取、摘要、Toolcall 等）在自己的 API 上做成 12 月全月免费不限量，官网另送 5,000 万免费 token、不需信用卡。2027 年 1 月 1 日起标价 $0.05 每百万输入 token、输出不计费，百万上下文、无阶梯。适合把生产里大量"其实不需要大模型"的调用切过去；但要注意它是两人团队，官方"便宜 467 倍"的说法缺基准，Toolcall 的延迟需要自己压测再上量。</p>
+      <span class="tag">限时免费</span><span class="tag">低价替代</span><span class="tag">单任务模型</span>
+    </div>
+  </section>
+
+  <!-- 三、GitHub 热门 -->
+  <section class="block">
+    <h2><span class="badge repo">GitHub 热门</span> AI 相关开源项目在涨什么</h2>
+
+    <div class="item">
+      <h3><a href="https://syusodo.co.jp/tech-blog/articles/github-trending-2026-w52" target="_blank">BitterSecurity/Decepticon：一周 +9,491 星登顶，16 个 agent 按杀伤链自动打靶</a></h3>
+      <span class="src">来源：秋霜堂 GitHub Trending 第 52 周榜 / AI225 周榜 · 2026-12-21</span>
+      <p>红队视角的自主渗透代理，当前 21,180 星、3,563 fork，Apache-2.0。它按杀伤链阶段拆成 16 个专业 agent 分工：侦察、漏洞利用、提权、横向移动、C2，命令跑在持久 tmux 会话和独立的 Kali 沙箱里，工具与目标处于同一隔离网络；带模型供应商回退配置，并公开了基于 XBOW 验证基准的成绩。只提供终端 CLI 与 Docker Compose 栈（Rust 运行时为可选源码预览），需要 Docker/Docker Compose，支持 macOS/Linux/Windows。作者在免责声明里明确：别用于没有书面授权的系统。</p>
+      <span class="tag">红队</span><span class="tag">周榜第一</span><span class="tag">Apache-2.0</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://gh.ai225.com/weekly/2026-12-21" target="_blank">Leonxlnx/cinetic：让编程 agent 直接拍产品发布片，一周 +4,287 星</a></h3>
+      <span class="src">来源：AI225 周榜 / 秋霜堂周榜 · 2026-12-21</span>
+      <p>TypeScript，7,111 星、465 fork，MIT。本质是一套"动效设计技能"：你给发布、功能演示或说明视频的简报，agent 借助 Cinetic Studio 写脚本、做动画、按音乐剪辑并检查导出，最后留下成片和可继续修改的源工程，默认 1920×1080 60fps。有 Claude Code 与 Codex CLI 官方插件，其他 agent 可单独装 skill；本地渲染需要 Python 3.10+ 与 FFmpeg。素材（音乐等）另有独立许可，商用前要确认署名要求。</p>
+      <span class="tag">Agent Skill</span><span class="tag">视频生成</span><span class="tag">MIT</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://ai-frontier.auto-link.com.cn/github?since=daily" target="_blank">NVIDIA/garak 冲进日榜：把"LLM 漏洞扫描"做成一条命令</a></h3>
+      <span class="src">来源：AI 前沿 GitHub 热榜（日榜）/ HotRepo · 2026-12-22</span>
+      <p>今日 +647 星、总 1.2 万、1,801 fork，新上榜即到第 7。它是面向 LLM 及其应用的命令行漏洞扫描器：用一组探针去撞越狱、提示注入、数据泄露、毒性输出等失效行为，输出可直接进 CI 的报告。随着 agent 开始接工具、读文件、连外网，"上线前扫一遍"正在变成和单元测试同级的动作，这也是它这两天突然被翻出来的原因。</p>
+      <span class="tag">AI 安全</span><span class="tag">日榜新上榜</span><span class="tag">CI 集成</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://hotrepo.ai/zh" target="_blank">fastrepl/anarlog：本地优先的 AI 会议记事本，Granola 的开源替代</a></h3>
+      <span class="src">来源：HotRepo 日榜 / AI 前沿热榜 · 2026-12-22</span>
+      <p>今日 +791 星、总 1.2 万、960 fork，Rust + GPUI 原生实现。特点是"不派机器人进会议"：直接录设备音频，笔记全部落在本地 SQLite，模型走 BYOK，你自己填 key，不上传云端。在会议 AI 普遍要拉一个 bot 进会议室的当下，这个本地优先路线对隐私敏感团队很有吸引力，也顺带把"会议记录"这块的订阅费省了。</p>
+      <span class="tag">本地优先</span><span class="tag">BYOK</span><span class="tag">Rust</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://ossradar.net/trending/ai-repos-this-week" target="_blank">周榜大盘：hermes-agent 27.4 万星，openai/plugins 一周 1.24 万</a></h3>
+      <span class="src">来源：OSS Radar / AI225 周榜 / MeetNewAI · 2026-12-21</span>
+      <p>NousResearch/hermes-agent 已到 274,887 星，主打"与你一起成长的 agent"：记住偏好、检索历史会话、把复杂任务沉淀成可复用技能，支持定时自动化、子代理并行，以及本地 / Docker / SSH / Modal / Daytona 多种运行后端，换模型供应商不用改代码。openai/plugins 12,441 星，是一组 Codex 插件示例（Figma、Notion、Expo、Netlify、Google Slides 等），核心是 <code>.codex-plugin/plugin.json</code> 清单加 skills/agents/hooks。同期 anthropics/skills 一周 +2,366、罪案狩猎向 Claude-BugHunter 一周 +1,687——"技能包"仍是这轮涨星最猛的一类。</p>
+      <span class="tag">周榜</span><span class="tag">Agent 框架</span><span class="tag">技能生态</span>
+    </div>
+  </section>
+
+  <p style="font-size:12px;color:#6b7280;margin-top:26px;">说明：内容基于公开网络资讯整理，仅作信息汇总，不构成任何使用建议；价格与额度以各厂商官方实时页面为准。</p>
+</main>
+
+<footer class="container">
+  <p>由豆包定时任务自动生成 · 内容基于公开网络资讯整理，仅供学习参考</p>
+</footer>
+</body>
+</html>
