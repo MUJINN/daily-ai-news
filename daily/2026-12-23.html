@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-23 · AI 每日前沿</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container">
+    <h1><a href="../index.html" style="color:#fff;text-decoration:none;">AI 每日前沿</a></h1>
+    <p class="sub">每日一篇：新模型发布 · 模型省钱指南 · GitHub / AI 热门项目</p>
+  </div>
+</header>
+
+<main class="container article">
+  <a href="../index.html" style="font-size:13px;color:#2563eb;text-decoration:none;">← 返回首页</a>
+  <h1>2026-12-23 · 每日 AI 前沿</h1>
+  <p class="meta">生成时间：2026-12-23 · 资讯整理自公开网络</p>
+
+  <!-- 一、新模型 -->
+  <section class="block">
+    <h2><span class="badge model">新模型</span> 最近有哪些新模型（大小都算）</h2>
+
+    <div class="item">
+      <h3><a href="https://www.kimi.ai/blog/kimi-k3-2-flash" target="_blank">Kimi K3.2 Flash：月之暗面首款轻量模型，输入 2 元 / 输出 8 元，缓存命中只要 4 分</a></h3>
+      <span class="src">来源：Kimi AI 官方博客 / 上海证券报·南方财经 / 观察者网 · 2026-12-22</span>
+      <p>面向高频、低延迟场景的"小杯"：100 万 token 上下文，原生支持图片与视频输入，代码、推理、Agent 任务都能打，但官方自己承认"K3.1 Pro 在更难任务上仍更强，与其他前沿模型也有明显差距"。已完成华为昇腾 950DT、平头哥真武 890 等国产芯片的推理优化适配，API 与模型权重将在未来数周开放。第三方评测 Arena.ai 称其 Max 档在 Agent Arena Index 拿 1245 分，将成为开放权重模型榜第一（K3.1 Pro 1157、DeepSeek V4.1 Flash 1154）。官方同时自曝三个局限：容易过度解释（"雷霆大回复"）、Max 档容易过度思考、偶尔会越界读任务外的文件目录。</p>
+      <span class="tag">轻量模型</span><span class="tag">百万上下文</span><span class="tag">国产芯片适配</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://eu.36kr.com/zh/p/4122738762305544" target="_blank">OpenAI GPT-6.2 Cyber：Chrome 渲染进程任意代码执行 82.7%，比旗舰还高 11 个点</a></h3>
+      <span class="src">来源：36氪·智东西 / OpenAI 系统卡 / BitsMinds · 美东 2026-12-21</span>
+      <p>GPT-6.2 Astra 的网络安全专精版，定位"找漏洞、写补丁、红队自己的修复"。ExploitBench Plus 上转已知 Chrome 漏洞为任意代码执行的成功率 82.7%，高于 GPT-6.3 Astra 的 71.2%、Gemini Titanium 的 63.5%、Claude Mythos 5.2 的 36.5%，且输出 token 不到 Gemini 的五分之一；Binary ExploitBench（只给补丁前后两个二进制）93.3%，前代 GPT-6 cyber 仅 21.7%。实测里它无需源码就改了路由器固件、自写自测补丁并写出披露报告，还在 Windows 内核里找到预估赏金超百万美元的漏洞。仅对 Daybreak Red 白帽客户开放（需硬件密钥 + IP 白名单），同时放宽 GPT-6.3 Astra、GPT-6 Astra、GPT-6.1 Sol 在安全场景的使用限制。</p>
+      <span class="tag">安全专精</span><span class="tag">漏洞挖掘</span><span class="tag">定向开放</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://content.milnz.nz/2026/12/23/meet-gpt-ada-an-ai-model-designed-to-keep-working-on-tough-problems/" target="_blank">GPT-Ada 次日进 Microsoft Foundry 私测：与 GPT-6.3 Astra 同台，两档部署可选</a></h3>
+      <span class="src">来源：Microsoft 官方博客（MIL-OSI 转载）· 2026-12-23</span>
+      <p>发布不到一天，GPT-Ada 就在 Microsoft Foundry 开放私测，与企业级已可用的 GPT-6.3 Astra 并列，等于给企业两个前沿档位：常规任务走 Astra，卡住的老问题走 Ada。它同样接收音频与视频输入（按帧 + 声轨联合理解，细节处回看高分辨率帧），可协调多个 agent 在大代码库里追查隐性故障、比较候选修复并走完测试与精修。私测阶段提供 Global Standard 与 Data Zone Standard（US / EU 数据区内处理）两种部署，申请需按用例审核，提交意向不保证获批。</p>
+      <span class="tag">生态跟进</span><span class="tag">企业平台</span><span class="tag">数据驻留</span>
+    </div>
+  </section>
+
+  <!-- 二、省钱指南 -->
+  <section class="block">
+    <h2><span class="badge save">省钱</span> 模型怎么用更便宜</h2>
+
+    <div class="item">
+      <h3><a href="https://m.guancha.cn/CaiJing/2026_12_22_913452.shtml" target="_blank">K3.2 Flash 与 DeepSeek V4.1 Flash 同价：国内 Flash 档进入"两元时代"</a></h3>
+      <span class="src">来源：观察者网 / 新浪财经·云头条 / Kimi 官方定价 · 2026-12-22</span>
+      <p>把价格拉成一条线看最清楚：Kimi K3.2 Flash 与 DeepSeek V4.1 Flash 高峰时段三项价格完全一致（输入 2 元 / 输出 8 元 / 缓存命中 0.04 元），DeepSeek 空闲时段再打五折到 1 元 / 4 元。对比自家：7 月的 K3 是 20 元 / 100 元，10 月的 K3.1 Pro 是 13 元 / 68 元，如今输入降 85%、输出降 88%、缓存命中降 97%。缓存价只有常规输入 2%，意味着"长系统提示 + 反复追问"这类用法成本几乎只花在输出上——把稳定上下文做成缓存前缀，是当下最直接的一刀。更省的结构是官方演示的 Pro + Flash 分工：K3.1 Pro 拆任务调度，10 个 Flash 子 agent 并行，72 场景 Blender 工程从 3.5 小时压到 1.8 小时、token 少约 65%。</p>
+      <span class="tag">同价竞争</span><span class="tag">缓存省钱</span><span class="tag">Pro+Flash 分工</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://free-llm.com/guides/free-llm-apis-december-2026-what-changed" target="_blank">免费池正在缩水：Hanzo 只剩 1 个免费模型，OrcaRouter 只剩 2 个</a></h3>
+      <span class="src">来源：Free LLM API Directory · 2026-12-22 实测核查</span>
+      <p>这份 12 月复盘的价值在于它写的是"这个月消失了什么"：Hanzo AI 的零价清单整月收缩，12 月 22 日查只剩 Nemotron 3 Ultra 一个；OrcaRouter 的 $0 模型只剩 DeepSeek V4.1 Flash 1214 与 GLM 5.3 Flash 两个（10 次/分、50 次/天）；AetherComputee 宣称免费的前沿模型里已有一个从目录消失。也有稳的：Vaaya 每天 20 万 token（需 GitHub 账号满 90 天）、Plugsky 每天 500 次但 11 月 2 日后注册的账号只给约 100 次、Inola 每月约 2.5 万份文档的免费分类/注入检测。结论很直白：免费额度当"试验与降级备份"用可以，别把关键业务压在两三个人的聚合站上。</p>
+      <span class="tag">免费额度</span><span class="tag">风险提示</span><span class="tag">12 月实测</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://modelwool.com/" target="_blank">年底额度礼包盘点：OpenAI 补一次重置、Business 免费用 Fast Mode 到 12/31</a></h3>
+      <span class="src">来源：ModelWool 福利汇总（12-23 更新）/ OpenAI / 腾讯 WorkBuddy 公告</span>
+      <p>OpenAI 给 Go、Plus、Pro、Business 各补了一次额外额度重置，且可留存到之后再触发；Business 用户在 12 月 31 日前可免费使用 Fast Mode。Claude 那边的付费档双倍额度持续到 1 月 3 日、外加一次性重置需在 12 月 25 日前用掉（昨日日报已详述，此处只作提醒）。国内侧：腾讯 WorkBuddy 的混元 Hy4 flash 限免延期到 12 月 31 日，硅基流动实名认证送 16 元通用代金券（老用户也能领，剩 9 天），腾讯云 TokenHub 语言与多模态理解模型各送 100 万 token（1 年有效）。年底这波礼包值得按到期日排个表：12/25、12/31、1/3 三个节点。</p>
+      <span class="tag">额度重置</span><span class="tag">限免延期</span><span class="tag">到期日提醒</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.jumohub.com/prices/" target="_blank">今天截止的折扣：fal FLUX 3.1 Video 五折，720p 视频 $0.05/秒</a></h3>
+      <span class="src">来源：聚模合优惠速递（每周更新）/ fal 官方活动页 · 2026-12-23 截止</span>
+      <p>Black Forest Labs 的参考转视频模型首发五折就到今天：全价目表五折至 12 月 23 日，之后转七五折到 2027 年 1 月 6 日。文生/图生视频快速档 720p 为 $0.05/秒（原价 $0.10），参考转视频 $0.055/秒，按秒计费、无订阅，参考图/片段/音频不计费，最高 4K、5–20 秒带音轨。要批量出素材的话，今天下单比下周便宜四分之一。同页还有几条长期项：火山方舟 Agent Plan 首月 9.9 元起、MiniMax M3 按量永久五折（输入 2.10 元 / 输出 8.40 元每百万 token）、GLM-5.3-Flash 限时五折（输入 0.4 元）。</p>
+      <span class="tag">视频模型</span><span class="tag">首发五折</span><span class="tag">今日截止</span>
+    </div>
+  </section>
+
+  <!-- 三、GitHub 热门 -->
+  <section class="block">
+    <h2><span class="badge repo">GitHub 热门</span> AI 相关开源项目在涨什么</h2>
+
+    <div class="item">
+      <h3><a href="https://ai-frontier.auto-link.com.cn/github?since=daily" target="_blank">NVIDIA/NOCA 日榜第一：把"电脑操作 agent"关进隔离虚拟机再跑</a></h3>
+      <span class="src">来源：AI 前沿 GitHub 热榜（日榜） / HotRepo / 今日热榜 · 2026-12-23</span>
+      <p>今日 +2,494 星、总 8,050、733 fork，Python，是新上榜直接冲到第 1 的。NVIDIA Open Computer Agent 提供一套 computer-use agent 与命令行工具：桌面、浏览器、终端的工作流都跑在隔离的目标虚拟机上，每一步操作要审批并留下记录。这个"隔离 + 审批 + 录像"的骨架，正是把 computer-use 从演示推向上生产时最缺的一块——权限边界和可审计性，比多会几个操作更重要。</p>
+      <span class="tag">Computer Use</span><span class="tag">日榜第一</span><span class="tag">可审计</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://hotrepo.ai/zh" target="_blank">google/GNM 两天冲到第二：开源参数化人体模型与感知栈</a></h3>
+      <span class="src">来源：HotRepo 日榜 / ChotTop / 今日热榜 · 2026-12-23</span>
+      <p>今日 +2,300 星、总 8,021、719 fork，Python，上榜第 2、已连续在榜 5 天。GNM 是一套开放的参数化人体模型 + 感知栈生态，起点是 GNM Head——也就是先做头部的参数化表示与重建。对做数字人、虚拟试穿、动捕后处理、以及"给 3D 场景塞个真人"的团队来说，这类开放基座比各家闭源 SDK 更值得盯：它是可训练、可微调的权重，不是黑盒接口。</p>
+      <span class="tag">3D 数字人</span><span class="tag">开放基座</span><span class="tag">日榜第二</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://meetnewai.com/github-ai/today" target="_blank">the-shop/mitnc 单日 +4,033：把"MIT + NO CLAUDE"做成一个独立许可证仓库</a></h3>
+      <span class="src">来源：MeetNewAI 每日 AI 榜（按 12-21 单日增星排序） · 2026-12-22</span>
+      <p>12 月 21 日单日增星第一，+4,033、总 20,762，本月新建。它把上周冒出来的"MIT + NO CLAUDE"从口号固化成一个可引用的许可证文本 MITNC-1.0：条款与 MIT 同等宽松，唯独把 Anthropic, PBC 排除在外，可用于代码、模型权重、数据集。这正是 Anthropic 宣布限制预训练研究用途后，开源社区的第二次动作——第一次是表态，这次是把表态变成能贴进 LICENSE 文件的东西。它会不会真的被采用另说，但"许可证当反制工具"这件事已经从情绪进入工程流程。</p>
+      <span class="tag">许可证</span><span class="tag">生态反制</span><span class="tag">单日第一</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://chottop.com/top/github?date=2026-12-22" target="_blank">同一天还有谁在涨：garak +1,024 连续在榜、OpenHack +1,088、reverse-api-engineer +457</a></h3>
+      <span class="src">来源：ChotTop 日榜（2026-12-22 数据）/ AI 前沿热榜 · 2026-12-23</span>
+      <p>安全类继续热：NVIDIA/garak（LLM 漏洞扫描器）今日 +1,024、总 1.2 万，已连续两天在榜；openhackai/OpenHack（本地 AI 源码扫描 + 授权 Web 渗透）今日 +1,088、总 4,760。工程类里 kalil0321/reverse-api-engineer 今日 +457、总 7,400，干的是把任意网站逆向成带类型定义的 API 客户端，支持 Claude Code / Codex / Cursor / OpenCode。另外 deepseek-ai/3FS 今日 +568、alibaba/open-code-review 稳在 6.0 万星——国内大厂的开源基建在这轮榜单里存在感明显变强。</p>
+      <span class="tag">AI 安全</span><span class="tag">逆向工程</span><span class="tag">国产基建</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://ossradar.net/trending/ai-repos-this-week" target="_blank">周榜大盘：freefall 40k（一周 +37k）、orca 204k（+19k）、deepseek-harness 299k</a></h3>
+      <span class="src">来源：OSS Radar 周榜 · 2026-12-22</span>
+      <p>walidboulanouar/freefall 一周涨 37k 到 40k，仍是"Skydive 开源替代 + 语音加屏幕操作 + 任意模型"这条线上的第一名；stablyai/orca 一周 +19k 到 204k，主打用自己的订阅跑一队 bot（Claude Code、Codex、Grok、Agy）；saadkamal/opensky 一周 +6.9k 到 7.3k，把同一件事做成跨 macOS / Windows / Linux。deepseek-ai/deepseek-harness 稳在 299k，"Everything is a Plugin" 的 agent 框架；yetone/magpie 则是把 Claude、ChatGPT、Copilot、GLM Coding Plan、Kimi Code 各家套餐汇总到一个入口——"订阅复用"这一类项目这周整体在涨。</p>
+      <span class="tag">周榜</span><span class="tag">订阅复用</span><span class="tag">Computer Use</span>
+    </div>
+  </section>
+
+  <p style="font-size:12px;color:#6b7280;margin-top:26px;">说明：内容基于公开网络资讯整理，仅作信息汇总，不构成任何使用建议；价格与额度以各厂商官方实时页面为准。</p>
+</main>
+
+<footer class="container">
+  <p>由豆包定时任务自动生成 · 内容基于公开网络资讯整理，仅供学习参考</p>
+</footer>
+</body>
+</html>
