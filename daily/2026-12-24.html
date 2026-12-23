@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-24 · AI 每日前沿</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container">
+    <h1><a href="../index.html" style="color:#fff;text-decoration:none;">AI 每日前沿</a></h1>
+    <p class="sub">每日一篇：新模型发布 · 模型省钱指南 · GitHub / AI 热门项目</p>
+  </div>
+</header>
+
+<main class="container article">
+  <a href="../index.html" style="font-size:13px;color:#2563eb;text-decoration:none;">← 返回首页</a>
+  <h1>2026-12-24 · 每日 AI 前沿</h1>
+  <p class="meta">生成时间：2026-12-24 · 资讯整理自公开网络</p>
+
+  <!-- 一、新模型 -->
+  <section class="block">
+    <h2><span class="badge model">新模型</span> 最近有哪些新模型（大小都算）</h2>
+
+    <div class="item">
+      <h3><a href="https://traictory.com/news/2026-12-24-glm-5-4-weights-open" target="_blank">智谱 GLM-5.4 权重全面开源：754B、780GB、78 层存 106 层算</a></h3>
+      <span class="src">来源：Traictory 深度拆解 / TSN Media / IT之家 / Hugging Face 模型卡 · 2026-12-23 15:49 UTC</span>
+      <p>发布一个月后兑现承诺：Z.ai 把 GLM-5.4 全部 292 个文件一次上传，不需要申请表、不点许可证确认，754B 参数、占用 780GB，默认 MXFP8 量化（不是 BF16 版本），另有 1.5TB 的 BF16 源和 466GB 的 NVFP4 社区版本。架构上是第一个能被"打开验算"的 Loop Transformer：磁盘只存 78 层，但配置里 <code style="font-family:inherit;">num_hidden_layers=78</code> 拆成 26 层 prelude + 28 层 loop（loop_cycles=2）+ 24 层 coda，每 token 实际跑 26+28×2+24=106 层计算；256 个路由专家每 token 激活 8 个，上下文 104 万 token，配 24 层视觉塔支持图文与视频。vLLM 当天就发了 day-zero 支持。许可证是自己写的 GLM-5.4 License：开头像 MIT（可商用、可微调、可售卖），但第二款规定"任意连续 12 个月营收超 10 亿美元的集团，商用前必须通过 Z.ai 的安全审查"，门槛从 GLM-5.3 时代的 100 亿美元下调。官方自曝的老问题也一并留下——容易陷入"马拉松式思考"。</p>
+      <span class="tag">754B MoE</span><span class="tag">Loop Transformer</span><span class="tag">自定义许可证</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://m.ithome.com/html/1046442.htm" target="_blank">面壁 MiniCPM-o 5.5：350 亿参数原生全双工全模态智能体，后续开源</a></h3>
+      <span class="src">来源：IT之家 / 科创板日报 / 腾讯新闻·数智早参 · 2026-12-23</span>
+      <p>TechDay 上发布，MoE 架构总参 350 亿、推理只激活约 30 亿，官方定位"原生全双工全模态智能体"：在上一代"边看边听边说"之外，加了实时推理和工具调用，能把持续感知到的画面、声音与用户先前给的目标和限制结合，随场景变化自己更新上下文。实测数据：实时交互评测 Omni-StreamingEval 75.1 分（豆包 Seed-Realtime-1.0 为 61.5、Gemini 4 Live 为 48.5）；全双工 FDB v1.5 88.3 分；自建工具调用评测 OmniLiveAct 37 分（Gemini 4 Live 6.3）；语音智能体 τ-Voice 87.7 分（GPT-Live-1 81.7）。同日还发了端侧原生智能生产系统 AgentCPM，模型权重计划后续开源。</p>
+      <span class="tag">端侧小模型</span><span class="tag">全双工</span><span class="tag">国产开源</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://traictory.com/news/2026-12-24-prime-intellect-intellect-5-mini" target="_blank">Prime Intellect 用 5.5 天从零训出 87B MoE：INTELLECT-5-mini</a></h3>
+      <span class="src">来源：Traictory / Prime Intellect 官方发布 · 2026-12-22</span>
+      <p>INTELLECT-5 家族第一份成绩：总参 87B、每 token 激活 3.6B 的 MoE 基座，从零训练 5.5 万亿 token，用 1024 张 H100 跑了 5 天半，goodput 91.6%。这轮训练距离公司组建预训练团队不到两个月，中间的内核优化和集群运维大量由 agent 完成。传播最广的"约 83 倍算力乘数（相对 DeepSeek-V4 Pro，代码方向）"是团队自己按推算 FLOPs 得出的估算值，原文把算式摊开写了，属于自家口径而非第三方评测。公司承诺后续出技术报告（架构、配方、消融），更大的 INTELLECT-5 已在预训练中——"小团队 + agent 运维"能压到这个时间尺度，是这条消息真正的看点。</p>
+      <span class="tag">开源基座</span><span class="tag">低成本训练</span><span class="tag">Agent 运维</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="http://www.shturl.cc/ea5cf56803fffd9a103e9d94b1fd79ea" target="_blank">商汤 SenseNova-Decision-4B：4B 决策模型，6GB 显存就能在 3060 上跑</a></h3>
+      <span class="src">来源：Hugging Face 模型卡（sensenova/SenseNova-Decision-4B）· 2026-12-23 发布 / 12-24 上 GGUF</span>
+      <p>轻量多模态决策模型，把结构化预测、空间定位、时序定位三类任务统一到一个 4B 模型里，支持文本、图像、视频输入，上下文 256K，Apache 2.0 许可。Decision Index 上视觉公开榜 79.02（4B 级第一）、文本公开榜 75.80。12 月 24 日起提供 GGUF-Q8 版本，显存占用略高于 6GB，能在 RTX 3060 8GB 这类消费级卡上本地跑，Q4 版本随后放出——对"要判、要框、要卡时间点"的流水线（质检、监控告警、视频检索）来说，这是把一条云端调用换成一张显卡的位置。</p>
+      <span class="tag">4B 小模型</span><span class="tag">端侧可跑</span><span class="tag">多模态定位</span>
+    </div>
+  </section>
+
+  <!-- 二、省钱指南 -->
+  <section class="block">
+    <h2><span class="badge save">省钱</span> 模型怎么用更便宜</h2>
+
+    <div class="item">
+      <h3><a href="https://traictory.com/news/2026-12-24-glm-5-4-weights-open" target="_blank">GLM-5.4 开源了，但别急着自建：单任务 $6.62，本地要 8 张 B300</a></h3>
+      <span class="src">来源：Traictory / Artificial Analysis 价格分析 / mer.vin 硬件拆解 · 2026-12-24</span>
+      <p>权重公开不等于自建更省。价格面：官方 API 输入 $1.40 / 输出 $4.40 每百万 token，缓存折扣 81%，听起来便宜，但 Artificial Analysis 实测单任务成本 $6.62、每任务 8.72 万输出 token、2260 万输入 token、14.5 分钟、首 token 41.96 秒——比 12 月 4 日记录的 $5.08 还涨了（同权重、同模型，贵在"想太久"）。横向看，它被评为"相比其他 150B 以上开源模型明显偏贵"，这一档中位分只有 29。硬件面：780GB 下载只是入场券，社区量化版 README 直接推荐 8 张 B300，官方口径 200 tok/s 是闲时、峰时只有 70–80。结论很清楚：除非你已经在跑大规模推理集群，否则用 API + 把稳定前缀做缓存，比自建划算得多。</p>
+      <span class="tag">自建成本</span><span class="tag">API 更省</span><span class="tag">长思考代价</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://openrouter.ai/blog/announcements/batch-api-update/" target="_blank">Batch + 缓存可以叠加：一个分类任务从 $19.89 压到 $1.21</a></h3>
+      <span class="src">来源：OpenRouter 官方博客 · 2026-12-21</span>
+      <p>很多团队把 batch 当成"统一五折"，其实批量和提示缓存是相乘的：一个大 batch 里成百上千条请求共用同一段系统提示、评分标准或 few-shot，前缀在整批里一直是热的，而主流厂商的 batch 缓存读又比常规缓存读再便宜一半。官方给的算例很直观：1000 条工单分类，共用约 9210 token 的支持政策前缀 + 每条 188 token 工单，命中率 97.9%——常规同步 $19.89（$2/M 入、$10/M 出），纯 batch $9.94（省 50%），batch + 缓存 $1.21（省 93.9%）。要省钱的动作顺序应该是：先看能不能批量化，再看前缀能不能缓存，最后才比单价。</p>
+      <span class="tag">Batch 五折</span><span class="tag">缓存叠加</span><span class="tag">省 93.9%</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://i10x.ai/news/ai-batch-api-pricing-openrouter-open-weight-models-cost-more" target="_blank">反常识：94 个 batch 条目里 17 个没给足折扣，6 个开源模型切 batch 反而更贵</a></h3>
+      <span class="src">来源：i10X 价格审计（基于 OpenRouter 2026-12-23 的 488 模型快照）· 2026-12-23</span>
+      <p>把 94 个 <code style="font-family:inherit;">:batch</code> 条目与对应实时端点逐一配对，按 3:1 的输入输出比算混合价：17 个（18.1%）没有达到宣传里的五折；其中 6 个开源模型的 batch 输入单价比实时推理还贵，5 个在 DeepSeek V4.1 Flash 1214 夜间把实时输出价砍掉 71.7% 之后，切到异步 batch 端点总花费反而上升 10.7%–28.6%。教训：路由层的"半价"是宣传语，不是单价保证；对开源模型，实时端点 + 供应商价格战往往比 batch 更便宜。批量跑评测或抽取之前，先拿自己实际命中率算一遍混合价，别按官网折扣标签估算预算。</p>
+      <span class="tag">价格审计</span><span class="tag">Batch 陷阱</span><span class="tag">先算混合价</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://trendytechtribe.com/ai/claude-opus-5-6-launch" target="_blank">今晚到期：Claude 额度重置卡 12-24 23:59 PT 失效，双倍额度到 1-3</a></h3>
+      <span class="src">来源：Trendy Tech Tribe / Anthropic 官方活动说明 · 2026-12-21 起</span>
+      <p>Anthropic 12 月 21 日发 Opus 5.6 / Sonnet 5.6 时送了老用户一张额度重置卡，到期时间是 12 月 24 日 23:59（太平洋时间），折算北京时间是 12 月 25 日 15:59——今天不点就作废。同时付费档的双倍额度自动生效到 1 月 3 日，不用领；免费账号拿到的是 Sonnet 5.6 而非 Opus。这类"重置卡"的正确用法是攒一批要跑的重活一次性烧掉，而不是随手点开——顺手点开等于把一次免费额度换成了几条闲聊。年底前的到期清单建议一起排：这张卡（12/25 北京时间）、Anthropic 双倍额度与 ChatGPT 的 Skydive 每周一小时试用（1/2–1/3 前后）、以及各家 12 月 31 日截止的限免活动。</p>
+      <span class="tag">额度重置</span><span class="tag">今晚到期</span><span class="tag">到期清单</span>
+    </div>
+  </section>
+
+  <!-- 三、GitHub 热门 -->
+  <section class="block">
+    <h2><span class="badge repo">GitHub 热门</span> GitHub 上与 AI 相关的热门项目</h2>
+
+    <div class="item">
+      <h3><a href="https://githubtrending.today/?language=javascript&since=daily" target="_blank">NVIDIA/NOCA 连续两天守住榜首：今日 +2,518，总星 9,624</a></h3>
+      <span class="src">来源：githubtrending.today / GitHub Trending 中文日榜 · 2026-12-23 数据</span>
+      <p>昨日 +2,887 冲到第一，今天再 +2,518（另一份快照记录 +2,976），总星 9,624、775 fork，在榜第 2 天、峰值排名 12 月 22 日第 1。NOCA 是 NVIDIA 开源的电脑操作智能体（Open Computer Agent）与 CLI：在隔离的目标机器上组织桌面、浏览器、终端工作流，并记录 agent 的每一步操作。它受欢迎的原因不是"能点鼠标"，而是"被隔离 + 可留痕"——把 computer-use 从演示品推向能在企业里跑的形态。当日榜单 15 个项目合计新增 11,878 星，4 个项目单期破千。</p>
+      <span class="tag">Computer Use</span><span class="tag">日榜第一</span><span class="tag">隔离可审计</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://gh-trending-cn.pages.dev/weekly/" target="_blank">cinetic 冲到日榜第二、周榜第一：让编码智能体当导演拍发布片</a></h3>
+      <span class="src">来源：GitHub Trending 中文 周榜 / 微博 ·GitHub 热榜 · 2026-12-23</span>
+      <p>Leonxlnx/cinetic 今日 +1,287，从昨天第 3 升到第 2；周榜口径下本期 +8,028、总星 10,427，单期新增占总星 77%，直接坐上本周第一。它用代码生成电影感的发布影片和动态设计，由你的编码智能体来"导演"——把 TypeScript 产出的画面变成可版本管理、可复现的物料。紧跟其后的是 nextlevelbuilder/ui-ux-pro-max-skill（今日 +1,255，跨平台 UI/UX 设计技能包）与 google/GNM（+1,059，参数化人体模型与感知栈）——今天前十里有三个是"给 AI 补审美/补人体的技能包"，说明 agent 的短板已经从"能不能写对"转向"做出来好不好看"。</p>
+      <span class="tag">动效生成</span><span class="tag">周榜第一</span><span class="tag">设计技能包</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://repowatch.top/" target="_blank">本周新面孔与传统大户：3FS +568 一次升 10 位，garak 已连榜 5 天</a></h3>
+      <span class="src">来源：RepoWatch 中文热榜 / MeetNewAI 每日 AI 榜 · 2026-12-23</span>
+      <p>deepseek-ai/3FS 今日 +568，排名一次上升 10 位到第 3：用 SSD 与高速网络搭共享文件存储，服务模型训练数据与推理缓存——训练基础设施重新被关注。NVIDIA/garak 今日 +1,025、总星 1.25 万，已在榜第 5 天，是这轮"AI 安全工具化"里最稳的一个；openhackai/OpenHack（本地源码安全审查 + 授权渗透）今日 +821、google-research/harness2 今日 +839 并列前排。榜单整体合计新增 15,238 星、7 种语言，Python 占大半，今日没有全新项目入场但老项目普遍在涨，说明这波热度是"扩散"而非"换血"。</p>
+      <span class="tag">训练基建</span><span class="tag">AI 安全</span><span class="tag">连榜 5 天</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://chottop.com/top/github?date=2026-12-22" target="_blank">长尾里的两条线：交易智能体 Vibe-Trading +744、Agent 技能包批量上榜</a></h3>
+      <span class="src">来源：ChotTop 日榜（2026-12-22 数据）/ HotRepo · 2026-12-23</span>
+      <p>HKUDS/Vibe-Trading 今日 +829（另一口径 +744），总星 4.27 万，在榜第 3 天：多智能体做量化研究、回测与行情分析，"个人交易智能体"这个玩法已经稳住了一批人。技能包方向同日入榜的还有 fastrepl/anarlog（+648，本地优先的 AI 会议记录，无机器人入会）、MengTo/Skills（+571，给设计师和开发者的智能体技能库）、sickn33/agentic-awesome-skills（3,899+ 可复用 SKILL.md）。把榜单拉远看：Agent 技能包已经从"单个爆款"变成"批发上新"的品类，热的是收集与调度那层，不是某一个技能本身。</p>
+      <span class="tag">量化交易</span><span class="tag">技能包批发</span><span class="tag">本地优先</span>
+    </div>
+  </section>
+
+  <p style="font-size:12px;color:#6b7280;margin-top:26px;">说明：内容基于公开网络资讯整理，仅作信息汇总，不构成任何使用建议；价格与额度以各厂商官方实时页面为准。</p>
+</main>
+
+<footer class="container">
+  <p>由豆包定时任务自动生成 · 内容基于公开网络资讯整理，仅供学习参考</p>
+</footer>
+</body>
+</html>
