@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-25 · AI 每日前沿</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container">
+    <h1><a href="../index.html" style="color:#fff;text-decoration:none;">AI 每日前沿</a></h1>
+    <p class="sub">每日一篇：新模型发布 · 模型省钱指南 · GitHub / AI 热门项目</p>
+  </div>
+</header>
+
+<main class="container article">
+  <a href="../index.html" style="font-size:13px;color:#2563eb;text-decoration:none;">← 返回首页</a>
+  <h1>2026-12-25 · 每日 AI 前沿</h1>
+  <p class="meta">生成时间：2026-12-25 · 资讯整理自公开网络</p>
+
+  <!-- 一、新模型 -->
+  <section class="block">
+    <h2><span class="badge model">新模型</span> 最近有哪些新模型（大小都算）</h2>
+
+    <div class="item">
+      <h3><a href="http://tech.cnr.cn/techgd/20261224/t20261224_527914494.shtml" target="_blank">腾讯混元 Hy4.1 flash 发布并开源：220B 只激活 12B，价格一分没涨</a></h3>
+      <span class="src">来源：央广网 / 新京报·贝壳财经 / IT之家 / Hugging Face 模型卡 · 2026-12-24</span>
+      <p>距上一代 Hy4 flash 发布仅一个多月，尺寸、架构、价格都没改，靠扩大后训练规模换来提升：总参约 2200 亿（其中 640 亿是名为 Engram 的查表式"记忆"），每 token 只激活约 120 亿，100 万 token 上下文、单次最多输出 6.5 万，支持图片输入、工具调用与结构化输出。官方称在 PPT 编辑、Word 处理、表格处理等高频办公任务上进步明显，"许愿式"前端编程在 SVG、2D 动画、Code2Img、视觉设计上超过 Hy4；自动电脑操作已上 WorkBuddy，OSWorld 2.1 成功率 74.9%（比 Hy4 flash 高 6.8 个点），IT之家报道称相比 Hy4 flash 提速 25%。权重与 INT4 版本已上 Hugging Face，附 vLLM / SGLang 部署说明；同步上腾讯云 TokenHub、OpenRouter、OpenCode、Hermes Agent，并接入元宝、ima、企业微信、QQ 等产品。</p>
+      <span class="tag">220B MoE</span><span class="tag">激活 12B</span><span class="tag">开源权重</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://tech.ifeng.com/c/8z8OeBgW4xb" target="_blank">Grok 4.8 临时换芯：1.8T 循环模型顶掉 1.7T，圣诞节后先发测试版</a></h3>
+      <span class="src">来源：凤凰网科技（马斯克 X 原帖）/ 快兰斯财经直播 · 2026-12-25</span>
+      <p>北京时间 12 月 25 日，马斯克在 X 上宣布调整路线：原本为 Grok 4.9 准备的 1.8 万亿参数循环模型（Looped Model）被提前用于 Grok 4.8，理由是"表现远超 1.7 万亿非循环版本"。该模型已进入强化学习阶段、性能还在爬升，计划圣诞节后不久至少推出一个 beta；原定的 1.7T 版本是否还发布，他没说。同时 3.6 万亿参数循环模型已正式开训，拥有更多不重复的训练数据，从训练之初就用两倍上下文长度，预计约 20 天完成，也就是 2027 年 1 月中旬训练完——但发布名称与时间未定。循环架构的意义是：同一组层与参数被反复调用，参数量不变、有效计算深度变深，这正是昨天 GLM-5.4 开源时被逐层验算的那件事，现在在万亿级模型上也被押注。</p>
+      <span class="tag">1.8T 循环模型</span><span class="tag">路线调整</span><span class="tag">3.6T 开训</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://yapayzeka.cloud/en/haber/japon-dili-kulturune-odaklanan-noetra-modelleri-basvuru" target="_blank">日本 FRONTia 项目放出双模型：Noetra-110B 与 226B-A20B，今天申请截止</a></h3>
+      <span class="src">来源：Yapay Zeka（援引 Noetra 模型页条款）· 2026-12-19 开放 / 2026-12-25 截止当批</span>
+      <p>两个聚焦日语指令理解与日本文化知识的大模型，是日本 FRONTia 项目的首批成果：110B 稠密版与 226B-A20B MoE 版（每 token 激活 20B）。不是公开下载，而是申请审核制：免费仅限非商业用途，申请主体必须是依日本法律设立、总部在日本境内的机构，个人用户被排除，境外访问暂不开放（需先核对外国法规）。2026 年内的申请窗口到今天 12 月 25 日截止，之后按顺序从 2027 年 1 月 5 日恢复处理。这类"国家级主权模型 + 审核发放"的路径，和昨天 GLM-5.4 那种"292 个文件直接扔上 Hub"形成鲜明对照——同一个行业，两种完全不同的开放哲学。</p>
+      <span class="tag">主权模型</span><span class="tag">日语专精</span><span class="tag">申请审核</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://traictory.com/news/2026-12-25-nvidia-frontier-model-company-huang" target="_blank">黄仁勋："除语言之外我们都是前沿"——NVIDIA 五条开源模型线的清单</a></h3>
+      <span class="src">来源：Traictory（援引 Vector Wire / The News 与 NVIDIA 12-01 发布）· 2026-12-25</span>
+      <p>在新一期 No Priors 播客里，黄仁勋说 NVIDIA 要成为"前沿 AI 模型公司"，但紧接着划了边界："除了语言，我们在其他每个领域都是前沿"——物理 AI、机器人、生物、交通。对应的五条线大部分已经在发：Nemotron（语言，Nemotron 3.5 Decision 已发，Nemotron 4 Super 定在 2027 年初）、Cosmos（物理 AI 底座，GR00T 2 的世界动作模型）、GR00T（人形机器人，开源、建在 Cosmos 上）、Alpamayo（驾驶，Alpamayo 2 Edge）、BioNeMo（生物，CodonFM 5B）。"四个领域领先"这个说法没有第三方评测支撑，官方给的是 CrowdStrike、微软、Rockwell、Salesforce 等伙伴"后训练后精度提升最多 60%"的证言，没点名基准。他还补了一句更值得记的："我们极度需要更多前沿级别的开源模型"。</p>
+      <span class="tag">开源模型矩阵</span><span class="tag">物理 AI</span><span class="tag">路线图</span>
+    </div>
+  </section>
+
+  <!-- 二、省钱指南 -->
+  <section class="block">
+    <h2><span class="badge save">省钱</span> 模型怎么用更便宜</h2>
+
+    <div class="item">
+      <h3><a href="https://aiholics.com/tencent-hy4-1-flash-open-weights-price/" target="_blank">Hy4.1 flash 把国内 Flash 档再砍一刀：0.5 元输入 / 2 元输出，缓存只要 0.02 元</a></h3>
+      <span class="src">来源：Aiholics 价格拆解 / 新京报 / OpenRouter 挂载页 · 2026-12-24</span>
+      <p>和前一天登场的 Kimi K3.2 Flash、DeepSeek V4.1 Flash（2 元 / 8 元）比，Hy4.1 flash 的官方价是输入 0.5 元、输出 2 元、缓存命中 0.02 元每百万 token——输入价是它们的四分之一，缓存价只有常规输入的 4%。出海侧还有一层：OpenRouter 上由腾讯云独家托管，当前挂的是五折 $0.035 输入 / $0.1405 输出（原价 $0.07 / $0.281），缓存输入 $0.0015，页面没写截止日期，也不走 EU 区内路由。把三件事叠起来用最省：长系统提示做成缓存前缀（0.02 元/百万）、高频办公与前端任务交给 flash 档、把"必须旗舰"的那一小部分留在大模型上。注意授权：腾讯 Hy License 要求"12 个月营收超 5000 万美元、或产品月活超 1 亿"且对外卖模型服务的企业单独取得书面许可。</p>
+      <span class="tag">0.5 元/百万</span><span class="tag">缓存 4%</span><span class="tag">OpenRouter 五折</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://dev.to/hiroki-ii-ai/ai-daily-digest-december-25-2026-openai-details-the-wedding-agents-a-dutch-court-bans-metas-5gl4" target="_blank">权重一个字没改，harness 升级让 Mistral 5 Nano 涨了 11 个编码智能体分</a></h3>
+      <span class="src">来源：DEV Community 每日摘要（援引 Mistral 官方数据与 mistralai/mistral-vibe 仓库）· 2026-12-24</span>
+      <p>12 月 24 日，Mistral 只升级了 Vibe 编码智能体的 harness——模型权重没动。官方在 Artificial Analysis Coding Agent Index v2.1 上的数字：Mistral 5 Nano 从 31 跳到 42，Mistral 5 Flash 从 43 到 47（均为最大努力档）。这个指数由 FrontierCode-AA 2.0、Terminal-Bench 4.1、SWE-Atlas-QnA-AA 合成，覆盖智能体软件工程、终端操作与真实代码库问答，说明提升不是单点。对省钱最直接的意义是：Nano 的输入价是 $0.105/百万 token，一个涨了 11 分的小模型能顶掉不少原本要交给大模型的任务，而代价是零——换的是提示与循环，不是账单。改动都在开源仓库里：长任务目标不跑偏、Unix 后台进程持久化让长作业活过会话、更严的命令审批。官方没做逐项消融，这是公告里诚实的空白。</p>
+      <span class="tag">Harness 优先</span><span class="tag">零成本涨分</span><span class="tag">小模型顶大模型</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://aigazz.com/zh/free-tokens" target="_blank">年底这波羊毛的到期时间：码道 300 积分剩 6 天、TRAE 每月 500 分、硅基流动 16 元券</a></span></h3>
+      <span class="src">来源：AI Gazz 免费额度库（核实于 2026-12-24）/ 华为云码道 · 2026-12-24</span>
+      <p>把手上这些"产品内额度"按到期日排一遍最实用：华为云码道新用户 300 积分（内置 Kimi K3.1 Pro、GLM-5.3-Flash、DeepSeek V4.1 Flash），发放后 30 天内有效，页面显示只剩 6 天左右，用完即停；TRAE 国内版免费账号每月登录送 500 积分、当月有效，12 月这 500 分不用就清零；硅基流动实名认证送 16 元券；再叠加混元这条——Hy4.1 flash 在 WorkBuddy 上直接限免到 2027 年 1 月 31 日，等于白嫖两个多月的日常办公与前端生成。这类额度的正确用法是"当月烧完"，而不是留着当储备：它们几乎都按月清零，攒下来的价值是零。</p>
+      <span class="tag">产品内额度</span><span class="tag">当月清零</span><span class="tag">限免到 1/31</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://free-llm.com/guides/free-llm-apis-december-2026-what-changed" target="_blank">12 月免费池复盘：大厂的没关，小聚合站的在缩</a></h3>
+      <span class="src">来源：Free LLM API Directory 月度变更（核对于 2026-12-22）/ BroadRouter 免费档核查 · 2026-12-24</span>
+      <p>月度盘点把趋势说清楚了：Google AI Studio、Groq、OpenRouter、NVIDIA NIM、Cloudflare 这几家头部免费档一个月里全都没关；缩的是下面一层——Hetzner 的免费实验在 12 月 8 日按时结束，Hyperbolic、Arli AI 退出免费名单，Inception Labs 被标为关停，Cloudflare 下线 6 个老模型，OpenRouter 一口气撤了 7 个 <code style="font-family:inherit;">:free</code> 模型（含 North Mini Code、ERNIE 5.5 Flash），NVIDIA NIM 撤掉 Mistral Large 4 与 Gemma 4 31B。新增的免费侧有 Gemini Helium（Google AI Studio）、GLM 5.3 与 INTELLECT-4（OpenRouter）、Qwen4 35B（NVIDIA NIM）。结论没变但更硬了：把关键链路压在头部免费档上可以，把 SLA 压在"某聚合站送的免费模型"上不行——过去一个月里被撤掉的，全是这一类。</p>
+      <span class="tag">免费池分层</span><span class="tag">聚合站风险</span><span class="tag">头部未关</span>
+    </div>
+  </section>
+
+  <!-- 三、GitHub 热门 -->
+  <section class="block">
+    <h2><span class="badge repo">GitHub 热门</span> GitHub 上与 AI 相关的热门项目</h2>
+
+    <div class="item">
+      <h3><a href="https://m.weibo.cn/detail/5379755300096115" target="_blank">orca 重回榜首 +3,007：用自己的订阅养一支机器人舰队</a></h3>
+      <span class="src">来源：微博 ·GitHub 热榜（2026-12-24 日榜）/ MeetNewAI · 2026-12-24</span>
+      <p>stablyai/orca 今日 +3,007 夺回第一，总星 20 万级：核心玩法是"用你已经付过钱的订阅"跑一队 bot——Claude Code、Codex 等账号在并行 git worktree 里同时干活，桌面、手机、远程运行时都能接管。它把 AI 编程的成本结构改了：不按 token 计费，按你已有套餐的并发能力榨取。紧跟其后 NVIDIA/NOCA 从榜首退到第二（+1,654，总星 1.2 万、972 fork），nextlevelbuilder/ui-ux-pro-max-skill +1,267 稳在第三（总 16.9 万，给 AI 补 UI/UX 设计能力）。</p>
+      <span class="tag">订阅复用</span><span class="tag">日榜第一</span><span class="tag">并行 worktree</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://upstar.dev/trending?p=day&page=2&sort=gained" target="_blank">把 Agent 装进口袋：dsh-Go 单日 +2,186，手机本机跑也能遥控电脑</a></h3>
+      <span class="src">来源：Upstar 日榜增星（2026-12-25 读取）/ MeetNewAI · 2026-12-25</span>
+      <p>ccch1mneyyy/dsh-Go 24 小时 +2,186、7 天 +13,596，总星 7.5 万，Flutter/跨平台分类第一：把 DeepSeek Harness、Claude Code、Codex、Antigravity 这些 agent 装进手机——既能手机本机跑，也能远程遥控你的电脑。同一天上量的还有 pingdotgg/t3code（+1,050，任何电脑或手机上控制 Claude Code / Codex 的控制面板）和 future-agi/omega（+1,463，Apache-2.0，面向长时、自我改进的自主 agent 与 agent 团队框架，总星 4,560）。这条线的共同点：agent 的"躯壳"正在从 IDE 插件变成随身设备。</p>
+      <span class="tag">移动端 Agent</span><span class="tag">远程遥控</span><span class="tag">自改进框架</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://gh-trending-cn.pages.dev/github-today-hot/" target="_blank">133 个项目合并去重：Top 20 今日新增 13,742 星，Python 与 Rust 各占一头</a></h3>
+      <span class="src">来源：GitHub 今日热门中文榜（合并总榜/语言榜/中国开发者榜）· 2026-12-24</span>
+      <p>把总榜、各语言榜、中国开发者榜合并去重得到 133 个项目，再按单日新增排序取 Top 20，合计 +13,742 星；语言分布 Python 7、Rust 6、JavaScript 5。Rust 的密度值得注意——headless 浏览器（obscura）、本地推理（magnitude、Strata）、跨平台切换器（cc-switch）这类"要常驻、要低资源、要直接跑在用户机器上"的位置，基本被 Rust 占了；Python 集中在技能包与 agent 运行时。google/skills 今日 +441 首次上榜（2.7 万星），是 Google 产品与技术的 Agent Skills 合集——大厂开始把"技能"当正式制品发。</p>
+      <span class="tag">Rust 密度</span><span class="tag">合并去重榜</span><span class="tag">大厂技能包</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://ai-frontier.auto-link.com.cn/github" target="_blank">安全与沙箱类继续补位：sandbox-runtime +429、open-code-review +440、reverse-api-engineer +851</a></h3>
+      <span class="src">来源：AI 前沿 GitHub 热榜（2026-12-24）/ GitHub Trending 归档 · 2026-12-24</span>
+      <p>anthropics/sandbox-runtime 今日 +429：轻量沙箱，给智能体进程加上文件与网络限制——配合 ollama 式本地跑法与"agent 自己写代码自己执行"的现状，这类项目已经不是锦上添花。kalil0321/reverse-api-engineer +851（把任意网站逆向成带类型定义的 API 客户端）、alibaba/open-code-review +440（确定性流水线 + LLM agent 的逐行代码审查）、google-gemini/demolab +550（Gemini 演示的复现技能与脚本）。同日还看到 mlflow 以 +14、pydantic +34 出现在归档榜单里——榜单在年终进入"低波动的存量维护"节奏，前几日那种动辄千星的爆款在减少。</p>
+      <span class="tag">Agent 沙箱</span><span class="tag">代码审查</span><span class="tag">逆向 API</span>
+    </div>
+  </section>
+
+  <p style="font-size:12px;color:#6b7280;margin-top:26px;">说明：内容基于公开网络资讯整理，仅作信息汇总，不构成任何使用建议；价格与额度以各厂商官方实时页面为准。</p>
+</main>
+
+<footer class="container">
+  <p>由豆包定时任务自动生成 · 内容基于公开网络资讯整理，仅供学习参考</p>
+</footer>
+</body>
+</html>
