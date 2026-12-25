@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-26 · AI 每日前沿</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container">
+    <h1><a href="../index.html" style="color:#fff;text-decoration:none;">AI 每日前沿</a></h1>
+    <p class="sub">每日一篇：新模型发布 · 模型省钱指南 · GitHub / AI 热门项目</p>
+  </div>
+</header>
+
+<main class="container article">
+  <a href="../index.html" style="font-size:13px;color:#2563eb;text-decoration:none;">← 返回首页</a>
+  <h1>2026-12-26 · 每日 AI 前沿</h1>
+  <p class="meta">生成时间：2026-12-26 · 资讯整理自公开网络</p>
+
+  <!-- 一、新模型 -->
+  <section class="block">
+    <h2><span class="badge model">新模型</span> 最近有哪些新模型（大小都算）</h2>
+
+    <div class="item">
+      <h3><a href="https://finance.ifeng.com/c/8z9lIHmgwtf" target="_blank">马斯克补刀：22 万块 GB300、20 天训完 3.6T 循环模型，旧 JAX 栈要半年</a></h3>
+      <span class="src">来源：凤凰网科技（财联社）/ 华尔街见闻·今日头条 / IT之家 / 微博 · 2026-12-26</span>
+      <p>继 12 月 25 日公布 Grok 4.8 改用 1.8 万亿循环模型后（昨日日报已详述），马斯克今天凌晨在 X 上补了训练侧的关键数字：SpaceX 现在用约 22 万块 GB300，约 20 天就能训完一个 3.6 万亿参数、循环次数 k=2 的循环模型，训练 token 总量约 130T。他把效率归功于从第一性原理重写的 C/C++ 技术栈，并直言旧的 JAX 栈"无法扩展到约 4.5 万块 GPU 以上"，同样训练要 6 个多月——新方案 GPU 数量接近旧栈上限的 5 倍，整体训练时间缩短近 90%。这个对比要打折扣看：它同时包含硬件规模放大 5 倍带来的收益，目前没有同硬件规模下两套栈的对照数据。马斯克还重申 3.6T 模型"太大，难以高效对外服务"，它的用途是给小模型当老师和评估器——万亿级模型的定位，正从"产品"变成"训练基础设施"。</p>
+      <span class="tag">3.6T 循环 k=2</span><span class="tag">22 万 GB300</span><span class="tag">C/C++ 训练栈</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://startup.versaroc.co.jp/en/articles/actively-ai-act-1-sales-model-salesbench-20261226" target="_blank">Actively AI 发布销售专用模型 ACT-1：自建榜单第一，推理成本约为第二名的 1/29</a></h3>
+      <span class="src">来源：STARTUP INSIGHT（援引 Actively AI 12-24 PR Newswire 公告）/ Vals AI / Fireworks · 2026-12-24 发布</span>
+      <p>垂直专用模型的战场，从"有标准答案"的编程、数学，挪到了"要读人的动机"的销售。ACT-1 面向销售与客户沟通场景，公司给出的数字是：SalesBench 综合 58%、30 个模型中排第一，推理成本约为第二名前沿模型的 1/29。训练走"模型工厂"路线——用真实销售工作流，加上数百名销售专家逐条评估输出，分歧点直接变成下一轮训练环境。必须标注：SalesBench 由 Actively 自己联合 Vals AI 与 Fireworks 发布，排名与成本比都是公司自述，尚无第三方复核。目前处于设计伙伴测试阶段，数周内正式开放，先直连、再上推理服务商；ACT-2 已在训，方向是"先搞清楚交易里每个人要什么"。对开发者的含义：专用小模型加自建基准，正在成为绕开通用大模型价格战的一条路。</p>
+      <span class="tag">垂直专用</span><span class="tag">成本 1/29</span><span class="tag">自建基准</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://help.aliyun.com/zh/model-studio/newly-released-models" target="_blank">可灵 v4.5 Preview 与 v4 Flash 上百炼：1080P 直出、3～45 秒有声视频</a></h3>
+      <span class="src">来源：阿里云百炼「模型上架与更新」官方页 · 2026-12-25 上架</span>
+      <p>视频侧这次走"能力分层"：kling-v4.5-preview 支持文生视频、首帧生视频与首尾帧生视频，可直接出 1080P 正片，也可先出 480P 样片，时长 3～45 秒、固定有声；kling-v4-flash 只做文生与首帧生，720P、3～20 秒有声，定位批量出片；另有 flash-omni-reference 版本，支持参考生视频与视频编辑，并保留输入视频原声。同一天上架的还有音乐模型 happyshrimp-2.0：文生音乐、参考生音乐（最多 3 条参考素材）与音乐编辑，输出 10 秒～10 分钟、44.1 kHz 的 MP3/WAV。观察点在于，视频模型开始像文本模型一样拆成 preview / flash / omni 三档，用分辨率与时长切分成本，而不是让所有人共用最贵的那一档。</p>
+      <span class="tag">视频生成</span><span class="tag">1080P 直出</span><span class="tag">preview/flash/omni</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://finance.eastmoney.com/a/202612253964543774.html" target="_blank">国产大模型"做减法"：MiniMax M4 总参 2.74T、激活仅 660 亿，占 2.4%</a></h3>
+      <span class="src">来源：东方财富网 / 时代财经（统计截至 2026-12-24 的一个月）/ 雪球转载 · 2026-12-25</span>
+      <p>时代财经统计过去一个月国产模型的上新，结论是"参数越做越大、计算越做越小"：文心 5.0 约 2.4 万亿（1 月）、Kimi K3 2.8 万亿（7 月）、K3.1 Pro 迈入 3 万亿级，而 MiniMax M4 总参 2.74 万亿、每次推理只激活 660 亿，约占总参 2.4%。DeepSeek 的路径更能说明效率来自架构而非砍参数：据受访分析，V4-Pro 的激活参数比 V3.2 更大，但在 100 万 token 超长上下文下单 token FLOPs 只有 V3.2 的 27%——序列压缩加稀疏检索带来"激活更多、算力更少"。文章还点出一个价格结构：面向公众的 Claude Opus/Sonnet、GPT Sol/Luna 在卷推理价，能力更强的超大模型（Mythos、GPT-Ada 一类）只对白名单企业开放。结合今天马斯克那句"3.6T 只当老师"，年底的分层已经很清楚：万亿级做训练与评估，千亿级做产品，百亿级做端侧。</p>
+      <span class="tag">激活占比 2.4%</span><span class="tag">FLOPs 27%</span><span class="tag">规模分层</span>
+    </div>
+  </section>
+
+  <!-- 二、省钱指南 -->
+  <section class="block">
+    <h2><span class="badge save">省钱</span> 模型怎么用更便宜</h2>
+
+    <div class="item">
+      <h3><a href="https://broadrouter.com/tr/llm-api-pricing/changes/" target="_blank">同一批模型三个方向：GLM 5.3 Flash 涨 200%、Nemotron 3.5 Lightning 缓存降 75%、Qwen3.8 27B 砍一半</a></h3>
+      <span class="src">来源：BroadRouter LLM API 价格变动记录（12-24 08:19 UTC 抓取，含前后价与幅度）· 2026-12-24</span>
+      <p>这份变更表的价值在于记录了同一时间窗内不同供应商的反向动作。涨的：GLM 5.3 Flash 在 Reka 上缓存输入从 $0.015 涨到 $0.045（+200%）、输出从 $0.30 涨到 $0.75（+150%）；NVIDIA Nemotron 3 Ultra 在 CoreWeave Forge（原 W&B Inference）被直接移除了标价。降的：Nemotron 3.5 Lightning 输入 $0.07→$0.05（-28.6%）、缓存 $0.04→$0.01（-75%）、输出 $0.20→$0.16（-20%）；Qwen3.8 27B 输入 $0.40→$0.20（-50%）、输出 $3.00→$1.25（-58.3%）。实操结论：同一个开源模型在不同托管商那里价差能到 2～4 倍，缓存价尤其夸张，一律以网关实际标价为准；把刚被降价的 Qwen3.8 27B、Nemotron 3.5 Lightning 放进批量任务与分类抽取流水线，是当下最直接的省钱动作——别继续用原价买同一件事。</p>
+      <span class="tag">同模型跨供应商</span><span class="tag">缓存价差</span><span class="tag">降价窗口</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.sohu.com/a/1119902244_114760" target="_blank">ZCode 圣诞礼包：每账号 1 亿 GLM-5.4 Token，第二轮今晚 0 点开，28 日 9 时作废</a></h3>
+      <span class="src">来源：IT之家（搜狐号 / 微博）/ 网易 · 2026-12-25 发布</span>
+      <p>智谱 ZCode 的圣诞活动：每账号可领 1 亿 GLM-5.4 Token，分两轮发放——首轮 12 月 25 日 21 时已开，第二轮 12 月 27 日 0 时开启；须在最新版 ZCode 应用内通过自动弹窗领取，每账号、每设备最多一次，每批限量先到先得。关键在有效期：所领 Token 只能在 12 月 25 日 23 时至 12 月 28 日 9 时之间、于 ZCode 的 Start Plan 内使用，逾期清零，且不能走 API。GLM-5.4 是 11 月发布的 750B 级 Loop Transformer 旗舰，1M 上下文、主打泛 Coding——这 1 亿 token 的实际价值，取决于你这两天有没有真活要干。首轮没抢到也不必焦虑，第二轮窗口是今晚 0 点；但请把它当"限时体验券"而不是储备：三天烧不完就是零。</p>
+      <span class="tag">1 亿 Token</span><span class="tag">第二轮 12/27 0 点</span><span class="tag">3 天作废</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://tpsreport.news/news/gemini-4-carbon-argon-api-prices-double" target="_blank">先算清 1 月 1 日这笔账：Gemini 3.8 / 3.6 Flash 的价格与缓存同时翻倍</a></h3>
+      <span class="src">来源：TPS changelog / The Register / Dataconomy / i10X（援引 Google 定价页与发布说明）· 2026-12-07 起生效</span>
+      <p>Google 结束 50% 新品折扣的动作分两步走：Gemini 4 Carbon 与 Argon 已在 12 月 1 日翻倍到 $4 / $20（缓存 $0.10→$0.20），Argon 从 12 月 15 日起所有请求被转给 Carbon 并按 Carbon 计费；下一步是 2027 年 1 月 1 日，Gemini 3.8 Flash 与 3.6 Flash 的输入从 $0.75 涨到 $1.50、输出从 $3.75 涨到 $7.50，缓存同步从 $0.075 涨到 $0.15，3.8 的 TTS 模型与 Gemini Robotics ER 2 同日翻倍。对照省钱路径有三条：一是改走 Batch / Flex，价格始终是 Standard 的一半（Carbon 走 Batch 等于 $2 / $10，正好回到旧标准价）；二是切到未涨价档——Gemini 4 Neon 仍是 $3 / $15，翻倍后反而比 Carbon 便宜 25%；三是把跨年长期任务赶在 12 月 31 日前跑完，或至少把预算表按新价重做一遍。今年绝大多数价格变动是降价，这次是"同一模型反向翻倍"，是少数需要提前改架构的信号。</p>
+      <span class="tag">1/1 翻倍</span><span class="tag">Batch 半价</span><span class="tag">Neon 更便宜</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://news.sulat.com/2026/12/23/loyal-puli-30b/" target="_blank">本地部署省显存的一条野路子：Puli 30B 把 56GB 权重压到 7GB，但许可绑得很死</a></h3>
+      <span class="src">来源：Sulat AI &amp; Tech News（逐条核对模型卡与许可证原文）· 2026-12-23</span>
+      <p>Loyal Puli 30B 基于 Meta 的 Muse Glimmer 30B，几乎每个权重只存成 -1、0、+1 三个值，于是下载体积从约 56GB 压到 7GB，能在 Apple 芯片的 Mac 上跑起来。要如实标注两点：官方称"工具调用比原模型更好"，但依据是自家写的两个测试；在表中另外八个公开测试上，Puli 全面低于原模型，平均只保住原版 85% 的分数，作者自己也推荐用更新的 Puli 1.5。所谓"Mac 上快 71%"，是拿 Meta 八月那版的数字、且双方都没挂 draft model 算的，两边都挂上 draft 后领先约 31%。许可更要注意：禁止 Anthropic 使用，也禁止任何人把它接入 Claude 的自动化工作流，且每次运行都要带署名。省钱视角的结论：三值量化的思路值得学（同样的显存能塞下 8 倍的模型），但具体落到这个仓库，先测你自己的八个任务再决定——它是"能跑"，不是"更好"。</p>
+      <span class="tag">三值权重</span><span class="tag">56GB→7GB</span><span class="tag">许可受限</span>
+    </div>
+  </section>
+
+  <!-- 三、GitHub 热门 -->
+  <section class="block">
+    <h2><span class="badge repo">GitHub 热门</span> GitHub 上与 AI 相关的热门项目</h2>
+
+    <div class="item">
+      <h3><a href="https://hotrepo.ai/zh" target="_blank">12-26 日榜：orca +3,035 三连霸榜，dsh-Go +2,386，ui-ux-pro-max +1,963</a></h3>
+      <span class="src">来源：HotRepo GitHub 日榜（2026-12-26 06:30 更新）/ OSS Radar 周榜 · 2026-12-26</span>
+      <p>stablyai/orca 今日 +3,035、总星 21.2 万，继续压住日榜第一——用自己已付费的 CLI 订阅在并行 worktree 里跑一队 bot，桌面/手机/远程主机都能接管，成本结构是"套餐并发"而不是 token。ccch1mneyyy/dsh-Go +2,386（总星 7.75 万）新上榜第二，把 DeepSeek Harness 装进 Android 手机，本机跑或遥控电脑。nextlevelbuilder/ui-ux-pro-max-skill +1,963 升到第三（总星 17.2 万），给编程 agent 补 192 类产品的 UI/UX 设计系统；NVIDIA/NOCA 退到第四（+1,669，总 1.27 万）；kalil0321/reverse-api-engineer +1,522 第五。周榜维度上，orca 过去七天 +1.8 万、dsh-Go 与 freefall 各 +1.3 万，前十里 AI agents 3 个、coding agents 3 个——榜单结构一周没变，变的是量。</p>
+      <span class="tag">订阅复用</span><span class="tag">日榜第一</span><span class="tag">移动端 agent</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://hotrepo.ai/zh/Thysrael/Horizon" target="_blank">Horizon 一天 +1,026 冲到日榜第七：把自己变成一台新闻雷达</a></h3>
+      <span class="src">来源：HotRepo 日榜（2026-12-26）/ AI 前沿 GitHub 热榜日榜 · 2026-12-26</span>
+      <p>Thysrael/Horizon 今日 +1,026、总星 1.79 万，是前十中唯一一个"效率工具"类而非编程 agent 的项目：自建 AI 新闻雷达，聚合多源信息、评分去重，再生成中英文每日简报——和本站这类日报是同一件事的开源版。它的意义在于把"信息筛查"从人的手工活变成可自托管的流水线：抓取、打分、去重、成稿四步都能自己改参数，也能接自己的模型。同一天 AI 前沿日榜上，Horizon 也以 +1,026 排第一、dsh-Go +2,386 排第二，google-gemini/demolab +882（Gemini 演示复现技能库）、alibaba/open-code-review +455、mlflow +95 依次在后。信息聚合 + 轻量编排，正在成为个人侧最实用的一类 AI 项目。</p>
+      <span class="tag">新闻雷达</span><span class="tag">自托管</span><span class="tag">中英文简报</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://hotrepo.ai/zh/pydantic/monty" target="_blank">pydantic/monty +281：让 LLM 写的 Python 在毫秒级沙箱里跑，不用容器</a></h3>
+      <span class="src">来源：HotRepo 日榜（2026-12-26）/ anthropics/sandbox-runtime 对照 · 2026-12-26</span>
+      <p>Monty 是 Rust 写的沙箱，让 LLM 生成的 Python 代码在没有文件系统、没有网络、没有环境变量的环境里执行，启动是毫秒级，比容器沙箱快得多——今日 +281、总星 1.02 万。它和 anthropics/sandbox-runtime（+435，总 8.5 千，在操作系统层面给任意进程与 agent 加文件/网络限制、无需容器）正好配成两层：一个管"代码执行"，一个管"进程与网络"。全榜看，安全和沙箱类不再是最热，但在持续爬：agent 自己写代码自己执行已经是默认工作方式，这类项目的定位从"加分项"变成了"上线前的必装件"。同榜还有 thesysdev/openui +301（LLM 流式生成可交互界面的语言与运行时）、BerriAI/litellm +267（统一接 100+ 家 LLM 的网关）。</p>
+      <span class="tag">Python 沙箱</span><span class="tag">毫秒启动</span><span class="tag">Rust</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.ngjoo.com/trending/" target="_blank">今天冒出来的新东西：alma 首日 3,243 星、t3os 每小时 +86、ACE-Music 本地整首歌</a></h3>
+      <span class="src">来源：恩筑 AI 热度榜（NGJOO）/ HotRepo「此刻涨得最快」/ Trendshift · 2026-12-25 至 12-26</span>
+      <p>三个新面孔值得记一笔。yetone/alma 首日即 3,243 星（Go），定位是 herdr 的 AI agent harness 加 GUI 客户端，覆盖 macOS、Windows、Linux 与 iPhone——把"agent 运行时"和"人看的界面"打包在一起。pingdotgg/t3os 以每小时 +86 的速度爬升，是一个无头 Ubuntu 镜像，作用是把闲置 PC 变成专用的 coding agent 机器，明显是为"多机 agent 队列"准备的。ACE-Music/ACE-Music-V1-Flash 则是本地跑整首歌：一个 2B 的循环语言模型加 DiT 与音频解码器，支持 MLX、PyTorch/vLLM 和 C++，流式生成速度快于播放速度。同日还有 PycKamil/skyfall（本地优先的 macOS 电脑操作 agent，基于 Gemma 与 Apple Core AI，画面不出本机）与 anycua/kalino（Rust，开源 Skydive 替代，全双工语音、约 1.5 秒响应）。共同信号：agent 的"落点"继续往个人设备和个人算力上挪。</p>
+      <span class="tag">新项目</span><span class="tag">无头 agent 机</span><span class="tag">本地音乐生成</span>
+    </div>
+  </section>
+
+  <p style="font-size:12px;color:#6b7280;margin-top:26px;">说明：内容基于公开网络资讯整理，仅作信息汇总，不构成任何使用建议；价格与额度以各厂商官方实时页面为准。</p>
+</main>
+
+<footer class="container">
+  <p>由豆包定时任务自动生成 · 内容基于公开网络资讯整理，仅供学习参考</p>
+</footer>
+</body>
+</html>
