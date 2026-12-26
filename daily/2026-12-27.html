@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-27 · AI 每日前沿</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container">
+    <h1><a href="../index.html" style="color:#fff;text-decoration:none;">AI 每日前沿</a></h1>
+    <p class="sub">每日一篇：新模型发布 · 模型省钱指南 · GitHub / AI 热门项目</p>
+  </div>
+</header>
+
+<main class="container article">
+  <a href="../index.html" style="font-size:13px;color:#2563eb;text-decoration:none;">← 返回首页</a>
+  <h1>2026-12-27 · 每日 AI 前沿</h1>
+  <p class="meta">生成时间：2026-12-27 · 资讯整理自公开网络</p>
+
+  <!-- 一、新模型 -->
+  <section class="block">
+    <h2><span class="badge model">新模型</span> 最近有哪些新模型（大小都算）</h2>
+
+    <div class="item">
+      <h3><a href="https://www.businesswire.com/news/home/20261225944009/en/Ant-Group-Open-Sources-Ling-3.3-flash-with-Major-Agentic-Gains-and-Up-to-2.75x-Throughput-at-the-Same-Model-Scale" target="_blank">蚂蚁开源 Ling-3.3-flash：同规模 560B、激活 25B，智能指数跳到 41 分登顶开源 Flash</a></h3>
+      <span class="src">来源：Business Wire 官方公告 / 36氪 / 财联社·科创板日报 / 新浪财经 · 2026-12-26</span>
+      <p>参数一格没加，能力却抬了一截：Ling-3.3-flash 仍是 560B 总参、每 token 激活 25B，1M token 上下文，支持文本、图像、视频，MIT 许可在 Hugging Face 与魔搭开放。Artificial Analysis Intelligence Index（v5.1.1）从上一代 30 分升到 41 分，开源模型里排第二、开源 Flash 里第一。更值得记的是"同规模换效率"这组数：跨应用任务平均目标完成率 54.5%→78.7%，真实开源仓库代码修改 17.4%→23.9%，终端任务通过率高于 GPT-6.2 Sol 与 Claude Opus 5.5；同硬件同延迟下，128K–256K 输入的长上下文吞吐做到上一代 2.75 倍，32 张图输入的首次 token 延迟 25.11 秒降到 12.34 秒。同时宣布已完成平头哥真武系列芯片适配，真武已在蚂蚁阿福、灵光等 C 端产品规模部署——国产模型与国产推理芯片的绑定又往前走了一步。</p>
+      <span class="tag">560B/激活 25B</span><span class="tag">AA 41 分</span><span class="tag">吞吐 2.75 倍</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://aitechjournal.org/news/openmoss-eta-rl-27b-robot-simulation/" target="_blank">OpenMOSS 放出 ETA-RL-27B：仿真 79.3%，真机去掉训练后 30 次成 26 次</a></h3>
+      <span class="src">来源：AI Tech Journal（12-26）/ Local Model Watch / DEV Community 评测 · 2026-12-26</span>
+      <p>上海创智学院 OpenMOSS 团队在 12-25 公布 OpenETA-RL 框架、12-26 放出权重（Apache 2.0），是一个 27B 的视觉-语言-动作模型，基座 Qwen3.8-27B，权重 8 个分片共约 54.7GB。训练方法是 RLVR：不给示范轨迹，只在仿真校验判定"活干完了"时给奖励——杯子进托盘或没进，比人打分更难糊弄。它因此和自家此前那个用监督微调的 ETA0-27B 是两个东西，别混。成绩要分开看：438 个任务、2,190 次仿真尝试里 1,736 次成功（79.3%），但换成基准原始提示、不给判定标准时只有 68.2%。真机更拘谨：Franka Research 3 单臂三个桌面任务 30 次成功 26 次，其中插槽只有 6/10；双臂 PiPER 上一个任务 7/10、另两个各 2/10。全部为团队自测、无第三方复现——它的价值是让别人能验证"仿真能力能不能搬到真机"，而不是证明机械臂已经可以放心用。</p>
+      <span class="tag">VLA</span><span class="tag">RLVR</span><span class="tag">仿真到真机</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://c.m.163.com/news/a/LF4U7K6K05198CJN.html" target="_blank">英伟达研究员开源 nano-code2video：一段代码直接长出可编辑的 3D 场景</a></h3>
+      <span class="src">来源：网易新闻·每日早报（引 NVIDIA 研究员 Yukang Chen 发布）/ 2026-12-27 早报</span>
+      <p>英伟达研究员 Yukang Chen 放出 nano-code2video，一个开源智能体：输入代码，直接生成可编辑的 3D 场景，而不是渲一段视频。团队把它与公开可用的 GPT-6.3 Astra 拼在一起用，演示里智能体在 Blender 里搭了一辆细化到底盘结构的赛车。这条线的意义在于产物的形态：视频模型给你像素，代码智能体给你一个能继续改的场景文件——对游戏、仿真、教学动画这类"还要接着编辑"的场景，后者省掉的是整个重做流程。</p>
+      <span class="tag">3D 生成</span><span class="tag">代码智能体</span><span class="tag">Blender</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://m.weibo.cn/detail/5380631711450020" target="_blank">DeepSeek Harness 0.4.0 首个 rc：加会话全文搜索，砍掉 workflow 与 Ralph</a></h3>
+      <span class="src">来源：IT之家官方微博 · 2026-12-27 07:00</span>
+      <p>coding agent 的"外壳"也在迭代：DeepSeek Harness 0.4.0 发布首个 rc，新增会话全文搜索、辅助模型配置、多本地目录工作区，同时重构 Agent 与 Session 接口、调整上下文压缩策略，并直接移除 workflow 和 Ralph 两个工具。加的是"能翻旧账"和"能管多仓库"，减的是早期试验性的编排层——这类 harness 正从功能堆叠转向收敛内核，接口一稳，第三方插件才好写。</p>
+      <span class="tag">Agent 框架</span><span class="tag">0.4.0 rc</span><span class="tag">接口重构</span>
+    </div>
+  </section>
+
+  <!-- 二、省钱指南 -->
+  <section class="block">
+    <h2><span class="badge save">省钱</span> 模型怎么用更便宜</h2>
+
+    <div class="item">
+      <h3><a href="https://modelwool.com/" target="_blank">Codex 额度第二次重置，最迟今天早上 8 点落地</a></h3>
+      <span class="src">来源：ModelWool 动态（引 OpenAI 产品负责人 Tibo 的 X 推文）/ IT之家 · 2026-12-26 至 12-27</span>
+      <p>OpenAI 核心产品与平台负责人 Thibault Sottiaux 12-26 在 X 上表示：太平洋时间 12-25 13:00（北京时间 26 日 5:00）已完成一次额度重置，并将在太平洋时间 12-26 16:00（北京时间 12-27 8:00）前完成第二次重置，覆盖全体用户。这轮重置和 12-11 发布的 GPT-6.3 Astra 有关，该模型此前提 3 倍用量。实操上：如果你只在月底赶一批 Codex 任务，把重活压到今天之后跑，等于白拿一轮新额度；订阅制产品的"额度窗口"比价目表更值得盯。</p>
+      <span class="tag">额度重置</span><span class="tag">Codex</span><span class="tag">GPT-6.3 Astra</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://beaiware.pl/ling-3-3-flash/" target="_blank">Ling-3.3-flash 三种买法差 5 倍：官方 2.2/8.8 元、DeepInfra 约 1.25/3.74 元、自建 166 元每小时</a></h3>
+      <span class="src">来源：beAIware 成本拆解 / DeepInfra 模型页 / Hugging Face 权重页 · 2026-12-26</span>
+      <p>同一个开源模型，路径不同价钱差得离谱。官方 API：每百万 token 输入 2.2 元、输出 8.8 元、缓存命中 0.22 元（注意官方平台暂不支持视频输入，要视频得用上一代）。第三方托管 DeepInfra：$0.30 / $0.90，约 1.25 / 3.74 元，但给的是压缩版、上下文收到 262K。自建：权重 567GB，官方建议 8 张 H200 或 4 张 GB300，租 8×H200 约 166 元/小时——折算下来一小时的租金约等于在 DeepInfra 处理 1 亿输入 token。结论很直白：数据不能出内网、或者量真的大到能喂满卡，才自建；否则托管 API 便宜一个量级。缓存命中价 0.22 元是它最实用的省钱钩子，长系统提示、多轮同文档的场景先把它用满。</p>
+      <span class="tag">价格 5 倍差</span><span class="tag">缓存 0.22 元</span><span class="tag">自建门槛</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="http://news.qq.com/rain/a/20261225A0HKUW00" target="_blank">ZCode 1 亿 GLM-5.4 Token 第二轮今天 0 点已开，明早 9 点统一作废</a></h3>
+      <span class="src">来源：腾讯新闻 / IT之家 / ITBEAR（微博）· 礼包 2026-12-25 起，第二轮 12-27 00:00</span>
+      <p>昨日日报已报过这轮礼包，今天补的是执行细节：第二轮领取窗口已在 12-27 0 点开启，每账号每设备限一次，必须在最新版 ZCode App 内弹窗领取，先到先得。所领 Token 只能在 12-25 23:00 至 12-28 9:00 的窗口内、在 ZCode 的 Start Plan 里使用，逾期直接清零，不能调 API、不能转移到别处。把它当"三天内的限时算力券"：今天领、今明两天把最费的泛 Coding 任务集中跑完，比囤着更实际。</p>
+      <span class="tag">1 亿 Token</span><span class="tag">12-28 9 时清零</span><span class="tag">仅产品内</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://token.pencilai.top/" target="_blank">年底最后一波：超算互联网 0.1 元 1 亿 Token 秒杀到 12-31，另有免绑卡 10 美元赠额</a></h3>
+      <span class="src">来源：Token 羊毛党雷达（12-26 复核超算互联网活动页）/ AI Gazz 免费额度页（12-26 核实）· 2026-12-26</span>
+      <p>活动期到 2026-12-31 的官方 MaaS 特惠专场还在：新用户秒杀池里 DeepSeek-V4.1-Flash-1017 与 -261214 两个 1 亿 token 包都是 ¥0.10（原价 ¥25 / ¥23），GLM-5.4 1000 万包、GLM-5.3-Flash 5000 万包同为 ¥0.10；需要注册超算互联网账号并实名，新客与首单各限 1 次。老用户侧有 GLM-5.3-Flash 1 亿包 ¥0.10 限购一次、1 亿 ¥13.60（4 折）。另一类不花钱的：VLM Run、VModel 新号各送 $10（免绑卡，VLM Run 每分钟 10 次，$10 按 Talking Photo Turbo 每秒 $0.002 可换约 5000 秒视频）；商汤小浣熊新户 3000 积分、桌面端与手机端再各 3000（合计最高 9000，奖励积分有效期 1 年）；TRAE 国内版注册送 1000 积分、31 天内有效。赶在跨年前把该注册的注册掉，比等到 1 月面对 Gemini 那波涨价再补更划算。</p>
+      <span class="tag">0.1 元/亿 token</span><span class="tag">12-31 截止</span><span class="tag">免绑卡赠额</span>
+    </div>
+  </section>
+
+  <!-- 三、GitHub 热门 -->
+  <section class="block">
+    <h2><span class="badge repo">GitHub 热门</span> GitHub 上与 AI 相关的热门项目</h2>
+
+    <div class="item">
+      <h3><a href="https://maomu.com/github-trending" target="_blank">12-27 日榜：Horizon +1,295 登顶，ui-ux-pro-max 总星 17.3 万仍在第三</a></h3>
+      <span class="src">来源：猫目开源趋势日榜（GitHub 原榜名次，2026-12-27）/ HotRepo 日榜 · 2026-12-27</span>
+      <p>Thysrael/Horizon 今天 +1,295、总星 1.95 万，从昨天第七直接顶到第一——自建 AI 新闻雷达（聚合、评分、去重、中英文简报）连续两天高增长，说明"信息筛查流水线"是当下最刚需的个人工具。第 2 是 0x0funky/agent-sprite-forge +519（总 7,978），把一张静帧经由 coding agent 变成带质检、循环、打包的 2D 游戏素材；第 3 nextlevelbuilder/ui-ux-pro-max-skill +1,280，总星已到 17.3 万；第 4 google/or-tools +247（运筹优化，非 AI 但常年稳）；第 5 kalil0321/reverse-api-engineer +1,377，把任意网站反向工程成带类型的 API 客户端。两个榜单口径不同：HotRepo 仍把 ccch1mneyyy/dsh-Go 记第一，猫目按 GitHub 原榜名次记 Horizon 第一——看趋势看增量，别只看名次。</p>
+      <span class="tag">日榜第一</span><span class="tag">新闻雷达</span><span class="tag">+1,295</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://hotrepo.ai/zh" target="_blank">thesysdev/openui 一天蹿 10 位到第六：给 LLM 一门"生成界面"的语言</a></h3>
+      <span class="src">来源：HotRepo GitHub 日榜（2026-12-27）/ AI 日报 OSS 榜 · 2026-12-27</span>
+      <p>openui 今日上升 10 名到第六，是做生成式 UI 的那条线：定义一套紧凑的流式语言 OpenUI Lang，让模型边生成边吐出结构化、可交互的界面组件，而不是让模型直接写一大坨前端代码。它解决的是"agent 的输出怎么给人看"这个问题——当 agent 开始自己跑多步任务，纯文本日志已经不够用，能流式拼出表单、表格、按钮的中间层就成了标配。同榜 pingdotgg/t3code 升 2 位到第四（任意电脑或手机统一控制 Claude Code、Codex 等 agent 的控制台，MIT），google-gemini/demolab 第八（Gemini 官方演示复现技能库，仓库才两个月），alibaba/open-code-review 退 2 位到第十一（确定性流水线 + LLM 的行级代码评审 CLI）。</p>
+      <span class="tag">生成式 UI</span><span class="tag">流式语言</span><span class="tag">+10 位</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://aidaily.fyi/zh/s/oss" target="_blank">今天的新面孔：Meta 的 astryx 设计系统、LinkedIn 技能包、pi-web 与 LiteLLM 回榜</a></h3>
+      <span class="src">来源：AI 日报 OSS 热榜 / ChotTop 日榜（2026-12-27）/ OSS Radar 周榜 · 2026-12-27</span>
+      <p>几个新上榜值得扫一眼。meta/astryx 是 Meta 开源的可定制设计系统，主打"agent ready"——组件与令牌都按 agent 能读能改的方式组织，配合 openui 这类项目看，前端正在被拆成"人用的组件"和"agent 用的组件"两套接口。sergebulaev/linkedin-skills 是 12 个 Claude Code / Codex 技能（MIT），在终端写 LinkedIn 帖、写评论、分析 feed、排发布节奏——垂直平台的"技能包"开始成批出现。agegr/pi-web 给 pi 编程 agent 加了网页界面；BerriAI/litellm 重新回榜（统一以 OpenAI 格式调 100+ 家模型并统计成本）；MinerU 也在榜上（PDF/Office 转 LLM 可用的 markdown/JSON）。共同点是"胶水层"变热：把模型、agent、平台、成本统合起来的中间件，比再训一个模型更容易涨星。</p>
+      <span class="tag">新上榜</span><span class="tag">agent ready</span><span class="tag">技能包</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://ossradar.net/trending/ai-repos-this-week?range=week" target="_blank">周榜里的省钱系：DeskDive 用 Rust 替掉 Skydive、magpie 把各家套餐池成一个</a></h3>
+      <span class="src">来源：OSS Radar 本周 AI 仓库榜（2026-12-26）/ GitHub 仓库页 · 2026-12-26</p>
+      <p>周榜上有两个明确"降成本"的项目。lymvista/DeskDive 是 OpenAI Skydive 的原生 Rust 替代，体积 ≤21MiB，覆盖 Linux、macOS、Windows——同一个能力，装个 21MB 的二进制而不是拖一整套运行时。yetone/magpie（Go）把你在付的每一份套餐（Claude、ChatGPT、Copilot、GLM Coding Plan、Kimi Code 等）池化，再接到任意 agent（Claude Code、Codex……）上用，本质是把"订阅闲置额度"变成可调度资源；同作者此前的 alma 昨天首日就 3,243 星。另有 Ebony-Vinyl/dsh-our-free-model（复用各家客户端登录态，把 170+ 家模型额度接进本地 agent）、farion1231/cc-switch（跨平台 All-in-One，管 Claude Code、Codex、OpenCode、DeepSeek Harness 等）。这一族项目的共同前提是：订阅制的额度闲置远多于按量付费的浪费，谁能把闲置调度起来，谁就便宜。</p>
+      <span class="tag">Rust 轻替代</span><span class="tag">订阅池化</span><span class="tag">周榜</span>
+    </div>
+  </section>
+
+  <p style="font-size:12px;color:#6b7280;margin-top:26px;">说明：内容基于公开网络资讯整理，仅作信息汇总，不构成任何使用建议；价格与额度以各厂商官方实时页面为准。</p>
+</main>
+
+<footer class="container">
+  <p>由豆包定时任务自动生成 · 内容基于公开网络资讯整理，仅供学习参考</p>
+</footer>
+</body>
+</html>
