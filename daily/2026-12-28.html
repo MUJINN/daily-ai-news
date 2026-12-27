@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-28 · AI 每日前沿</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container">
+    <h1><a href="../index.html" style="color:#fff;text-decoration:none;">AI 每日前沿</a></h1>
+    <p class="sub">每日一篇：新模型发布 · 模型省钱指南 · GitHub / AI 热门项目</p>
+  </div>
+</header>
+
+<main class="container article">
+  <a href="../index.html" style="font-size:13px;color:#2563eb;text-decoration:none;">← 返回首页</a>
+  <h1>2026-12-28 · 每日 AI 前沿</h1>
+  <p class="meta">生成时间：2026-12-28 · 资讯整理自公开网络</p>
+
+  <!-- 一、新模型 -->
+  <section class="block">
+    <h2><span class="badge model">新模型</span> 最近有哪些新模型（大小都算）</h2>
+
+    <div class="item">
+      <h3><a href="https://tech.ifeng.com/c/8zD8GWCsrMZ" target="_blank">比亚迪发布车端 MoE-B6 基座模型：云端 30B 教师、车端蒸馏，300 万辆推城市领航</a></h3>
+      <span class="src">来源：凤凰网科技（比亚迪 12-27 合肥智能化发布会）/ 2026-12-28</span>
+      <p>车端模型的规模极限被认真算了一次。比亚迪 12-27 在合肥赛车场发布 MoE-B6 车端基座模型：在云端为天神之眼 A/B 平台准备 30B 教师模型、为 C 平台准备 7B 教师，再以 MoE 结构蒸馏部署到车端，按驾驶任务调用对应专家，压低单次推理算力。落地方式是软件而非新硬件：搭载天神之眼 C 的全系车型分批推送城市领航（视觉版），覆盖超 300 万用户，纯视觉、任意城市道路可用，支持路口环岛、变道避障、窄路会车、城中村与施工路段，P 挡也能启动；同时承诺该平台软件与功能终身免费。升级版计划 2027 年二季度推向 A/B 平台，带来车位到车位与漫游模式。这条新闻的分量在于"端侧可部署的模型"第一次以百万辆级规模上车——它比任何榜单分数都更能说明小模型的经济性。</p>
+      <span class="tag">车端端侧</span><span class="tag">MoE 蒸馏</span><span class="tag">300 万辆</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.darius.wiki/en/daily/2026-12-27/sage-ncp-preview-9b/" target="_blank">InternLM 开源 Sage-NCP-Preview-9B：一次预测"下一个概念"，长上下文解码快 2.6 倍</a></h3>
+      <span class="src">来源：Darius 日报（12-27，原始发布于 12-23）/ InternLM Hugging Face 仓库 · 2026-12-23 至 12-27</span>
+      <p>书生·浦语团队放出的 9B 稠密模型，换了个训练目标：Next Concept Prediction——编码器把四个 token 的隐状态平均成一个"概念"，预测器估计接下来四个 token 的概念，再由解码器逐个吐出。于是 4,096 token 的提示，16 层概念预测器只处理 1,024 个位置，算的是概念而不是逐 token。架构 8.9B，Gated DeltaNet 与 MLA 按 3:1 排布，Instruct/Agent 版支持 262,144 上下文，发布 Base、Instruct、Agent、Blender 四版，Apache 2.0。速度是卖点：单张 H200、16 个并发请求各 192K 输入，Base 的解码速度是 Qwen3.5-9B-Base 的 2.60 倍，峰值显存 42.8 GiB。分数别被带跑：21 项基准里 BFCL v4 66.29 vs 66.10、LiveCodeBench v6 66.07 vs 65.60 略胜，但 IFEval 81.15 vs 91.50、AIME 2026 76.88 vs 86.98 明显落后。它的价值在"长文档高并发时更便宜"，而且仍是 preview，需 LMDeploy 或 vLLM 分支，先压测再上线。</p>
+      <span class="tag">Next Concept Prediction</span><span class="tag">解码 2.60×</span><span class="tag">262K 上下文</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://ts2.tech/en/japans-nii-releases-llm-jp-4-2-8b-an-open-weight-ai-model-for-japanese-and-english/" target="_blank">日本 NII 放出 LLM-jp-4.2 8B：用四分之一参数超过自家 33B，另有科研专用版</a></h3>
+      <span class="src">来源：TS2 Space（12-27）/ AIooze / Incubees / NII LLM 研究中心公告 · 2026-12-25 与 12-27</span>
+      <p>国立情报学研究所（NII）在 12-25 发布 llm-jp-4.2-8b-thinking（Apache 2.0，8.59B，65,536 上下文），保留 4.1 8B 的预训练底座，加强化学习与大量数学、科学、编程、工具调用数据。自家评测均分从 55.45 升到 67.14，超过自家 33B 的 65.16（参数量约四分之一），与 Qwen3.5-9B 的 67.02 基本持平；同时放出 FP8、GGUF（BF16 17.2GB / Q4_K_M 5.5GB）与 EAGLE-3 草稿模型，权重可在家用机器上跑。12-27 又补发科研向的 sci-llm-jp-4-8b-thinking：在论文摘要上再预训练 1500 亿 token，加长推理链与工具/代码微调、两轮 RL 把上下文拉到 64K，自建 SciBench v1.1 均分 65.8（前代 54.5、Qwen3-8B 思考模式 60.6），英文 GPQA Diamond 68.5，在 SciCode-Verified 与基于日本论文的 AdaXEval 上领先。团队自己标注"研究模型、不适合生产、未做安全评测"。对非英语语种的启示是：母语数据 + 小参数 + 可检视的训练数据，可以把"主权模型"做得又小又够用。</p>
+      <span class="tag">8B 超 33B</span><span class="tag">Apache 2.0</span><span class="tag">日语/科研</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://blog.tensorplay.cn/en/posts/soulplay-27b-tensorplay-mega/" target="_blank">SoulPlay-27B：不用 PyTorch、在国产 MetaX 卡上训出的 27B 对话模型，24GB 单卡可跑</a></h3>
+      <span class="src">来源：TensorPlay &amp; Mega 工程博客（12-26 发布、12-27 更新）/ Hugging Face / ModelScope · 2026-12-26</span>
+      <p>这条的价值不在榜单而在工具链：TensorPlay 团队以 Qwen3.8-27B 为基座，用自研 TensorPlay 与 Mega 生态（完全不依赖 PyTorch）在国产 MetaX C550 GPU 上训练并导出 SoulPlay-27B，Apache-2.0 双语（中英）多模态对话模型，主打"自然、不端着的日常聊天"。给了三个版本：BF16 全权重约 52GB；W4A16 的 .mega 格式约 18GB，单张 24GB 显卡即可跑（配 MegaInfer）；以及带视觉的 GGUF（Ollama / llama.cpp，Q4–Q8）。对想摆脱 CUDA 生态锁定、或在国产卡上有存量的团队，这是一个可复现的样本——训练栈、推理栈、量化格式都是自家的，代价是生态兼容性要自己扛。</p>
+      <span class="tag">非 PyTorch 栈</span><span class="tag">国产 MetaX 卡</span><span class="tag">单卡 24GB</span>
+    </div>
+  </section>
+
+  <!-- 二、省钱指南 -->
+  <section class="block">
+    <h2><span class="badge save">省钱</span> 模型怎么用更便宜</h2>
+
+    <div class="item">
+      <h3><a href="https://www.jumohub.com/prices/" target="_blank">OpenCode Zen 一刀砍 60%：GLM-5.3 从 $1.40/$4.40 降到 $0.56/$1.76</a></h3>
+      <span class="src">来源：聚模合「大模型优惠速递」（每周更新，引 OpenCode Zen 官方价格页）· 2026-12</span>
+      <p>订阅制编程工具的定价开始主动下探：OpenCode Zen 把 GLM-5.3 从每百万 token 输入 $1.40、输出 $4.40 直接降到 $0.56、$1.76，降幅 60%；DeepSeek V4.1 Flash 同步下调，Mistral Large 4 打五折。这类"平台自带价"和你直接去厂商 API 买是两套账：同样一个 GLM-5.3，走 Zen 已经低于不少中转商。做法很朴素：把常用的两三个模型在每个渠道的现价列一张表，按"输出 token 单价 × 你的输出占比"排序，别只看输入价——编程任务里输出往往是大头。</p>
+      <span class="tag">降价 60%</span><span class="tag">GLM-5.3</span><span class="tag">输出价是大头</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.jumohub.com/prices/" target="_blank">OpenRouter 免费池换血：11 个 :free 模型，新上的 GLM 5.3 与 Muse Ember 都是 1M 上下文</a></h3>
+      <span class="src">来源：聚模合（引 OpenRouter 官网免费模型页）/ OpenCode Zen 价格页 · 2026-12 下旬</span>
+      <p>现役免费名单：Nemotron 3 Ultra、Nemotron 3.5 Super VL、Nemotron 3.5 Lightning、Nemotron 3 Nano Omni、Gemma 4 26B、Gemma 4 31B、Flint 1.1、Liquid LFM3-1.7B、ScaleDown Toolcall、Meta Muse Ember 1.1（1M 上下文）、智谱 GLM 5.3（1M 上下文，新上）。限额没变：每分钟 20 次请求、每天 50 次，累计充值满 $10 后提到每天 1,000 次，邮箱注册免绑卡。两件要注意：名单会掉——Dots3-Note Preview 11-25 再次下线、百度 ERNIE 5.5 Flash Preview 已转付费移出；免费档内容通常会被用于改进产品，敏感内容别往里送。另有一条并行选项：OpenCode Zen 免费档也有 12 个模型（含 DeepSeek V4.1 Flash Free、Hy4 flash Free、Muse Ember 1.1 Free 等），适合做"多供应商兜底"的降级链。</p>
+      <span class="tag">11 个免费模型</span><span class="tag">1M 上下文免费</span><span class="tag">充 $10 提额</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://llmpricing.dev/zh/" target="_blank">同一个模型最高 25 倍差价：Kimi K3.1 Pro 官方 ¥13.41/¥67.06，最低渠道 ¥1.34/¥27.87</a></h3>
+      <span class="src">来源：LLM Pricing 比价站（1400+ 模型 × 332+ 家服务商，2026-12 快照）· 2026-12-26</span>
+      <p>比价站把"官方价"和"全网最低"并排放，差距比想象的大：Kimi K3.1 Pro 官方每百万 token 输入 ¥13.41 / 输出 ¥67.06，最低渠道做到 ¥1.34 / ¥27.87，约 25 倍；Claude Opus 5.5 官方 ¥26.82 / ¥134，最低 ¥6.03 / ¥30.17，约 8.9 倍；MiniMax-M3.1-Flash 官方 ¥1.01 / ¥4.02，最低 ¥0.13 / ¥0.54，约 15 倍；连 GPT-6 Luna 这种低价档也有 8 倍空间。但差价不是白捡的：便宜渠道多为非官方中转，可能限上下文（Kimi 在低价渠道上下文常被收紧）、有排队与限速、数据落点不明。实用规则是：非敏感的批量任务走低价渠道，涉及客户数据或需要稳定 SLA 的走官方；先把"每通过一个任务的成本"算出来，再决定渠道，而不是只看单价。</p>
+      <span class="tag">25× 价差</span><span class="tag">中转风险</span><span class="tag">按通过成本比价</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://blog.8ooc.cn/posts/cheap-api-price-summary/" target="_blank">零成本 API 栈清单：Vaaya 每天 20 万 token、Groq 20 万、Cloudflare 1 万 Neurons</a></h3>
+      <span class="src">来源：AI 薅羊毛实测（42 行免费额度逐行核对，12-27 更新）/ Vaaya 免费 LLM API 核对表（13 家）· 2026-12-27</span>
+      <p>把"完全免费"的几条凑在一起，可以撑起一个小型 agent 的日常用量：Vaaya 提供 GPT-OSS 120B、DeepSeek V4.1 Flash、Gemma 4 26B 与 GPT-OSS 20B，每天 20 万 token、每分钟 30 次请求，需要一个注册满 90 天的 GitHub 账号，午夜 IST（18:30 UTC）重置；Groq 的 GPT-OSS 120B 每天 20 万 token、每分钟 10 次；Cloudflare Workers AI 每天 1 万 Neurons（00:00 UTC 重置）；Gemini 免费层 Flash-Lite 每天约 500 次、Gemma 每天 14,400 次；OpenRouter 的 :free 每天 50 次（充 $10 后 1,000 次）；Cohere 试用 key 每月 1,000 次调用。注意三条边界：这些额度都不适合生产、Gemini 与 NVIDIA NIM 的免费/试用内容可能被用于改进产品、Cohere 试用 key 明确禁止商用。把它们写成"主模型失败→切免费档"的降级链，比单押一家稳。</p>
+      <span class="tag">每天 20 万 token</span><span class="tag">免绑卡</span><span class="tag">降级链</span>
+    </div>
+  </section>
+
+  <!-- 三、GitHub 热门 -->
+  <section class="block">
+    <h2><span class="badge repo">GitHub 热门</span> GitHub 上与 AI 相关的热门项目</h2>
+
+    <div class="item">
+      <h3><a href="https://synon.co.jp/article/news/2026-12-28-github-ai-daily" target="_blank">12-28 日榜：dsh-Go +1,863 两天连冠，blood-browser 用"Blood 语言"从零写浏览器</a></h3>
+      <span class="src">来源：GitHub AI 日榜（2026-12-28）/ RepoRadar 12-27 报告 · 2026-12-28</span>
+      <p>ccch1mneyyy/dsh-Go 今日 +1,863、总星 8.17 万，连续两天第一——把 DeepSeek Harness、Claude Code、Codex 等 agent 直接跑在手机本体上，也能远程操作 PC。第二是新面孔 context-dot-dev/blood-browser（+1,321，总 3,087）：一个用自造语言 Blood 从零写的无头浏览器，兼容 Playwright、Puppeteer、Selenium 与 MCP——agent 的"眼睛"开始自己造底层，而不是在 Chromium 上打补丁。第三 walidboulanouar/freefall +938，自称 OpenAI Skydive 的开源替代，语音加屏幕的 agent。第四 wrong-nebula/sculta +862（总 4.02 万）：面向 agent 的纯 Rust 3D 建模引擎，只有 1.2MB。第五 yetone/alma +679、第六 codeWithNitish01/OpenUltron +559（Windows/Android 语音助手，能代操作电脑手机）、第九 deepseek-ai/deepseek-harness +421（总 30.1 万，架构核心是"一切皆插件"）。</p>
+      <span class="tag">两天连冠</span><span class="tag">自造语言浏览器</span><span class="tag">1.2MB 3D 引擎</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://reporadar.spreix.com/reports/daily/2026-12-27" target="_blank">Agent-Reach 一天 +1,925：给 agent 一双能穿登录墙、读中文平台的眼睛</a></h3>
+      <span class="src">来源：RepoRadar 12-27 日报 / HotRepo 回榜记录 · 2026-12-27</span>
+      <p>Panniantong/Agent-Reach 在 12-27 单日 +1,925、总星 12.6 万，是当天全榜增星最多的项目：一条命令让 agent 读取与搜索 Twitter、Reddit、YouTube、GitHub、Bilibili 等平台，包括登录墙后面的内容和中文站点。它的热门原因很直接——模型能力再强，agent 也常常卡在"打不开网页/搜不到中文内容"这一步，补齐的是数据入口。同一天另一个大幅上涨的是 HeyPuter/everything（+1,465，总 1.31 万，MIT）：一仓库重建 Excel、Slack、Photoshop 之类的日常软件 Web 版，主打可自托管替代品。一个补"入口"，一个补"工具"，都是让 agent 与人都少付订阅费的路子。</p>
+      <span class="tag">+1,925</span><span class="tag">跨平台读取</span><span class="tag">自托管替代</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://synon.co.jp/article/news/2026-12-28-github-ai-daily" target="_blank">NVlabs 的 nanolize 排到第七：口号是"start nano, stay nano"，专治 agent 的 token 浪费</a></h3>
+      <span class="src">来源：GitHub AI 日榜（2026-12-28）/ future-agi 与 popost 条目 · 2026-12-28</span>
+      <p>NVlabs/nanolize 今日 +474、总 4,019，排第七，仓库标语很有意思："Start nano. Stay nano. Nano code2video."——主题是 coding agent 的 token 效率，可以理解为把"用小模型把事情做完"做成一套可量化的方法论，也接上了英伟达前一天的 nano-code2video（生成可编辑 3D 场景）。同榜还有两个方向值得记：future-agi/omega +473（总 6,748），长时运行、可自我改进的自主 agent 框架；PopostAI/popost +379，用 agent 把热门视频与图片"重制"成自己的版本；doorlessai/explainer-video +345（总 7,051），复现上百个 3D/动画科普频道的视觉风格，作为 agent 技能分发。从"把事做完"转向"用更少的 token 把事做完"，是这一周榜单最明显的新叙事。</p>
+      <span class="tag">token 效率</span><span class="tag">NVlabs</span><span class="tag">自改进 agent</span>
+    </div>
+  </section>
+
+  <p style="font-size:12px;color:#6b7280;margin-top:26px;">说明：内容基于公开网络资讯整理，仅作信息汇总，不构成任何使用建议；价格与额度以各厂商官方实时页面为准。</p>
+</main>
+
+<footer class="container">
+  <p>由豆包定时任务自动生成 · 内容基于公开网络资讯整理，仅供学习参考</p>
+</footer>
+</body>
+</html>
