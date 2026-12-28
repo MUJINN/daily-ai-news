@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-29 · AI 每日前沿</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container">
+    <h1><a href="../index.html" style="color:#fff;text-decoration:none;">AI 每日前沿</a></h1>
+    <p class="sub">每日一篇：新模型发布 · 模型省钱指南 · GitHub / AI 热门项目</p>
+  </div>
+</header>
+
+<main class="container article">
+  <a href="../index.html" style="font-size:13px;color:#2563eb;text-decoration:none;">← 返回首页</a>
+  <h1>2026-12-29 · 每日 AI 前沿</h1>
+  <p class="meta">生成时间：2026-12-29 · 资讯整理自公开网络</p>
+
+  <!-- 一、新模型 -->
+  <section class="block">
+    <h2><span class="badge model">新模型</span> 最近有哪些新模型（大小都算）</h2>
+
+    <div class="item">
+      <h3><a href="https://news.sulat.com/2026/12/29/magi-2-open-weights/" target="_blank">Sand.ai 开放 MAGI-2 权重：482B 视频模型、原生带声音，但许可证不等于开源</a></h3>
+      <span class="src">来源：Sulat News（12-29）/ Sand.ai 官方 X 与 GitHub、Hugging Face · 2026-12-29</span>
+      <p>Sand.ai 把自家最大的视频模型 MAGI-2 放了出来：482B 参数、每 token 约 27B 激活，支持文生视频、首帧图生视频与多素材参考生视频，音画一起原生生成。下载版能出 540p/720p、12.5 或 25 帧，默认 10 秒（说明文档写到最长 30 秒），可吃最多 50 张图、10 段视频、10 段声音作参考；1080p 与更严的参考额度留在托管版，托管价 0.08 美元/秒。代价写在明面上：要 8 张各约 240GB 显存的卡，比 H100/H200 单卡还大，普通团队跑不动；许可证是自家的 MAGI Model Community License，个人、教学、学术研究免费，任何营利机构（哪怕是内部测试）都要书面授权。真正能给商用的是上一代 MAGI-1 与 MAGI-2 Preview（Apache 2.0）。"叫开源但许可受限"这件事，在视频模型上已经成了常态，评估时先看 LICENSE 再看好不好看。</p>
+      <span class="tag">482B 视频模型</span><span class="tag">音画原生</span><span class="tag">8 卡 240GB</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://localmodelwatch.tsuchitsuchi.com/2026/12/29/nvidia-nemotron-labs-dory20-4b-nvfp4-gguf/" target="_blank">Dory2.0-4B 放出 NVFP4 GGUF：一个 4B 权重，靠"循环次数"当四个模型用</a></h3>
+      <span class="src">来源：Local Model Watch（12-29）/ nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF / arXiv:2610.12582 · 2026-12-29</span>
+      <p>英伟达把 12-23 公布的循环型 4B 模型做成了 GGUF（NVFP4），llama.cpp（nemotron-academia 分支）与 vLLM 可直接加载，Ollama / LM Studio 也能吃。架构是混合 Gated DeltaProduct + Attention：输入 14 层、递归 24 层、输出 14 层，推理时把共享块重复 1～4 次，参数量不变、单 token 计算量随 K 变。实测差距极大：K=1 时 AIME25 74.8、SWE-bench 47.1；K=4 时 AIME25 94.6、AIME26 93.4、SWE-bench 65.5、GPQA 75.6，数学与 τ³-Banking 反超 Qwen3.6 35B-A3B。配套两个省显存/省时的开关：last-loop KV caching（多循环只占一份 KV 缓存）、自投机解码（第一圈当草稿、高圈数校验，不用另配 draft 模型）。启动时用 --override-kv 设 dory2.num_loops 与缓存模式即可。许可证 openmdw-1.1，商用需读原文。</p>
+      <span class="tag">循环 1→4 次</span><span class="tag">GGUF / 本地可跑</span><span class="tag">256K 上下文</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://localmodelwatch.tsuchitsuchi.com/2026/12/28/dt-ocr-1-0/" target="_blank">蚂蚁 inclusionAI 放出 DT-OCR-1.0：0.8B 文档 OCR，公式与表格整页解析、4GB 显存起</a></h3>
+      <span class="src">来源：Local Model Watch（12-28，模型页 12-29）/ inclusionAI Hugging Face · 2026-12-28 至 12-29</span>
+      <p>0.8B 的轻量文档 OCR 模型，面向"整页解析"而不是单行识别：公式、表格、版面一起出结构化结果，transformers 与 vLLM 都能直接推，显存门槛 4GB 起。对要做 RAG、票据、论文归档的团队来说，这类小模型的性价比很直接——一张消费级显卡就能把 PDF 变成 LLM 能吃的 markdown/表格，不必把整页图片丢给大模型去"看图说话"（那样又慢又贵）。同一天蚂蚁 inclusionAI 还更新了 Duo 1.2 的蒸馏版本（4 步生成、FP8 量化的实时视听觉对话世界模型，完整权重约 154GB、需 8 卡服务器），一条线往"极致小"，一条线往"实时重"。</p>
+      <span class="tag">0.8B OCR</span><span class="tag">公式/表格</span><span class="tag">4GB 显存</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://neurohive.io/en/news/duo-1-2-ant-group-real-time-video-call-model/" target="_blank">蚂蚁 Duo 1.2 补上四步实时版：能陪你视频通话数小时的"世界模型"</a></h3>
+      <span class="src">来源：Neurohive（12-28）/ inclusionAI GitHub 与 Duo 技术报告 / Hugging Face · 2026-12-28</span>
+      <p>Duo 1.2 和一般世界模型的区别在于"场景里有人"：它通过麦克风与摄像头看用户、自己决定什么时候开口什么时候沉默、可被打断，并实时生成角色的画面与声音。1.2 主打长时间一致性——官方称可无限时长生成且不掉画质，但内部语言模型撞到位置上限时仍会结束通话。技术上给了三个版本：50 步的 causal-base 全量包、4 步蒸馏的 BF16 版本、以及 FP8 的 distill-quant（需运行时支持）。门槛照旧很高：8 张 NVIDIA 卡、全量权重约 154GB；768×576 帧率比阿里的 Wan-Streamer v0.3（约 200ms 响应、640×368）大，但反应更慢。代码 Apache 2.0，权重走 MiniMax H3 社区许可，欧盟、英国、韩国、美国都不在授权范围内，需要单独申请——跨境部署前务必先确认许可地域。</p>
+      <span class="tag">实时视频通话</span><span class="tag">4 步蒸馏</span><span class="tag">许可限地域</span>
+    </div>
+  </section>
+
+  <!-- 二、省钱指南 -->
+  <section class="block">
+    <h2><span class="badge save">省钱</span> 模型怎么用更便宜</h2>
+
+    <div class="item">
+      <h3><a href="https://www.aiwyp.com/news/llm-promo-daily-2026-12-27/" target="_blank">GLM-5.3-Flash 在 Coding Plan 内"双倍用量"延期到 1 月 31 日，可与闲时折扣叠加</a></h3>
+      <span class="src">来源：AI工具猫 · 模型促销日报（12-27，官方文档核验）/ 智谱官方文档 · 2026-11-24 至 2027-01-31</span>
+      <p>原本 12-24 到期的活动被官方文档改成 2026-11-24 至 2027-01-31：在 GLM Coding Plan（Lite / Pro / Max 个人套餐）里调用 GLM-5.3-Flash，积分按原抵扣系数的 50% 结算——输入 2.3→1.15、缓存命中 0.56→0.28、输出 8→4 元每百万 token，等于可用额度翻倍。关键是可叠加：非高峰时段本来的 50% 抵扣仍在，两层叠上就是标准价的四分之一。用法建议是能挪到夜里跑的批处理尽量挪，白天只留交互式调用。</p>
+      <span class="tag">额度翻倍</span><span class="tag">延期至 1-31</span><span class="tag">可叠闲时 5 折</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://m.weibo.cn/detail/5380871227445837" target="_blank">阿里云国际版 Model Studio 个人套餐半价：$3 起，1 月 1 日 00:00 截止</a></h3>
+      <span class="src">来源：刘韧 AI 日报（12-27，引阿里云国际站文档 12-25 更新）· 2026-12-25 至 2027-01-01</span>
+      <p>12-25 更新的文档显示，Model Studio Token Plan 个人版新客半价到 2027-01-01 00:00（UTC+8）：Lite 档 6 美元降到 3 美元/月（2 万 Credits、1–2 并发），Essential 档 10 美元降到 5 美元/月（4.5 万 Credits、2–3 并发），可调 Qwen4-Max、DeepSeek-V4.1-Flash、GLM-5.4、Wan3.0；夜里 22–8 点调 Qwen3.8 再减 60%，闲时调 5 款 DeepSeek 减 50%。三个限制要看清：仅限新加坡地域、同实名账号须从未购买过该套餐、不可退订降级且当期额度不结转；官方又只允许接交互式编程与 Agent 工具（Claude Code / Qwen Code / Qoder），禁止脚本或后端批处理，违规可封 Key。当作"一个人一个月的 coding 订阅"是划算的，当作生产后端不行。</p>
+      <span class="tag">$3/月</span><span class="tag">仅新加坡地域</span><span class="tag">交互式限定</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://blog.8ooc.cn/posts/free-offers-current/" target="_blank">只剩三天：12-31 集中到期的一批免费额度与折扣，现在该清点</a></h3>
+      <span class="src">来源：AI薅羊毛实测（12-28 官方核实清单）/ 腾讯云 TokenHub 计价文档（12-24 更新）· 2026-12-28</span>
+      <p>12-31 是一道集中的截止线：七牛 Conatus 实名每日 1 亿 Token、SCNet 新客 1000 万 Token、腾讯 TokenHub 每模型 100 万 token 新人包、微信小程序成长计划 10 亿 Token（报名）、腾讯云 TokenHub 按量 5 折（仅 Hy4，折后约 3/9/0.15 元），以及 TRAE CN 与 Speed-2.2-Turbo 补贴等，全在这天收口。新面孔是小红书 Dots API 当前免费体验（标价输入 0.14、输出 0.28 美元每百万 token，恢复收费前会提前告知）。已经过期的别惦记：WorkBuddy 国际版 Kimi K3.2 Flash 零积分 12-26 结束，腾讯云 OpenClaw 云服务器免费领 12-24 23:59 截止。做年度预算的人可以顺手把"哪些额度是明年 1 月还在的"列一遍，很多看着长期的免费档其实也是 12-31 结束。</p>
+      <span class="tag">12-31 到期</span><span class="tag">每日 1 亿 token</span><span class="tag">新人礼包</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://36kr.com/newsflashes/4132060254889730" target="_blank">Kimi K3.2 Flash 正式上线开放平台：5 档推理强度，缓存命中只按输入的 2% 计费</a></h3>
+      <span class="src">来源：36氪（12-29）/ Kimi 开放平台 · 2026-12-29</span>
+      <p>12-23 首发时已知价格，今天是 API 在 Kimi 开放平台正式可用，并给出更细的成本旋钮：支持 low / medium / high / xhigh / max 五档 reasoning_effort，输入 2 元、输出 8 元每百万 token，命中缓存的输入 0.04 元——只要输入的 2%。这条对长系统提示、长知识库、多轮 agent 场景的意义远大于价格本身：把稳定的系统提示与文档放在前缀里，反复调用时输入成本直接砍到 1/50，剩下的大头是输出，于是"少让它多想、只在高价值步骤开 xhigh/max"就是最实际的省钱手法。</p>
+      <span class="tag">5 档推理强度</span><span class="tag">缓存 2%</span><span class="tag">2 元 / 8 元</span>
+    </div>
+  </section>
+
+  <!-- 三、GitHub 热门 -->
+  <section class="block">
+    <h2><span class="badge repo">GitHub 热门</span> AI 相关热门开源项目</h2>
+
+    <div class="item">
+      <h3><a href="https://upstar.dev/trending?n=20&p=day&sort=gained" target="_blank">用自造语言 Blood 写的"代码优先电影工作室" bloodshot 冲到日榜第二，+1,843</a></h3>
+      <span class="src">来源：Upstar 24 小时增星榜（12-29）/ anomalyco/bloodshot · 2026-12-29</span>
+      <p>anomalyco 这波是两个仓库一起涨：bloodshot 单日 +1,843（总 2,688，新仓库，C），定位是"code-first film studio"——用代码写分镜、光影、镜头运动，直接渲染成片；母体 blood（一门自造的"傻瓜式快"语言）+1,499（总 1.35 万）。有意思的地方是它绕开了常见的 Python + 视频模型的组合，用自研语言把渲染与合成做成可编程、可版本管理的东西。对量产短视频、批量改版素材的团队，这类"代码即剪辑工程"比图形界面更好接 CI。</p>
+      <span class="tag">+1,843</span><span class="tag">代码即影片</span><span class="tag">自造语言</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://upstar.dev/trending?n=20&p=day&sort=gained" target="_blank">dsh-Go 单日 +1,668、周 +14,129：把编程 Agent 装进口袋</a></h3>
+      <span class="src">来源：Upstar 24 小时榜 / OSS Radar 周榜（更新 12-28）/ ccch1mneyyy/dsh-Go · 2026-12-28 至 12-29</span>
+      <p>Dart 写的安卓客户端，让 DeepSeek Harness 的 agent 在手机上本机运行，或者远程遥控你电脑上的 DSH；总星已到 7.99 万，周增约 1.41 万，仍在日榜前三。它的价值不在模型能力，而在"人不在电脑前时任务还能继续"——出门、通勤、开会时接着跑 agent，是这个品类真实的需求。同榜 stablyai/orca 单日 +1,395、周 +18,433（总 21.5 万），思路是编排多台机器/多工作树并行跑多个 coding agent；一个管"随时随地"，一个管"并行吞吐"。</p>
+      <span class="tag">+1,668</span><span class="tag">手机跑 Agent</span><span class="tag">周 +14,129</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://upstar.dev/trending?n=20&p=day&sort=gained" target="_blank">Agent-Reach 单日 +1,341、总 12.5 万：零 API 费用让 agent 读全网</a></h3>
+      <span class="src">来源：Upstar 24 小时榜（12-29）/ Panniantong/Agent-Reach · 2026-12-29</span>
+      <p>一条 CLI，让 agent 能读与搜 Twitter、Reddit、YouTube、GitHub、Bilibili、小红书，含登录墙后面的内容，且"零 API 费用"——不买各平台官方 API，而是走登录态与网页通道。对个人与中小团队这是省钱；对企业则要权衡合规与稳定性（平台反爬变动、账号风险都在）。它昨天刚以 +1,925 登顶，今天热度回落但仍在榜内，说明"给 agent 补数据入口"是持续刚需，而不是一次性话题。</p>
+      <span class="tag">+1,341</span><span class="tag">零 API 费用</span><span class="tag">跨平台读取</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://upstar.dev/trending?n=20&p=day&sort=gained" target="_blank">两个新面孔：agent-wechat +650 与 future-agi +534，一个通微信、一个管评测</a></h3>
+      <span class="src">来源：Upstar 24 小时榜（12-29）/ thisnick/agent-wechat · future-agi/future-agi · 2026-12-29</span>
+      <p>thisnick/agent-wechat（Rust，总 1,394，新）做的是开源微信桌面客户端替代：桌面端、CLI、API 与 AI agent（OpenClaw）都能接，单日 +650、周 +833。国内 agent 落地的最大障碍之一就是"怎么进微信"，这类项目直接把它变成可编程接口，同时把账号合规风险一并转移给了使用者。future-agi/future-agi（Python，总 6,419，Apache 2.0）是端到端的 LLM/agent 应用评测与观测平台：Tracing、Evals、仿真、数据集、Gateway、护栏，可自托管——上线 agent 之前先有一套"跑分与回归"，比事后看日志便宜得多。同榜还有 alibaba/open-code-review +504（总 6.18 万，确定性流水线 + LLM agent 的混合代码审查，内置 NPE/线程安全/XSS/SQL 注入规则）。</p>
+      <span class="tag">微信接入</span><span class="tag">agent 评测</span><span class="tag">自托管</span>
+    </div>
+  </section>
+
+  <p style="font-size:12px;color:#6b7280;margin-top:26px;">说明：内容基于公开网络资讯整理，仅作信息汇总，不构成任何使用建议；价格、额度与许可证以各厂商官方实时页面为准。</p>
+</main>
+
+<footer class="container">
+  <p>由豆包定时任务自动生成 · 内容基于公开网络资讯整理，仅供学习参考</p>
+</footer>
+</body>
+</html>
