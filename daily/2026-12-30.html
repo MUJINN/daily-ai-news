@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-30 · AI 每日前沿</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container">
+    <h1><a href="../index.html" style="color:#fff;text-decoration:none;">AI 每日前沿</a></h1>
+    <p class="sub">每日一篇：新模型发布 · 模型省钱指南 · GitHub / AI 热门项目</p>
+  </div>
+</header>
+
+<main class="container article">
+  <a href="../index.html" style="font-size:13px;color:#2563eb;text-decoration:none;">← 返回首页</a>
+  <h1>2026-12-30 · 每日 AI 前沿</h1>
+  <p class="meta">生成时间：2026-12-30 · 资讯整理自公开网络</p>
+
+  <!-- 一、新模型 -->
+  <section class="block">
+    <h2><span class="badge model">新模型</span> 最近有哪些新模型（大小都算）</h2>
+
+    <div class="item">
+      <h3><a href="https://tsnmedia.org/minicpm-o-open-weights/" target="_blank">MiniCPM-o 5.5 权重开源（Apache 2.0）：第一个原生全双工全模态 agent，能边聊边调工具</a></h3>
+      <span class="src">来源：TSN（12-29）/ OpenBMB 官方模型页与 GitHub、Hugging Face / i10X 硬件实测 · 2026-12-29 至 12-30</span>
+      <p>OpenBMB 在 12-29 放出 MiniCPM-o 5.5 的权重与代码，license 是 Apache 2.0（可商用，这是本次最实际的变化——12-23 先上的是托管 API，12-24 本栏目已报过 API 版本）。架构 35B-A3B MoE，前代是 9B 稠密，这代总参数接近四倍。核心是 OmniAgent-Flow：每个时间片先出语音，剩余算力用来推理和发工具调用，工具结果异步返回，所以它在你说话时也能继续看、继续说、继续干活；DuFlex 还能设定"监测什么、什么时候开口、用语音还是界面回应"。官方自测：Omni-StreamingEval 76.6（豆包 Seed Realtime 1.0 是 61.5）、FDB v1.5 86.4（GPT-Live-1 是 80.1）、FDB v3 多步工具任务首次完成率 60%。注意这些分数全部来自厂商自己，没有第三方复现。</p>
+      <span class="tag">35B-A3B MoE</span><span class="tag">全双工+工具</span><span class="tag">Apache 2.0 可商用</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://i10x.ai/news/minicpm-o-5-5-open-weights-hardware-benchmarks" target="_blank">开源了不等于跑得动：四档权重格式与真实硬件门槛，"iPad 7.58GiB"该怎么读</a></h3>
+      <span class="src">来源：i10X 硬件与基准核查（12-29）/ OpenBMB 部署指南（llama.cpp-omni、SGLang-Omni、vLLM-Omni）· 2026-12-29</span>
+      <p>官方那句"LES 2.0 把显存从 42.4GiB 压到 7.58GiB、P95 决策延迟 2.28 秒→0.88 秒、M4 iPad 能跑"是真的，但它指的是特定优化配置，不是下载体积也不是标准安装的占用。按实际文件算：BF16 原始权重约 67GiB（SGLang 指南说约 72GB，需大显存卡）；AWQ / GPTQ 各约 22.45GiB；GGUF Q4_K_M 主文件 19.71GB、连音频与视觉件合计约 22.97GB。运行档位分三档：32GB 内存的 Mac 用 llama.cpp-omni 可以跑（35GB 磁盘），但工具调用会拖到"每 1 秒音频耗 1.25 秒算力"导致语音卡顿，官方要求此时加 --disable-fc 只做纯对话（约 0.8 秒/秒，流畅）；服务器侧 vLLM-Omni 纯聊天 1 张 H100 80GB，实时对话 + 工具调用要 2 张。想先试效果，用官方托管 demo 比下载 70GB 更划算。</p>
+      <span class="tag">BF16≈67GiB</span><span class="tag">GGUF Q4≈23GB</span><span class="tag">2×H100 才带工具</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://36kr.com/newsflashes/4132983757579782" target="_blank">智平方开源类脑具身大模型 AlphaBrain 2.0：RoboTwin 平均 93.22%，是 π0.5 的近两倍</a></h3>
+      <span class="src">来源：36氪（12-29）/ CNMO 报道（12-29）/ 智平方技术报告与开源仓库 · 2026-12-29</span>
+      <p>智平方 12-29 发布并同步开源新一代类脑架构具身模型 AlphaBrain 2.0，整体错误率较上代下降 40%。它有两种工作方式：联动 GPT 等通用模型一起规划，或者脱离外部大模型独立作业；具备小时级任务记忆、毫秒级响应和端侧自我进化。评测数字相当硬：RoboTwin 2.0 多任务联合训练，只用常规场景示范数据微调，50 项任务在常规与随机场景各测 100 次，成功率 94.92% 与 91.52%，平均 93.22%，接近 Physical Intelligence π0.5 的两倍；RoboDojo 42 项任务 6300 次仿真综合 50.87 分、五维平均成功率 46.83%，约为英伟达 GR00T N1.7 的 36 倍，泛化测试只掉 1.57 分。工程设计上两个细节值得记：一是"内生置信度"——生成动作时同步产出不确定性信号，犹豫累积到阈值就让机器人减速、暂停或求助；二是 Harness-Friendly 接口，从预训练起就接受文字、目标点、夹爪三维位姿与子目标图像四种引导，同一张卡上全加上单次推理耗时变化不到 1%。</p>
+      <span class="tag">具身/开源</span><span class="tag">RoboTwin 93.22%</span><span class="tag">端侧自我进化</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://localmodelwatch.tsuchitsuchi.com/2026/12/30/minicpm-o-55-vl-only-dspark/" target="_blank">配套草稿模型 DSpark 放出：389M 参数、5 层、每次前向 15 个 token，4GB 显存起加速</a></h3>
+      <span class="src">来源：Local Model Watch（12-30）/ openbmb/MiniCPM-o-5_5-VL-only-DSpark / arXiv:2607.05147 · 2026-12-30</span>
+      <p>这是 MiniCPM-o 5.5 官方配套的投机解码草稿件，专门为了"少等"而生：5 层、3.89 亿参数，与目标模型的 tokenizer 严格配对，单次前向一次吐 15 个候选 token，再由目标模型批量校验。它只支持文本与视觉任务，不支持双工（也就是不能替实时语音那条路径加速）。背后的论文是 DSpark：并行草稿 + 置信度调度的半自回归生成 + 自适应负载校验，本质是把"草稿该写多长"变成可预测的调度问题。硬件上 4GB 显存起，可以和主模型同卡，也可以放在小设备侧。这类"小模型给大模型打草稿"的路线，今年在端侧推理里越来越常见——比换更小的主模型更保精度，比纯靠硬件更省钱。</p>
+      <span class="tag">389M 草稿</span><span class="tag">15 token/前向</span><span class="tag">4GB 显存</span>
+    </div>
+  </section>
+
+  <!-- 二、省钱指南 -->
+  <section class="block">
+    <h2><span class="badge save">省钱</span> 模型怎么用更便宜</h2>
+
+    <div class="item">
+      <h3><a href="https://www.jumohub.com/prices/" target="_blank">TRAE 的 Seed-2.2-Turbo 补贴今天（12-30）就是最后一天，会员 2.5 折</a></h3>
+      <span class="src">来源：聚模合促销页 / TRAE 官方文档 / AI工具猫促销日报（12-30）· 2026-12-30</span>
+      <p>如果你在 TRAE 里跑任务，今天是这波补贴的截止日：Seed-2.2-Turbo 全量用户 5 折（积分系数 0.22→0.11）、付费会员 2.5 折（→0.05），Seed-2.1-Turbo 0.4→0.2（会员 0.1）、Seed-Code 0.12→0.06（会员 0.03）；DeepSeek-V4.1-Flash、V4.1-Flash-1214、V4-Pro 则是空闲时段 5 折。官方没写具体截止时刻，高峰期可能排队，别卡在晚上 11 点才跑。同一时间上线的还有 TRAE 中国版"邀请新用户得积分"（至 2027-01-08）：每成功邀请 1 位首次注册并登录桌面端的新用户得 500 通用积分，单账号最多 5 次、封顶 2500；被邀请人有新人礼（瑞幸 21 元/15 元券或 500 积分），新用户另享 1500 积分，积分 31 天内有效。对团队来说，"拉同事上车"比单独买额度更划算，但要算清积分有效期。</p>
+      <span class="tag">今天截止</span><span class="tag">会员 2.5 折</span><span class="tag">邀请 500 积分/人</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.aiwyp.com/news/llm-promo-daily-2026-12-30/" target="_blank">讯飞 AStudio 订阅玩"连续包月特惠"：标准版 16.8 元/月、高级版 56.8 元/月，还送积分</a></h3>
+      <span class="src">来源：AI工具猫 模型促销日报（12-30）/ 讯飞星辰 AStudio 官方《订阅与积分》文档 · 2026-12-30</span>
+      <p>新增收录的一条订阅制优惠：AStudio 标准版连续包月限时 16.8 元/月（单月购买 36.8 元，包年 158 元≈13.2 元/月），每月 4000 积分（基础 2000 + 限时赠 2000），每日登录再赠 200，积分增购 9 折；高级版连续包月 56.8 元/月（单月 128.8 元，包年 538 元≈44.8 元/月），每月 15000 积分（基础 6000 + 赠 9000），每日登录 400，增购 8 折。体验版 0 元，新客登录限时领 1000 积分（3 个月有效）。算账要点：连续包月比单月便宜一半多、包年又比连续包月再省约 20%；但积分按月刷新、当月不清零结转下月，月度按 31 天、年度按 372 天计——也就是说"买长期"适合稳定高频用，偶尔用的人拿体验版 + 每日登录积分就够。另外两个坑：赠予积分与登录积分属活动权益、官方可调；套餐有效期内不支持跨版本升降级。</p>
+      <span class="tag">16.8 元/月</span><span class="tag">积分月度清零</span><span class="tag">体验版 0 元</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://help.aliyun.com/en/model-studio/model-pricing" target="_blank">把批处理挪到"闲时"：DeepSeek 官方夜间价只有高峰的一半，Gemini Helium 还有免费层</a></h3>
+      <span class="src">来源：阿里云百炼模型价格页（12-28 更新）/ AICheap 价格对比（12-28）/ AI工具猫促销日报（12-30）· 2026-12-28 至 12-30</span>
+      <p>同一家厂商、同一个模型，价格可以差一倍——差别只在调用时间。DeepSeek V4-Flash 高峰（周一至周五 9:00–12:00、14:00–18:00，北京时间，不含法定节假日）输入 2 元 / 输出 8 元每百万 token，闲时（其余时段，含周末与节假日全天）1 元 / 4 元；V4-Pro 高峰 9 / 27 元，闲时 4.5 / 13.5 元；V4.1-Flash 则是 2 / 8 元对 1 / 4 元，缓存命中低至 0.02 元。这是常规定价结构、没有截止日期，所以最省钱的做法不是等促销，而是把"不着急"的活排进夜里：批量打标、离线评测、数据清洗、夜间回归测试，全部改到闲时窗口跑，账单直接腰斩。另一条零成本路径是 Gemini Helium——2026-12-18 发布的 gemini-helium 在 Gemini API 与 AI Studio 免费层里输入、输出（含思考 token）与隐式缓存全为 0，标准 Google 账号即可调、不用绑卡（代价是数据用于改进产品）；付费层 1.5 / 7.5 美元，Batch 再打 5 折。对照 Gemini Carbon 的 4 / 20 美元，Helium 的价格档位说明"选对型号"本身比"讲价"更有效。</p>
+      <span class="tag">闲时半价</span><span class="tag">周末全天闲时</span><span class="tag">Helium 免费层</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.aiwyp.com/news/llm-promo-daily-2026-12-30/" target="_blank">预存卡的算法：讯飞 Spark-X2.6 充 700 得 1000，折到 4.2 折，但 12-31 就结束</a></h3>
+      <span class="src">来源：AI工具猫 促销日报（12-30，复核星火"2026 年终钜惠"官方页）/ 讯飞开放平台活动页 · 2026-12-30</span>
+      <p>很多人只看"6 折"，忽略了预存卡能再叠一层。Spark-X2.6 现价是 6 折：输入 0.9 元 / 输出 3.6 元每百万 token（标价 1.5 / 6）。如果在活动期买"充 700 得 1000"的预存卡（余额永久有效），用余额抵扣按量账单后，等效单价变成输入 0.63 元 / 输出 2.52 元，约合 4.2 折。这套算法的适用前提是"你真的会用到 1000 元额度"：预存卡本质是预付，钱先出去、余额不失效但也不退，用量不到 700 元就等于自己给自己打了折上折的亏。同期可叠加的还有星辰 MaaS 新用户 10 亿 Token 免费额度与 12-31 到期的二十多条促销（腾讯云 TokenHub 按量 5 折仅 Hy4、Token Plan DeepSeek-V4.1-Flash-1214 三折、Kimi K2.8 Preview 八折、GitHub Copilot Fusion 七折等）。建议今天就做一件事：把"12-31 到期"的清单拉出来，按真实用量排优先级，只囤确定会用完的那几张。</p>
+      <span class="tag">充 700 得 1000</span><span class="tag">等效 4.2 折</span><span class="tag">12-31 截止</span>
+    </div>
+  </section>
+
+  <!-- 三、GitHub 热门 -->
+  <section class="block">
+    <h2><span class="badge repo">GitHub 热门</span> AI 相关热门开源项目</h2>
+
+    <div class="item">
+      <h3><a href="https://ai-frontier.auto-link.com.cn/github?since=weekly" target="_blank">Decepticon 周增 5,795、日增 2,409：把"红队"做成一条自主攻击链</a></h3>
+      <span class="src">来源：AI 前沿 GitHub 周榜（12-30 06:00 更新）/ MeetNewAI 日榜（12-28 快照）/ BitterSecurity/Decepticon · 2026-12-28 至 12-30</span>
+      <p>BitterSecurity/Decepticon（Python，总 3.0 万星、fork 5,315）是本周最猛的"安全向"项目：面向授权红队演练的自主攻击链 agent，在 Kali 沙箱里从侦察一路做到 C2，用自己的容器服务组织任务、验证与证据记录——注意最后这点，它把"每个发现都绑定到真实抓到的流量"当成设计目标，而不是让模型凭感觉报漏洞。这类工具的价值和风险是一体两面：对企业内部演练很有用，但一旦权限边界没收紧，就是现成的攻击加速器。实践建议是按"最小授权 + 隔离沙箱 + 人工复核"三段走，先在测试网段跑通取证流程，再谈自动化程度。</p>
+      <span class="tag">周 +5,795</span><span class="tag">授权红队</span><span class="tag">证据链</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://upstar.dev/t/ai-agents?n=30&p=week" target="_blank">anarlog 周增 2,923：本地优先的会议 AI 记事本，Rust/GPUI 写的 Granola 替代品</a></h3>
+      <span class="src">来源：Upstar AI agents 周榜（12-23 至 12-29）/ fastrepl/anarlog · 2026-12-29</span>
+      <p>fastrepl/anarlog 的卖点很具体：不派机器人进会议（也就不会被参会人发现或拒绝），数据全在本机 SQLite 里，模型走 BYOK（自己的 key、自己的账单），界面用 Rust + GPUI 原生实现。它解决的是"会议纪要 SaaS 要上传全部录音"这个信任问题——对法务、医疗、投行这类不能把对话外传的团队，本地优先是刚需而不是偏好。同类思路今年在工具链里越来越常见：本地数据库 + 自带密钥 + 不经过第三方中转，成本可控且可审计。适合拿来替换按月订阅的云端会议助手，代价是你要自己维护模型配置与转写质量。</p>
+      <span class="tag">周 +2,923</span><span class="tag">本地 SQLite</span><span class="tag">BYOK</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://upstar.dev/trending?n=50&p=day&sort=gained" target="_blank">Pirate Context Protocol 日增 683、周 +1,258：一个链接就能把 LLM 连到你控制的任何东西</a></h3>
+      <span class="src">来源：Upstar 日榜（12-30 05:51）/ thom-heinrich/piratecontextprotocol · 2026-12-30</span>
+      <p>PCP 的命题一句话：打开一个链接，是几乎每个 AI agent 都会做的事——所以不用插件、不用 SDK、不用厂商审核，只要给模型一个 GET 链接，就能连上你自己的服务。它甚至直接把"写操作走 GET"当成特性（作者自己也吐槽"我们知道这样很邪恶"），换来的是零集成成本。这在工程上属于"能用但不该用于生产"的那类方案：URL 可被日志、Referer、缓存泄漏；无请求体验证就做不了幂等；GET 带副作用会让任何预取、爬虫、浏览器预览误触发。真正有价值的用法是"只读侧"——把状态、报表、只读查询暴露成一个链接，让你已有的 agent 立刻能读，写操作再单独走带校验的路径。</p>
+      <span class="tag">日 +683</span><span class="tag">零集成</span><span class="tag">GET 写操作的风险</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://meetnewai.com/github-ai/today?t=20261229" target="_blank">OmniRoute 日增 382：MIT 许可的 AI 网关，一个端点接 375 家服务商、1,400+ 模型</a></h3>
+      <span class="src">来源：MeetNewAI 日榜（12-29 快照，统计至 12-28）/ cheaper-inference/OmniRoute · 2026-12-29</span>
+      <p>cheaper-inference/OmniRoute（TypeScript，总 9.75 万星）把自己定位成"便宜推理"的路由层：MIT 许可、单端点对接 375 家服务商与 1400 多个模型。名字已经说明了它的野心——不是又一个模型客户端，而是把"同一模型在不同渠道价差可达几十倍"这件事变成可编程的选择。配合最近的价格页能看到现实：DeepSeek V4.1 Flash 官方 0.15 美元输入、最低渠道 0.02 美元，Kimi K3.1 Pro 官方 2 美元、最低 0.25 美元，价差 20 倍以上。自建网关的好处是能按任务自动降级、失败自动切换、按成本排序；风险是路由错了模型版本，评测与线上表现会对不上——所以务必把"用了哪个渠道、哪个版本"记进日志，别只记一个模型名。</p>
+      <span class="tag">375 家服务商</span><span class="tag">1,400+ 模型</span><span class="tag">MIT 许可</span>
+    </div>
+  </section>
+
+  <p style="font-size:12px;color:#6b7280;margin-top:26px;">说明：内容基于公开网络资讯整理，仅作信息汇总，不构成任何使用建议；价格、额度、许可证与硬件门槛以各厂商官方实时页面为准。</p>
+</main>
+
+<footer class="container">
+  <p>由豆包定时任务自动生成 · 内容基于公开网络资讯整理，仅供学习参考</p>
+</footer>
+</body>
+</html>
