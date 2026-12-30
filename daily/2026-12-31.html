@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-31 · AI 每日前沿</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container">
+    <h1><a href="../index.html" style="color:#fff;text-decoration:none;">AI 每日前沿</a></h1>
+    <p class="sub">每日一篇：新模型发布 · 模型省钱指南 · GitHub / AI 热门项目</p>
+  </div>
+</header>
+
+<main class="container article">
+  <a href="../index.html" style="font-size:13px;color:#2563eb;text-decoration:none;">← 返回首页</a>
+  <h1>2026-12-31 · 每日 AI 前沿</h1>
+  <p class="meta">生成时间：2026-12-31 · 资讯整理自公开网络</p>
+
+  <!-- 一、新模型 -->
+  <section class="block">
+    <h2><span class="badge model">新模型</span> 最近有哪些新模型（大小都算）</h2>
+
+    <div class="item">
+      <h3><a href="https://www.solcn.com/news/2872" target="_blank">Telegram TinyASR 改用 Apache 2.0：75 种语言、每包 30–38MiB，今天登顶 Hugging Face 全品类</a></h3>
+      <span class="src">来源：solcn（12-29）/ MarkTechPost（12-29）/ Hugging Face TelegramMessenger/TinyASR 模型卡 · 2026-12-29 至 12-31</span>
+      <p>12-17 就放出来的端侧语音识别库 TinyASR，在 12-29 把许可从 GPL-3.0 换成了 Apache 2.0——这一天是整个项目商业价值的分水岭：GPL 时期任何分发了它的应用都得开源自己的代码，闭源产品根本不敢碰；换证之后，保留许可与声明、标注修改文件即可随闭源 App 一起发布。技术上它不是一个大模型，而是 38 个 INT4 量化语言包（覆盖 75 种语言与文字变体），单包 28.7–37.9MiB，加载后约 46MB 内存，约 6000 万参数，纯 CPU 跑、不需要 GPU，还有 WebAssembly 版能在浏览器里跑。Rust 实现、零外部依赖、手写 SIMD 内核（ARM 的 i8mm/dotprod/NEON、x86 的 AVX-512 VNNI、WASM 的 Relaxed SIMD），这是"一份代码跑手机、笔记本、浏览器"的底气。识别分两遍：流式先出实时字幕，录音结束后用 beam=4 的完整上下文再过一遍；输出带标点、大小写、词级时间戳，长文本自动分段，还内置 Silero VAD 与轮次结束检测（语音 agent 用它判断何时该答）。</p>
+      <span class="tag">Apache 2.0</span><span class="tag">75 语言</span><span class="tag">纯 CPU / WASM</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.voiceaispace.com/articles/telegram-tinyasr-on-device-speech-recognition" target="_blank">它的准确率到底在哪一档：19/20 种语言胜 Google ML Kit，但英语不是强项</a></h3>
+      <span class="src">来源：Voice AI Space（12-28）/ Hugging Face Open ASR Leaderboard（12-28 读数）/ 项目自测基准页 · 2026-12-28 至 12-29</span>
+      <p>官方基准页覆盖 73 种语言、209 项测试、25 个对照系统，全部是作者自测。几个能直接用的结论：每包体积上，TinyASR 约 34MB，Google ML Kit 约 50MB、Apple Speech 约 182MB、Whisper Small 488MB、Whisper Large v3 3.1GB；在 20 种语言里有 19 种词错误率低于 ML Kit（英语 7.8% 对 11.6%，法语 8.8% 对 19.2%，印地语 10.4% 对 26.5%）。但它不是全面赢：英语仍是 Apple Speech（7.4%）和 Whisper 系更低；库尔德语（库尔曼吉）FLEURS 词错误率高达 34.8%，是明显的洼地；FLEURS 65 种共通语言里，Whisper Large v3 在 23 种更准（含英语与主要欧洲语言），TinyASR 在其余 42 种（阿拉伯语、印地语、波斯语、越南语等）更低。另有一个必须知道的负面信号：Hugging Face 官方 Open ASR Leaderboard 12-18 把它加入英语短音频榜后，模型在 91 个系统里排第 91（平均词错误率 15.07）——榜单方也确认了它的体积与参数量，但没确认准确性。速度方面，三星 Galaxy Z Fold7 约 39–48 倍实时（1 小时音频约 75 秒），M5 Pro 四线程约 120–155 倍，浏览器单线程约 60–65 倍。两个限制：一次会话只能指定一种语言（多语种音频要先用 4MiB 的 tinylid 判语种），并且没有说话人分离，会议转写分不出谁在说话。</p>
+      <span class="tag">19/20 胜 ML Kit</span><span class="tag">英语非强项</span><span class="tag">HF 榜第 91/91</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://m.huxiu.com/ainews/16807.html" target="_blank">Perplexity Hydra 1 Flash：拿 GLM-5.3-Flash 做 RL 后训练，321B MoE、MIT 许可，独立评测登顶开源权重</a></h3>
+      <span class="src">来源：Hugging Face 模型卡 perplexity-ai/hydra-1-flash（12-21）/ Vals AI 外部评测 / 技术报告 Hydra: Scaling Multi-Agent RL for Research · 2026-12-21</span>
+      <p>这是本周被讨论最多、但国内报道很少的一条：Perplexity 把智谱 GLM-5.3-Flash（321B、288 专家、每 token 激活 8 个）拿去做大规模异步强化学习后训练，产出 Hydra 1 Flash，权重是合并后的 FP8-GPTQ，许可 MIT——也就是开源权重里少见的、允许商用的"研究型 agent 模型"。训练方式值得注意：纯 RL（rank-32 LoRA、CISPO + top-k 分数居中、混合 effort 训练、关键路径延迟与工具成本塑形），对 agent 之间的消息不加任何监督，约 2120 亿 token、12000 个沙箱、1000 张 GB300 跑了约 5 天。所谓 multi-agent 不是抽象概念：多个 peer 共享同一套策略权重，在 JS 沙箱里各自搜索与执行代码，通过共享消息板异步协调。效果上，WANDR 单 agent（K=1）在同等 effort 下比基座高 35 个百分点以上，超过 Claude Sonnet 5.5，并以更低单任务成本追平 Opus 5.5；Vals AI 的独立 harness 里，Legal Research Bench v2 上它是第一名的开源权重模型（12-16 时点），55.77% 只花 0.09 美元，而基座 GLM-5.3-Flash 是 47.60% 花 0.23 美元——花更少的钱拿更高的分。</p>
+      <span class="tag">321B MoE</span><span class="tag">MIT 许可</span><span class="tag">$0.09 单任务</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.aitrove.ai/blog/meta-muse-video-2-muse-image-2-leaderboards-pricing-720p-2026" target="_blank">Meta Muse Video 2 拿下 12 月视频几乎全榜：30 秒带声音、$0.08/秒，"编辑也要算输入的钱"</a></h3>
+      <span class="src">来源：aitrove.ai 榜单一览（12-17 读数）/ Artificial Analysis 与 DesignArena 盲测榜 / Meta Model API 文档 · 2026-12-16 发布，12-17 至 12-31 榜单</span>
+      <p>12-16 发布的 Muse Video 2 是本月视频侧最强的闭源模型，也是理解"榜单第一不等于全场景第一"的好样本。Artificial Analysis 的六张视频榜它拿下五张第一：有声文生视频 Elo 1260（PixVerse V7 是 1209，置信区间不重叠，这是唯一一个明确领先的）、无声文生视频 1248、有声视频编辑 1255、无声编辑 1250、无声图生视频 1184（与 HappyWan 1183 实际打平）；唯一掉队的是有声图生视频，1185 排第三，HappyWan 与 PixVerse V7 都是 1186——一分之差，统计上算平。DesignArena 的盲测偏好榜里它四榜第一，最大优势在多图参考生视频（1416 对 Seedance 2.5 的 1310，领先 106 分），文生视频只领先 10 分。能力口径：单次 4–30 秒（默认 10 秒，官方提示词指南说 10 秒左右是"甜点"）、仅 720p / 24fps、六种画幅；最多 20 张参考图 + 5 段参考视频 + 5 段音频；支持从最后一帧续写、自然语言改片（换人、换衣、加删物体、改运镜甚至改声音），还能把粗糙 3D 预演直接渲染成实拍质感。定价 $0.08/秒，音轨与参考素材不另收费——但输入视频同样按 $0.08/秒计费，所以"改 10 秒"实际是 $1.60 而不是 $0.80，做编辑链路时这一条最容易算漏；另外没有 480p 草稿档，每一次重来都是全价。</p>
+      <span class="tag">30 秒音画同步</span><span class="tag">5/6 榜第一</span><span class="tag">仅 720p</span>
+    </div>
+  </section>
+
+  <!-- 二、省钱 -->
+  <section class="block">
+    <h2><span class="badge save">省钱</span> 模型怎么用更便宜</h2>
+
+    <div class="item">
+      <h3><a href="https://www.aiwyp.com/news/llm-promo-daily-2026-12-30/" target="_blank">今天(12-31)是集中到期日：24 条国内外促销同时关门，最急的几项今晚就没了</a></h3>
+      <span class="src">来源：AI 工具猫「模型促销日报」12-30 期到期清单 / 各厂商官方活动页逐条核对 · 2026-12-30 核实，12-31 23:59 截止</span>
+      <p>今天到期的名单里，个人最值得花十分钟处理的是这几项：七牛云 Conatus Free（实名后每日 1 亿 Token，输入输出与缓存命中都算，额度每日 0 点重置不结转，用完直接拒呼而不是转付费）；腾讯云 TokenHub 新人包（每个语言及多模态理解模型各 100 万 Token、有效期 1 年，但注意"领包冻结余额"的规则——混元语言模型冻结 30 美元、其他语言模型冻结 10 美元，每领一个模型冻结一次）；超算互联网新用户 1 亿 Tokens 与 Token Plan 年终特惠；讯飞星火 Spark-X2.6 的 10 亿 Token 免费额度与 6 折；阿里云百炼 Token Plan 新客首购 5 折（Lite 19.5 元/月、Essential 39.5 元/月）；火山方舟 DeepSeek-V4.1-Flash 节省计划 5 折与新客秒杀包；硅基流动推荐官 16 元通用代金券。另有几项属于"顺手一领"：GitHub Copilot Fusion 模型费 7 折、Copilot 自动代码审查 Adaptive 档 7 折、OpenAI ChatGPT Business 团队 Fast 模式免费、TRAE 企业版内置模型套餐内用量半价。判断标准很简单：一次性赠额只适合集中试一轮，别拿它撑常年跑的服务。</p>
+      <span class="tag">七牛每日 1 亿 Token</span><span class="tag">TokenHub 冻结规则</span><span class="tag">24 条今日到期</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.aiwyp.com/news/llm-promo-daily-2026-12-29/" target="_blank">腾讯云 TokenHub 联网搜索并档降价：标准版 12 元 → 4 元/千次，2027-01-05 12:00 生效</a></h3>
+      <span class="src">来源：腾讯云官方公告（12-24）/ AI 工具猫促销日报收录（12-29）· 生效时间 2027-01-05 12:00（北京时间）</span>
+      <p>腾讯云 12-24 发公告：TokenHub 把联网搜索轻量版（lite）合并升级进标准版（standard），2027-01-05 12:00 起统一按标准版计费，标准版价格从 12 元/千次下调到 4 元/千次；原来用 search_source: lite 指定轻量版的调用保持兼容，但会按标准版计费。对照原来是 lite 7 元/千次、standard 12 元/千次——对多数人这是纯降价（原先用标准版的人单价降到三分之一），但对"只用 lite 图便宜"的调用方是涨价（7 → 4 元其实也是降，重点是不能再用 lite 的旧口径做预算）。实操建议：搜索是按次计费、不是按 token，所以账单里的搜索次数比 token 更容易失控；先在工作流里加一条按天统计的计数器，再看要不要缓存重复查询。</p>
+      <span class="tag">12→4 元/千次</span><span class="tag">lite 并入 standard</span><span class="tag">2027-01-05 生效</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://help.aliyun.com/zh/model-studio/kimi-api-by-moonshot-ai" target="_blank">Kimi K2.6 系列集中下线：百炼 1-1、腾讯云 1-7 自动切新模型，迁移顺手就把单价打下来</a></h3>
+      <span class="src">来源：阿里云百炼模型文档（12-30 更新）/ 腾讯云下线公告（12-03，2027-01-07 生效）/ Novita AI 弃用公告（12-31 10:00 UTC）/ Kimi 开放平台模型列表 · 2026-12-31</span>
+      <p>年底这波下线覆盖多个渠道，各自时间不同、别记混：阿里云百炼的月之暗面直供 kimi/kimi-k2.6、kimi-k2.7-code、kimi-k2.7-code-highspeed、kimi-k2.8-preview 将于 2027-01-01 下线，届时调用直接失败、不会自动兜底；腾讯云 TokenHub / ADP / CloudBase 的 kimi-k2.6、kimi-k2.7-code、kimi-k2.7-code-highspeed 是 2027-01-07 00:00 下线，并且会给符合条件的后付费与 Token Plan 用户自动切到 kimi-k2.8-preview 或 kimi-k3.1-pro（不满足条件的会报错）；第三方平台 Novita 更早，12-31 10:00 UTC 就把整个 K2 系列退休并指向 kimi-k3.1-pro。省钱视角：K2.6 在百炼是 6.5 元输入 / 27 元输出 / 缓存命中 1.1 元，而 K3.2 Flash 是 2 元 / 8 元 / 缓存 0.04 元——同一批"文档处理、信息抽取、长文摘要"任务切过去，输入便宜 3 倍多、输出便宜 3 倍多、缓存便宜 27 倍，只有确实需要旗舰推理的活才留在 K3.1 Pro。迁移前做两件事：把模型 ID 写成配置项而不是硬编码，并在切换后对比同一批测试样本的输出，别只看价格。</p>
+      <span class="tag">1-1 / 1-7 双时间点</span><span class="tag">自动切换目标</span><span class="tag">K3.2 Flash 便宜 3 倍</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.aiwyp.com/news/llm-promo-daily-2026-12-29/" target="_blank">两笔可以直接薅的额度：千问邀请最高 10 亿 Token（至 1-18）、Devin 送 $200 云额度（至 1-3）</a></h3>
+      <span class="src">来源：AI 工具猫促销日报收录（12-29）/ 千问 App「千问Go！年终加油季」官方页 / Cognition Devin 官方文档 Free with ChatGPT · 2026-12-28 至 2027-01-18</span>
+      <p>千问 12-28 上线"千问Go！年终加油季"：每成功邀请 1 位新用户注册，得 1 张 1 亿 Token 加量卡（以 3000 积分形式发放），最多邀请 10 人、累计最高 10 亿 Token；首次安装并登录千问 App 或电脑版都算新用户，受邀好友同样得 1 亿 Token 免费积分；加量卡有效期到 2027-01-18，账户积分达限额时自动加量，使用时不受 5 小时/7 天限额约束。这条的隐含成本是"邀请要真注册"，别把它当成随便领。另一边 Cognition 给 Devin 做「Free with ChatGPT」：符合条件（含新老用户）的个人免费账号，无需绑卡，到 app.devin.ai/chatgpt 连接已开启共享的付费 ChatGPT 计划（Go/Plus/Pro，或管理员允许共享的 Business）与 GitHub，一次性拿 $200 Devin Cloud 额度与 Devin Bots 权限，GPT 模型的会话用量由 ChatGPT 计划承担，$200 只用于 Devin Cloud 机器时间等，不适用于非 GPT 模型、Devin Review 和本地 Desktop/CLI；额度领取后 30 天内有效或至用完，领取截止 2027-01-03，名额有限。</p>
+      <span class="tag">千问 10 亿 Token</span><span class="tag">$200 Devin 额度</span><span class="tag">有效期 30 天</span>
+    </div>
+  </section>
+
+  <!-- 三、GitHub 热门 -->
+  <section class="block">
+    <h2><span class="badge repo">GitHub 热门</span> 今天在涨星的 AI 开源项目</h2>
+
+    <div class="item">
+      <h3><a href="https://meetnewai.com/github-ai/today?t=20261230" target="_blank">pbakaus/impeccable 首次上榜、日 +561：给编码 agent 一套"设计词汇表"，提前拦住 AI 味</a></h3>
+      <span class="src">来源：MeetNewAI / 猫目日榜（12-30 读数）/ GitHub pbakaus/impeccable（Rust，总 13.3 万、fork 8,149，HN 103 分）· 2026-12-30</span>
+      <p>这是今天新进榜的面孔：一个 Rust 实现的小工具，做的事却很少见——它不生成界面，而是给编码 agent 一套"设计词汇"，让你用 polish、bolder 这类词引导风格，用 critique、audit 这类词让它自己挑毛病，目标是在交付前拦住"AI 味"（千篇一律的渐变、居中对齐、无意义的圆角卡片）。为什么这类项目值得关注：模型能力再强，审美判断仍是最容易露馅的一环，而"批评"比"生成"更容易标准化——把评审拆成可执行命令，等于给 agent 加了一道可复用的质量闸门。判断它是否有用的办法很朴素：拿你手上那份"看着还行但就是不对劲"的页面，跑一遍 critique，看它能否指出你自己说不清的那几点；如果只能输出泛泛而谈的形容词，就还只是提示词包装。</p>
+      <span class="tag">首次上榜</span><span class="tag">日 +561</span><span class="tag">设计评审命令</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://upstar.dev/trending?p=day&sort=gained&x=1" target="_blank">Ray-lea/Argus 日 +1,685、周 +10,830：用 Rust + GPUI 重写 Windows 任务管理器</a></h3>
+      <span class="src">来源：Upstar 24 小时榜与 7 日榜（12-31 读数）/ GitHub Ray-lea/Argus（Rust）· 2026-12-31</span>
+      <p>从 117 星起步、一周涨到 45,255 星的典型"重构系统级小工具"项目：一个现代 Windows 任务管理器，Rust 写、界面用 GPUI Kit。它不是 AI 项目，但落在这个板块是因为需求同源——《观星台》与《maomu》两边都在说，这批霸榜项目（smooth、WinRust、Argus）的共同点是"用 Rust 把 Windows 自带组件重做一遍"，用户受不了的是原生任务管理器的启动慢与卡顿。对 AI agent 场景的间接价值在于：这类项目通常会把进程、句柄、磁盘、启动项做成结构化接口，agent 想"看电脑上到底在跑什么"时，比截屏 OCR 可靠得多。判断它能不能长期活着，看两点：是否真的做了权限模型（任务管理器天然要管理员权限，这是最容易出安全事故的地方），以及 GPUI 在 Windows 上的输入法与高 DPI 支持是否补齐。</p>
+      <span class="tag">日 +1,685</span><span class="tag">Rust + GPUI</span><span class="tag">周 +10,830</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://upstar.dev/trending?p=day&sort=gained&x=1" target="_blank">cursor/plugins 日 +2,382、周 +5,113：编辑器插件开始有"规范"，agent 生态在收口</a></h3>
+      <span class="src">来源：Upstar 24 小时榜（12-31 读数，标注 Mixed signals）/ GitHub cursor/plugins（TypeScript，总 32.5k）· 2026-12-31</span>
+      <p>Cursor 官方放出的插件规范与官方插件集合，单日 +2,382 星，是今天涨星第四。这件事的分量不在代码量，而在"规范"两个字：过去一年 agent 工具各家自定义扩展格式（MCP、skill、plugin、rule 各说各话），一旦主流编辑器给出官方插件规范，第三方工具就得按它的形状打包，否则用户装不上。对开发者的直接含义是：把你现有内部工具封装成符合这套规范的形式，比维护一套自研集成更省事，也更容易被团队里非 AI 工程师用起来。需要注意的负面信号是榜单给它标了 Mixed signals——单日涨得快但后续是否留存要看真实使用，参考价值在于"规范会不会被抄成事实标准"，而不在于它现在有多少星。</p>
+      <span class="tag">日 +2,382</span><span class="tag">官方插件规范</span><span class="tag">生态收口</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://upstar.dev/trending?p=day&sort=gained&x=1" target="_blank">mattpocock/skills 日 +1,565 与 morluto/rea 日 +1,559：一份"能直接抄的技能集"，和一个逆向工程平台</a></h3>
+      <span class="src">来源：Upstar 24 小时榜（12-31 读数）/ GitHub mattpocock/skills（Shell，36.2 万星）、morluto/rea（TypeScript，51.7 万星）· 2026-12-31</span>
+      <p>两个同量级但方向完全相反的项目。mattpocock/skills 是知名 TypeScript 教育者 Matt Pocock 把自己 .agents 目录里天天在用的技能直接开源，定位很明确——"写真应用，不是 vibecoding"，一周 +6,295、日 +1,565、总 36.2 万星。它的价值不是新能力，而是"一套被真实项目磨过的约束集"：当你发现 agent 总是把代码写成一坨、总是不跑测试就交付，先照抄他的技能再改，比从零想提示词快得多。morluto/rea（Reverse engineer anything, Reimagine everything）走的是另一条路：把 App 行为到原生二进制的逆向做成平台化工具，日 +1,559、周 +8,598、总 51.7 万星。这类项目的风险要说清楚：逆向在多数司法辖区受许可协议与法律约束，只在自有软件、授权测试与安全研究的边界内使用；把它当"扒别人 App"的工具用，代价是法律风险而不是技术难度。</p>
+      <span class="tag">日 +1,565 / +1,559</span><span class="tag">工程技能集</span><span class="tag">逆向需授权</span>
+    </div>
+  </section>
+
+  <p style="font-size:12px;color:#6b7280;margin-top:26px;">说明：内容基于公开网络资讯整理，仅作信息汇总，不构成任何使用建议；价格、额度、许可证与硬件门槛以各厂商官方实时页面为准。</p>
+</main>
+
+<footer class="container">
+  <p>由豆包定时任务自动生成 · 内容基于公开网络资讯整理，仅供学习参考</p>
+</footer>
+</body>
+</html>
