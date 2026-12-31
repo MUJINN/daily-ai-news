@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027-01-01 · AI 每日前沿</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container">
+    <h1><a href="../index.html" style="color:#fff;text-decoration:none;">AI 每日前沿</a></h1>
+    <p class="sub">每日一篇：新模型发布 · 模型省钱指南 · GitHub / AI 热门项目</p>
+  </div>
+</header>
+
+<main class="container article">
+  <a href="../index.html" style="font-size:13px;color:#2563eb;text-decoration:none;">← 返回首页</a>
+  <h1>2027-01-01 · 每日 AI 前沿</h1>
+  <p class="meta">生成时间：2027-01-01 · 资讯整理自公开网络</p>
+
+  <!-- 一、新模型 -->
+  <section class="block">
+    <h2><span class="badge model">新模型</span> 最近有哪些新模型（大小都算）</h2>
+
+    <div class="item">
+      <h3><a href="https://river.ai/river-1-base" target="_blank">River AI 开源 2.66T 参数 River-1-Base：4 人 60 天、2304 张 GB300、约 750 万美元</a></h3>
+      <span class="src">来源：River AI 官方博客（12-31）/ OfficeChai（01-01）/ Traictory（01-01）· 2026-12-31 发布</span>
+      <p>前 xAI 联合创始人 Igor Babuschkin 创办的 River AI 在 12-31 放出 River-1-Base 的完整开放权重，01-01 全球媒体密集跟进。结构上是稀疏 MoE：总参数 2.66T、每 token 只激活 52.8B，稀疏比约 50:1（公司称是公开自回归基础模型里最高的一档），原生 1M token 上下文，62 层全部是稀疏 MoE、每层 1536 个专家取 top-16 加 2 个共享专家，注意力用滑窗与全局 3:1 混合，另有两张共约 235B 参数的 Engram 条件记忆表，并且完全不用辅助负载均衡损失、靠负载统计直接调专家偏置。训练数据 15.42T token，课程从 16K 上下文一路推到 262K、最后用 178B token 在 1M 长度上冷却。最值得记的是效率数字：2304 张 NVIDIA GB300、约 138 万 GPU 小时、约 4.88×10²⁴ FLOPs，按 $5.45/GPU 小时折合约 750 万美元，自建 Rust + CUDA 训练栈（Cork 引擎与 RuCCL 集合通信库）做到 57.3% 持续 MFU、24 小时滚动 goodput 97.7%。官方自评里 SWE-bench Verified（functional）57.14%、Aider Polyglot 50.22%、MATH 82.18% 对 DeepSeek-V4 Pro Base（33T token 训练）的 42.86%、48.44%、71.24%；短板也写得很直白：SimpleQA 与 TriviaQA 落后、前 20 层仍有 25.5% 的 SwiGLU 单元休眠、纯 base 模型没有指令微调与 RL、所有分数均为自评且发布当日没有第三方独立榜单。</p>
+      <span class="tag">2.66T / 激活 52.8B</span><span class="tag">开放权重</span><span class="tag">自评未第三方验证</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://localmodelwatch.tsuchitsuchi.com/en/2027/01/01/river-1-base-released/" target="_blank">River-1-Base 的另一面：BF16 权重 5.32TB、本地跑约需 5949GB 显存，许可要求衍生模型带 "River"</a></h3>
+      <span class="src">来源：Local Model Watch（01-01）/ Traictory（01-01）/ Hugging Face riverai-org/River-1-Base · 2027-01-01</span>
+      <p>"开源"不等于"能自己跑"。权重以 254 个 safetensors 分片发布，BF16 合计 5.32TB，FP8 约 2.66TB；第三方按参数规模估算的本地推理需求约 5949GB 显存（已含 20% 运行时开销），单机基本不可能，需要多卡甚至 CPU offload。官方还提示两张 Engram 表应显式放到主机 DRAM 以省 HBM、评测期默认启用的 NVFP4/MXFP8 选择性低精度 GEMM 可用 <code>model.set_eval_numerics(False)</code> 切回 BF16、连续生成还要额外维护 4-tap 因果短卷积的输入状态与 Engram 哈希所需的 token ID。截至 01-01，llama.cpp、vLLM、MLX 的架构注册表里都还查不到这个模型名（"未注册"只代表今天还没登记，不等于跑不起来）。许可也不是 Apache-2.0 或 MIT，而是自定义的 River-1 Open Model License：允许商用、微调、RL、蒸馏与再分发，但要求任何衍生的下游模型名字里必须带 "River"——这条被 Hacker News 上的评论者归进了"其实没那么开放"的那一类。它的商业逻辑也清楚：主产品是 River API，卖 SFT、异步 RL 与蒸馏服务，自家强 base 模型是获客的抓手。</p>
+      <span class="tag">5.32TB BF16</span><span class="tag">≈5949GB 显存</span><span class="tag">须带 River 命名</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://help.aliyun.com/zh/model-studio/qwen-image-3-5" target="_blank">阿里 Qwen-Image-3.5：百轮连续编辑保持像素级一致，1K 出图 0.08 元/张</a></h3>
+      <span class="src">来源：阿里云百炼模型文档（12-30 更新）/ MarkTechPost（12-30）/ 新浪财经·智通财经（12-30）· 2026-12-30 发布</span>
+      <p>12-30 发布的 Qwen-Image-3.5 把文生图、图生图和多轮编辑压进同一个托管模型，重点不是单张好看，而是"改一百次别把别的部分改坏"：官方演示里一封家书逐字加到 158 轮、《蒙娜丽莎》换装到 500 轮，未指定修改的区域仍保持像素级一致，API 里对应 <code>consistent_edit</code> 开关（默认关闭，且与强制 RGBA 输出互斥）。单次最多 10 张参考图（上一代 3 张），可同时给人物、产品、背景、风格；原生输出带 Alpha 通道的四通道 RGBA，直接得到透明底商品图、Logo、图标，省掉抠图；能原生渲染数十种语言文字、单图混排最多 10 种。价格是它最狠的地方：百炼华北2（北京）1K 输入 0.05 元/张、输出 0.08 元/张，2K 输出 0.16 元/张；国际站 $0.008 输入、$0.012 出 1K、$0.024 出 2K。榜单上 Arena 单图编辑 1481 分（国产第一、与另一模型并列全球第三，落后榜首 36 分，置信区间 ±12），多图编辑 1476 排第四，文生图 1338 只有第 8/91——**编辑强、纯生成弱**，做商品图改造划算，做原创生图别指望它。算账也要算清：编辑时每轮都要把上一张图当输入再计费一次，100 轮 1K 链式编辑约 $2.00，不是 $1.20；10 张参考图融 1 张 2K 约 $0.104，其中 $0.080 是输入。</p>
+      <span class="tag">100+ 轮一致性</span><span class="tag">RGBA 透明底</span><span class="tag">1K 出图 0.08 元</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="http://m.toutiao.com/group/7725339919203320358/" target="_blank">阿里 Qwen-Audio-4 三连发：Live 全双工 FDB 六项夺五、ASR 扩到 153 语种、TTS 登顶 AA 双榜</a></h3>
+      <span class="src">来源：千问 AI 平台（12-31）/ IT之家（12-30）/ 阿里云百炼语音识别文档（12-31）· 2026-12-30 发布</span>
+      <p>Qwen-Audio-4 一次放出三款专项模型，路线分得很清楚。<strong>Live</strong> 是原生全双工实时语音：能结合上下文、语气和停顿自己判断何时倾听、接话或主动介入，在 FDB 全双工评测里超过 GPT-Live-1.2 与 SeedDuplex，六项指标拿下五项第一（公开数据里接话率 100%），并靠前后台任务协同做到"边聊边办"——说话时可以随时补充、修改、取消正在执行的任务，这是语音编程与座舱场景真正缺的那一环；计价 0.18 元/分钟起。<strong>ASR</strong> 把语种扩到 153 种（含粤语、上海话、闽南话、四川话等几十种方言），16 个重点语种平均错误率比上代降 42.2%，原生支持多人会谈实时分角色转写，还引入"视觉上下文"——能结合共享屏幕里的 PPT、文档识别靠语音判断不出的术语、缩写与产品型号，并直接把口语润色成书面稿（已在千问办公、钉钉规模化上线）。<strong>TTS</strong> 支持 138 种语言、24 种方言并新增 7 种中英文口音，DRAMA-Eval 中文 CER 2.16%、英文 WER 3.69% 均为参评最低，Artificial Analysis 上拿下语音合成与声音复刻双榜全球第一；音色与韵律解耦，可单独控制"是谁在说"和"怎么说"，并能精确控时长、情绪与重音。一个容易被忽略的细节：部分后训练是在阿里自研平头哥真武 810 芯片上完成的，语言模型与声学模型联合训练单卡每小时处理 465 万 token 与 60 小时语音。</p>
+      <span class="tag">全双工 Live</span><span class="tag">153 语种 ASR</span><span class="tag">真武 810 训练</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://localmodelwatch.tsuchitsuchi.com/2027/01/01/dreamlite2/" target="_blank">字节 DreamLite2：0.39B 的端侧 DiT，一个模型同时管生成和编辑，Mobile 版 4 步出图</a></h3>
+      <span class="src">来源：Local Model Watch（01-01）/ Hugging Face ByteDance/DreamLite2 / arXiv:2612.12225 · 2026-12-30 发布</span>
+      <p>DreamLite2 是给手机等端侧设备准备的轻量图像模型，只有 0.39B 参数，采用 Linear Attention 与 Full Attention 混合的 Hybrid DiT 骨干——线性的部分省算力、全注意力的部分保画质，这是小模型能同时兼顾速度和一致性的常见解法。能力上是"一个模型两件事"：文生图，加上按指令对单图、多图做编辑，不用再分别接两个模型。发布两个变体：标准的 DreamLite2 Base 走常规 CFG 采样，DreamLite2 Mobile 是蒸馏版，去掉 CFG、只需 4 步推理，适合真机上跑实时预览。权重以 safetensors 与 Diffusers 格式放在 Hugging Face，非 gated、无需申请，但许可为 CC-BY-NC-4.0，**商用要先谈授权**；依赖 transformers ≥ 5.16.1（底座是 Qwen3_5ForConditionalGeneration 结构），调用分别用 <code>DreamLite2Pipeline</code> 与 <code>DreamLite2MobilePipeline</code>。真正值得关注的不是它的分数，而是"端侧可跑 + 生成编辑一体 + 4 步"这套组合：把商品图换背景、修局部这类轻量任务从云端挪回手机，省的是调用费与延迟。</p>
+      <span class="tag">0.39B</span><span class="tag">端侧 / 4 步蒸馏</span><span class="tag">CC-BY-NC 非商用</span>
+    </div>
+  </section>
+
+  <!-- 二、省钱 -->
+  <section class="block">
+    <h2><span class="badge save">省钱</span> 模型怎么用更便宜</h2>
+
+    <div class="item">
+      <h3><a href="https://dev.to/helmhubtools/gemini-38-flash-api-prices-double-on-january-1-2027-what-it-costs-and-what-else-changes-in-27ll" target="_blank">今天起 Gemini 3.8 / 3.6 Flash 付费档全线翻倍：输入 $0.75→$1.50、输出 $3.75→$7.50</a></h3>
+      <span class="src">来源：DEV Community（12-28 核价）/ AIpresso（12-29）/ 什么值得买（12-31 六家官网核价）· 2027-01-01 生效</span>
+      <p>这不是"全线涨价"，只有 Google 的 3.8 Flash 与 3.6 Flash 的 Standard 付费按量档翻了倍：输入 $0.75→$1.50、输出 $3.75→$7.50（思考 token 按输出价计）、缓存命中 $0.075→$0.15、显式缓存存储 $0.50→$1.00 每百万 token 每小时，Batch 与 Flex 同日同步翻倍到 $0.75/$3.75。官方定价页写明现价执行到 2026-12-31，页面上没标切换时区，别按北京时间零点卡死。按同一组用量（月输入 1000 万 token、其中 60% 命中缓存、输出 100 万）算，月账从 $7.20 变 $14.40，正好翻倍；走 Batch 是 $3.60→$7.20。三条可执行的替代路径：①同样 $1.50/$7.50 的 Helium 与 Hydrogen 价格没动，而 Helium 更新，涨价后 3.8 Flash 已不再比它便宜，该换就换；②只要文本、要极致便宜，3.5 Flash-Lite $0.30/$2.50 仍在免费档内，Gemini 3.1 Flash-Lite $0.25/$1.50（Google 可能从 2027-05-07 起退役）；③离线批处理一律走 Batch/Flex 吃五折，并且别把前缀塞进显式缓存——存储费也涨了一倍，命中省下的钱可能被存储费吃掉。另外两个容易踩的坑：3.8 Flash 的输出单价是输入的 5 倍，思考档一放开账单就往上冲，且不支持 minimal 档（传了直接报错）；免费档页面上仍标 Free、输入输出与缓存都不收费，但免费档数据会被用于改进产品，客户数据别往里放。</p>
+      <span class="tag">付费档翻倍</span><span class="tag">免费档不变</span><span class="tag">换 Helium / 走 Batch</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://qcode.cc/ai-model-releases-december-2026" target="_blank">2027 年 1 月要进预算的五道日期：01-06 TTS 关停、01-08 Duet 额度结束、01-12 缓存写入加价、01-14 gpt-4o 退场</a></h3>
+      <span class="src">来源：QCode.cc 模型发布日历 / AI Token Cost 价格变动表（12-27）/ DEV Community 变更清单 · 2027-01-01 整理</span>
+      <p>跨年这几天真正会让账单变动的事，按日期排一遍更实用。<strong>01-06</strong>：<code>tts-1</code>、<code>tts-1-hd</code>、<code>gpt-4o-mini-tts</code> 三个语音模型关停，官方建议的替代是 <code>gpt-realtime-2.1-mini</code>，还在跑配音脚本的现在就得改模型 ID。<strong>01-08 23:59 PT</strong>：Claude Duet 的促销额度结束（促销期每周 $500），之后按套餐正常额度走。<strong>01-12</strong>：所有 Gemini 4 系模型的缓存写入按所在服务档位基础输入价的 1.25 倍计费，95% 的读取折扣附带默认最短 5 分钟 TTL，且可以提前选择不写入缓存——前缀复用率不高的场景，宁可不缓存。<strong>01-14</strong>：<code>gpt-4o</code>、<code>gpt-4o-mini</code>、<code>gpt-4.1</code>、<code>gpt-4.1-mini</code> 全部关停，替代为 <code>gpt-6-luna</code>；如果之前做过基于 gpt-4o / 4.1 的自助微调，模型 ID 也随之失效（OpenAI 已于 12-15 提前关闭新的自助微调入口，控制台里的 Fine-tuning 标签页已移除），checkpoint 指标要尽早导出。还有一条已经发生的：GitHub Copilot Fusion 对模型成本的 30% 折扣在 12-31 结束，**1 月是第一个按全价出账的月份**——它按逐轮路由选模型，之前容易忽略单价，现在会真实反映在账单上。</p>
+      <span class="tag">01-06 / 01-08</span><span class="tag">01-12 缓存加价</span><span class="tag">01-14 gpt-4o 退场</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://help.aliyun.com/zh/model-studio/token-plan-personal-overview" target="_blank">阿里云百炼 Token Plan 个人版新用户半价今晚 00:00 到期：Lite 19.5 元、Essential 39.5 元</a></h3>
+      <span class="src">来源：阿里云帮助中心 · Token Plan 个人版订阅与权益（12-30 更新）· 限时价截至 2027-01-01 00:00（UTC+8）</span>
+      <p>这条是今天最后一刻的确定性窗：Token Plan 个人版四档里，Lite 39 元/月的新用户限时价 19.5 元、Essential 79 元/月限时 39.5 元，**有效期至 2027-01-01 00:00:00（UTC+8）**，且要求同一用户下全部账号都没买过 Token Plan 个人版。四档额度分别是 2 万 / 4.5 万 / 8 万 / 20 万 Credits，并发 Agent 1–2 / 2–3 / 3–4 / 6–8 个；Standard 139 元、Pro 312 元没有限时价。额度不够可以买用量包：100 元/个/月、每个 2 万 Credits，需要先有有效套餐、最多同时持有 5 个、不占套餐月额度但一个月到期作废且不退款。另外两条常被忽略的折扣叠加规则：每晚 22:00–次日 08:00 调 <code>qwen3.8-max</code>、<code>qwen3.8-flash</code> 打 4 折；空闲时段（UTC+8 工作日 9:00–12:00、14:00–18:00 之外，周末与法定节假日全天）调 <code>deepseek-v4-pro-0813</code>、<code>deepseek-v4-flash-0731</code>、<code>deepseek-v4.1-flash</code> 系打 5 折——**元旦当天按节假日算，全天都在 5 折区间**。一个提醒：<code>qwen4-max-preview</code> 已下线，原模型 ID 会自动路由到 <code>qwen4-max</code>，预览期折扣不再适用，费用可能高于之前，配置里的 ID 该改了。</p>
+      <span class="tag">今晚 00:00 截止</span><span class="tag">夜间 4 折 / 空闲 5 折</span><span class="tag">元旦全天算空闲时段</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.qiniu.com/ai/free-models/conatus-2026" target="_blank">七牛 Conatus 免费额度怎么用：认证 1 亿 token/日，单笔充 100 元升到 10 亿，用尽直接拒单不扣余额</a></h3>
+      <span class="src">来源：七牛云 Conatus 免费模型活动页 · 活动至 2027-01-31 23:59（北京时间）</span>
+      <p>这是一个"只给免费额度、不给付费续用"的聚合模型活动，规则比多数免费额度干净：未实名认证 0 额度，已认证每日 1 亿 token，任意一笔 >100 元且已到账的充值（多笔不累计）把每日上限提到 10 亿 token；每日 00:00 重置、当日未用不结转；额度按输入 + 输出 token 计量，**命中缓存的输入 token 也计入**。最该记住的是用尽后的行为：请求直接被拒，不调用上游、不扣账户余额/资源包/订阅额度/积分，也不会偷偷切到别的收费模型——这一点对"跑批量任务时可以放心设大并发"很关键，不会一夜之间变成账单。模型 ID 固定为 <code>qiniu/conatus-free</code>，BaseURL <code>https://api.qnaigc.com/v1</code>，兼容 Completions 与 Messages 两种协议，活动期间对外只暴露 Conatus 这一个模型标识。活动 2027-01-31 23:59 结束，结束即停调、不转付费、不迁移。适用场景：日常对话、内容生成、代码辅助和 Agent 工具调用；不适合需要固定模型指纹或可复现评测的任务，因为你拿不到底层是哪个模型。</p>
+      <span class="tag">1 亿 / 10 亿 token 日额度</span><span class="tag">用尽不扣费</span><span class="tag">至 2027-01-31</span>
+    </div>
+  </section>
+
+  <!-- 三、GitHub 热门 -->
+  <section class="block">
+    <h2><span class="badge repo">GitHub 热门</span> GitHub 上与 AI 相关的热门项目</h2>
+
+    <div class="item">
+      <h3><a href="https://chottop.com/top/github-typescript?date=2026-12-31" target="_blank">KeygraphHQ/shannon 新上榜即登顶 TypeScript 日榜：AI 渗透测试从"读源码"走到"真跑利用"</a></h3>
+      <span class="src">来源：ChotTop TypeScript 日榜（01-01 00:07 更新）/ HotRepo 日榜（12-31）· 数据截至 2026-12-31</span>
+      <p>今天的 TypeScript 日榜被一个新面孔换掉了榜首：KeygraphHQ/shannon 以 +178 当日新增星标直接排到第一，把连霸的 cursor/plugins 挤到第 5（但它仍有 +2,121）。shannon 的定位是"给 Web 应用和 API 做 AI 渗透测试"——不只是扫规则、报可疑点，而是先分析源码定位攻击路径，再在运行环境中执行真实利用来证明漏洞确实存在，产出的是可复现的证据而不是一串待人工判断的告警。这个方向今年在 GitHub 上集体升温：同一批榜单里还有 BitterSecurity/Decepticon（红队攻击链 Agent，Kali 沙箱内从侦察到 C2）、BaaRai/ARTEX（自托管、模型无关、证据驱动）、KeygraphHQ 这类"证明型"扫描器。给工程团队的现实建议：这类工具的边界必须提前划清——只在自有资产、书面授权范围内跑，扫描流量和生产环境的隔离要事先设计，否则最省事的用法会变成最贵的用法。</p>
+      <span class="tag">日榜第一 +178</span><span class="tag">AI 渗透测试</span><span class="tag">须授权范围内使用</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://hotrepo.ai/zh?ts=20261231" target="_blank">physicsdolphin/nv-uefi-unlocker 升到日榜第 3：UEFI 阶段解锁 RTX 20/30/40 与 GTX 16 被限的 Tensor 算力</a></h3>
+      <span class="src">来源：HotRepo GitHub 日榜与项目解读（12-31）/ 项目语言 Rust · 创建约 2 个月</span>
+      <p>这是今天榜单上最"省钱"的一条，虽然不是模型：nv-uefi-unlocker 在 UEFI 阶段通过一个可启动 U 盘，解锁 GeForce GTX 16 与 RTX 20/30/40 系列被限制的 Tensor 算力，**不需要刷写 VBIOS**——这解决了过去想恢复算力就必须动固件、一旦失败变砖的高风险问题。对本地跑模型的人来说，它直接影响"用消费级卡还是租卡"的账：被限速的卡在 INT8/FP16 推理上打对折，解锁后排同样的 token 需要的卡时更少。但要清楚三件事：①这类操作属于修改厂商产品行为，风险与保修政策要自己评估，别在生产机或唯一一台工作机上试；②算力恢复不等于显存变大，跑不动的模型依然跑不动（对照今天的 River-1-Base 约 5949GB 需求就明白了）；③工具本身只解决硬件层面，驱动、CUDA 版本、推理引擎的算子支持仍要自己配。榜单第 3 名的位置说明需求真实存在——显卡价格高企时，把已有硬件榨干比买新卡划算。</p>
+      <span class="tag">日榜第 3</span><span class="tag">解锁 Tensor 算力</span><span class="tag">不刷 VBIOS</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://chottop.com/top/github-python?date=2026-12-30" target="_blank">0x0funky/agent-sprite-forge 连续第 4 天 Python 日榜第一：把一张静帧变成能玩的 2D 精灵集</a></h3>
+      <span class="src">来源：ChotTop Python 日榜（01-01 00:07 更新，数据截至 12-30）/ HotRepo 项目解读（12-31）· 当日 +1,251</span>
+      <p>agent-sprite-forge 已经连坐四天 Python 日榜第一，当日 +1,251。它做的事很具体：把一张审核通过的 AI 静帧，经由编码智能体加工成带质检、循环动画与打包的 2D 游戏精灵集与地图——也就是把"美术出图"和"引擎要用的图集规格"之间那段纯手工活自动化。这类项目去年年底扎堆上榜（同期的 taste-skill、archify、wet-pixels 都是"给 agent 补一门手艺"），共同点是：不追求通用能力，而是把某个具体工种的交付物固化成可重复执行的技能包。判断它是否值得装，看两点就够了：产出能不能直接进引擎（图集尺寸、锚点、循环帧数是否合规），以及质检环节是否真的拦截了废帧——只有"生成"没有"验收"的技能包，用起来比自己画还慢。</p>
+      <span class="tag">Python 日榜四连冠</span><span class="tag">+1,251</span><span class="tag">游戏美术管线</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://chottop.com/top/github-typescript?date=2026-12-31" target="_blank">firecrawl/firecrawl 当日 +1,192 稳居 TypeScript 第二：把网页变成 agent 能吃的 Markdown</a></h3>
+      <span class="src">来源：ChotTop TypeScript 日榜（01-01 00:07 更新）/ ChotTop Python 日榜同批项目对照 · 数据截至 2026-12-31</span>
+      <p>firecrawl 是这批榜单里最"基础设施"的一个：把网页与文档转成干净的 Markdown 或结构化 JSON 供 AI Agent 使用，三种形态可选——云端 API、本地单文件程序、自托管服务；当日 +1,192、排在 TypeScript 日榜第 2，前几天最高到过第 5 又反弹。它值钱的原因不在技术难度，而在"抓取这件事的隐性成本"：反爬、动态渲染、正文抽取、分页、去模板噪声，每一项都要单独维护，而 agent 的上下文预算是有限的——抓回来一堆导航栏和广告，等于把 token 直接烧掉。同批榜单里 headroomlabs-ai/headroom 走的是同一逻辑的另一半：在工具输出、日志、文件、RAG 片段进模型之前先压缩，官方说法是编码 agent 省 20% token、JSON 类内容省 60%–95% 且答案不变。把这两类工具串起来用（抓干净 → 再压缩）是今年最直接的降本组合：省的不是单价，是"根本不该进上下文的那些字符"。</p>
+      <span class="tag">+1,192</span><span class="tag">网页 → Markdown</span><span class="tag">配合压缩省 token</span>
+    </div>
+  </section>
+
+  <p style="font-size:12px;color:#6b7280;margin-top:26px;">说明：内容基于公开网络资讯整理，仅作信息汇总，不构成任何使用建议；价格、额度、许可证与硬件门槛以各厂商官方实时页面为准。</p>
+</main>
+
+<footer class="container">
+  <p>由豆包定时任务自动生成 · 内容基于公开网络资讯整理，仅供学习参考</p>
+</footer>
+</body>
+</html>
