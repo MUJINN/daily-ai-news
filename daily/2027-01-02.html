@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027-01-02 · AI 每日前沿</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container">
+    <h1><a href="../index.html" style="color:#fff;text-decoration:none;">AI 每日前沿</a></h1>
+    <p class="sub">每日一篇：新模型发布 · 模型省钱指南 · GitHub / AI 热门项目</p>
+  </div>
+</header>
+
+<main class="container article">
+  <a href="../index.html" style="font-size:13px;color:#2563eb;text-decoration:none;">← 返回首页</a>
+  <h1>2027-01-02 · 每日 AI 前沿</h1>
+  <p class="meta">生成时间：2027-01-02 · 资讯整理自公开网络</p>
+
+  <!-- 一、新模型 -->
+  <section class="block">
+    <h2><span class="badge model">新模型</span> 最近有哪些新模型（大小都算）</h2>
+
+    <div class="item">
+      <h3><a href="https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base" target="_blank">Arcee 开源 Neo 双子：426B 循环层 MoE 与 206B Neo-Lite，18T/65T token 训练</a></h3>
+      <span class="src">来源：Arcee AI 官方博客（01-01）/ Unite.AI（01-01）/ Hugging Face arcee-ai/Neo-Flash-Base · 2027-01-01 发布</span>
+      <p>美国实验室 Arcee AI 在新年第一天放出第二代基座的先锋两款，全部开放权重、许可为 OpenMDW 1.1（允许商用）。Neo-Flash-Base 是 426B 稀疏 MoE，亮点是"循环层"：48 层里有中间 24 层被每个 token 跑三遍并共享权重，等效深度从 48 层拉到 96 层；单遍激活 7.04B 参数，把三次循环算进去是 13.19B 权重激活/token，而不增加任何参数量。每层 576 个路由专家取 4 个加 1 个共享专家，专家稀疏比 144×（比自家 Trinity Large 的 64× 又翻一倍），靠 Aleph Alpha 的 Exact Quantile Balancing 压住负载均衡；上下文 512K，注意模式是 7 层 512 token 滑窗 + 1 层全注意力，全局层用 NoPE 与带偏置的 Scalable-Softmax。训练侧是 2016 张 NVIDIA GB300（28 个 NVL72 机架）、约 19 天、18T token，前 15T 在 64K 长度、后 3T 在 512K 做中训，最后 7.5T 才开循环；40% 的训练 token 是代码，包括 repo 打包代码 + PR + 合成讲解与问答。小一号的 Neo-Lite-Base 是 206B、每 token 激活 4.07B、训练 65T token，公司称"据我们所知是开放权重语言模型里公开报告的最大训练 token 预算"。两款都还没做指令微调，就是给你微调的裸基座。</p>
+      <span class="tag">426B / 激活 7.04B</span><span class="tag">循环层 48→96</span><span class="tag">OpenMDW 1.1 可商用</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://news.sulat.com/2027/01/02/arcee-neo/" target="_blank">Neo-Flash 实测：少于 3 圈就画不出完整图形，2 圈数学反而更好，Lite 速度是它两倍多</a></h3>
+      <span class="src">来源：Sulat News 上手评测（01-02）/ i10X 参数对照（01-01）· 2027-01-02</span>
+      <p>媒体 Sulat 用四张显卡把两款模型跑了一遍，并沿着 1 到 5 圈逐一试 Neo-Flash 的循环次数——这是理解"循环层"到底换来什么的最短路径。结论很具体：低于 3 圈时模型生成的 SVG 基本是坏文件（让它画"骑自行车的鹈鹕"），3 圈以上画得差不多但只是更慢，所以三圈是这套架构的工作点而不是随便一个超参；有意思的是在 1319 题的数学测试上，2 圈能拿到 957 分，比标准的 3 圈 877 分更高——说明循环次数是一个可按任务调的旋钮，不是越多越好。速度上 Neo-Lite 以 171.5 token/s 对 73.1 token/s 超过 Neo-Flash 两倍多，数学也更强，Neo-Flash 只在代码上略胜。两处需要打折扣的官方说法：所谓"156 倍计算节省"来自五档小模型拟合的曲线、只针对 Uncheatable Eval 的代码压缩指标，不是这次发布的实测；模型卡里的 vLLM 测试用的是 32,768 token 的服务上限，而不是宣称的 512K 上下文。想自己跑先看体积：BF16 852GB / 压缩 EP4 预打包 340GB，Neo-Lite 是 413GB / 215GB，实测都在 4 张 GB300 上完成。</p>
+      <span class="tag">3 圈是工作点</span><span class="tag">2 圈数学 957/1319</span><span class="tag">852GB / 340GB</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://aifrontierpost.com/articles/agnes-3-1-pro-flash-open-weights-dec31/" target="_blank">爱思科技 Agnes 3.1 Pro 与 Flash 开源：198B 与 64B 多模态，许可一分为二</a></h3>
+      <span class="src">来源：AI Frontier Post（12-31）/ TSN 许可与显存拆解（12-31）/ 量子位（01-01，经 Hi-AI 日报转述）· 2026-12-31 发布</span>
+      <p>新加坡 Sapiens AI 旗下 Agnes AI 在 12-31 把两款多模态 MoE 放上 Hugging Face 且不设 gate。Pro 是旗舰：语言模型约 147B、每 token 激活 8.3B（512 专家取 top-10），外挂一张 51B 参数的 n-gram 嵌入表（约 100GB，跑在主机内存而非显存里，用来在不增加每 token 计算量的前提下抬质量）与 0.45B 视觉编码器，合计约 198B，用 YaRN 把 262,144 的基窗扩到宣称的 1M 上下文，其中间层同样用了循环深度设计，还专门训练了"从文字描述生成 3D 物体并按渲染结果返工"。Flash 是另一条路线：语言模型约 42B / 激活 4.4B，加 20B n-gram 表、0.9B 多 token 预测头与 0.45B 视觉编码器，合计约 64B，上下文 1,048,576。最该注意的是许可分叉：Flash 是 Apache 2.0，Pro 却套的是 Qwen Community License 1.0——如果使用方或其关联公司做"模型即服务"或"AI 工作助手"类业务，商用前必须另找 Qwen 单独授权（纯内部使用有豁免），且月活超 1 亿或月收入超 2000 万美元的产品要在界面显著标注模型名。自报的 DeepSWE 1.1 分别是 Pro 79.6、Flash 73.45，发布至今没有第三方复核。</p>
+      <span class="tag">198B / 激活 8.3B</span><span class="tag">n-gram 表在主机内存</span><span class="tag">Apache 2.0 vs Qwen 社区许可</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/" target="_blank">蚂蚁 LLaDA3.0-Live：边听边说的全双工语音，能一边工作一边被语音改需求</a></h3>
+      <span class="src">来源：inclusionAI 官方博客与 GitHub（12-28 ~ 12-29）/ 智东西（12-29，经新浪财经转载）/ arXiv:2612.44721 · 2026-12-29 开源</span>
+      <p>蚂蚁 Inclusion AI 与 Venus 团队开源的中英双语全双工语音模型，结构是"思考者 + 说话者"：一个 7.9B 的 MoE 语言骨干（每 token 激活 1.3B）负责判断该听、该沉默、该回应还是该给一句"嗯"，另一个流式音频解码器负责出声。工程细节决定体验：流式编码器每 400 毫秒把最新音频转成 5 个嵌入，Talker 以 80 毫秒一帧出音频、首帧延迟约 10 毫秒，思考者让出话轮时服务端立刻停合成、客户端丢弃队列里的音频——所以打断是真的停，不是"说完这句再停"。评分上，AA 智能指数的 Conversational Dynamics 拿到 94.3/100（停顿 92、话轮 97、打断处理 91、识别"嗯哼"这类附和 97），Full-Duplex-Bench v1.5 上打断后平均 600 毫秒停止、打断结束 990 毫秒后接话，v3 任务委派 Pass@1 最高 53.0%，是官方对比的开源系统里最高。加速用的是自投机解码：同一个骨干上"块扩散起草 + 自回归校验"，平均每次前向出 2.63 个 token；Talker 还能控音高、语速、响度、情绪、方言与非语言音。演示里它当前台语音、Agent-Venus-35BA3B 做后台桌面操作，用户可以在 AI 干活途中直接喊"查周五那天的"改需求——官方也说明了这套桌面原型用的是模拟单据、部分等待时间经过剪辑。</p>
+      <span class="tag">全双工 94.3/100</span><span class="tag">7.9B 激活 1.3B</span><span class="tag">自投机 2.63 token/次</span>
+    </div>
+  </section>
+
+  <!-- 二、省钱 -->
+  <section class="block">
+    <h2><span class="badge save">省钱</span> 模型怎么用更便宜</h2>
+
+    <div class="item">
+      <h3><a href="https://www.toolai.io/zh/info/%E4%B8%89%E4%B8%AA%E5%B9%B4%E6%9C%AB-ai-%E7%A6%8F%E5%88%A9%E5%8D%B3%E5%B0%86%E5%88%B0%E6%9C%9F-claude-%E7%94%A8%E9%87%8F%E7%BF%BB%E5%80%8D-chatgpt-skydive-%E6%AF%8F%E5%91%A8%E5%85%8D%E8%B4%B9-1-%E5%B0%8F%E6%97%B6-google-vids-%E5%85%8D%E8%B4%B9%E7%94%9F%E6%88%90-25-%E4%B8%AA%E8%A7%86%E9%A2%91" target="_blank">今天到期的免费额度：ChatGPT Skydive 每周免费 1 小时今天上午 10 点（PT）结束</a></h3>
+      <span class="src">来源：ToolAI 三档福利对照（12-29）/ 120Hertz 假期额度日历（12-25）/ Engr Mejba 到期表（12-27）· 截至 2027-01-02</span>
+      <p>三张不用领、不用报名的自动福利正在按顺序失效，时间都以太平洋时间为准。第一张今天结束：ChatGPT Plus 与 Business 标准席位的每周 1 小时 Skydive（电脑操作智能体，Mac 需 macOS 26+）在 1 月 2 日上午 10 点停止，即使你还有剩余分钟也会失去访问，之后要么升 Pro（Pro 100/200/500 与 Business Premium 席位内含量走 Work 与 Codex 共享的那份额度），要么让管理员加高级席位；Plus 用户在欧洲经济区、英国、瑞士本来就不在范围内。第二张 1 月 3 日下午 4 点结束：Claude 付费版的用量按一半计算——时长一个月，覆盖 Pro、Max、Ultra、Team 与按席位计费的企业版（账号或组织需在 12-21 上午 10 点前创建），网页/桌面/移动与 Claude Code 都算，API、usage credits、Bedrock/Google Cloud/Microsoft Foundry 渠道不算，Pro 与标准席位用 Fable 仍走 credits 的那部分不在优惠里。第三张宽松得多：Google Vids 对任意个人账号与 Workspace 账号最多 25 次 AI 视频生成（平时每月 4 次，模型 Omni 2.1 Flash、配乐 Lyria 3.5），持续到 1 月 31 日。要跑的批量活按这三条时间线排，别在 1 月 4 日才发现额度已经按全价算。</p>
+      <span class="tag">Skydive 今天 10am PT 止</span><span class="tag">Claude 2x 至 01-03</span><span class="tag">Vids 25 个至 01-31</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://wiki.agnes-ai.com/zh-Hans/docs/pricing" target="_blank">Agnes 3.1 的价格分层：Flash 三项全 0，Pro 输入 $0.15 且缓存 $0.003</a></h3>
+      <span class="src">来源：Agnes AI 官方定价文档 / Intelligence 定价与许可解读（12-31）· 2026-12-31 起</span>
+      <p>刚开源的两款模型，API 定价差了一个数量级：Agnes 3.1 Pro 每百万 token 输入 $0.15、输出 $0.60、缓存命中输入 $0.003；Agnes 3.1 Flash 是 $0.05 / $0.20 / $0.0025。关键是免费口径：官方"天使用户体验价"里，Flash 的输入、输出、缓存三项对符合条件的默认用户（default）目前都是 0，也就是真免费；但 Agent Plan 用户按刊例价折算 Credits、不参与模型级限时免费，只有 Token Plan 能调 Flash。另外两块容易被漏算的：一是 Harness API 的云沙箱按运行时长 $0.10/小时单独收费、与模型用量分开计，原先每次成功工具调用 $0.01 的费用目前是免的；二是自建的隐性成本——Flash 的 BF16 权重约需 84GB 显存（还没算 KV cache）再加约 41GB 主机内存放 n-gram 表、建议至少 130GB 存储，Pro 则是约 345GB 显存 + 约 100GB 主机内存 + 400GB 存储。所以便宜的正确用法是：量大且能容忍稍弱 → Flash 免费档；需要多模态 3D 与长上下文 → Pro 走 API 并按缓存价把系统提示词钉进前缀，别自己租卡。</p>
+      <span class="tag">Flash 三项 0 元</span><span class="tag">Pro $0.15 / $0.60</span><span class="tag">缓存 $0.003 / $0.0025</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://aitokencost.dev/ai-api-price-changes/" target="_blank">SubQ Savant 1.5 五折延到 1 月 3 日 17:00（PST）：4M 上下文、任意长度同价</a></h3>
+      <span class="src">来源：aitokencost.dev 价格变动表（12-29 核价）/ SubQ 官方模型页 · 促销截至 2027-01-03 17:00 PST</span>
+      <p>这家公司卖的是另一件事：不按上下文长度加价。SubQ Savant 1.5 的刊例价是每百万 token 输入 $0.10、缓存输入 $0.01、输出 $0.50，官方明确"任何 prompt 长度都是这个价"，上下文窗口 400 万 token，推理（思考）token 按输出价计。1.5 在 12-21 以早期访问身份发布，发布时说五折 7 天，12-27 又把促销延到 1 月 3 日下午 5 点（太平洋时间），对应体验价 $0.05 / $0.005 / $0.25。两个操作细节能省钱也能避坑：文档里 <code>subq-savant-latest</code> 这个别名仍然指向 1.4，想用 1.5 必须写带版本的 ID；文档横幅上写的截止时间还停在 12 月 27 日 23:59，与定价页的延期口径不一致，按较早的那个准备预算更稳。对一个动辄把整本手册塞进去的任务，这种"长度不加价"的计费结构比单价便宜更有意义——真正贵的是为了省单价而反复切分上下文带来的重跑。</p>
+      <span class="tag">5 折至 01-03 17:00</span><span class="tag">4M 上下文同价</span><span class="tag">需写版本 ID</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://www.unite.ai/arcee-ai-makes-two-neo-base-models-available-for-fine-tuning/" target="_blank">自己跑这两款开源模型要多少机器：852GB 起步，一张 180GB 卡或两张 80GB 卡才够小号</a></h3>
+      <span class="src">来源：Unite.AI 硬件与 vLLM 细节（01-01）/ TSN 显存拆解（12-31）/ The Open Weights 同类模型显存对照（12-31）· 2027-01-01</span>
+      <p>同一天出的四款开放权重模型，自建门槛差得很远，先把账摊开。Arcee Neo-Flash-Base：BF16 约 852GB，为四路专家并行预打包的 EP4 版本约 340GB；Neo-Lite-Base：413GB / 215GB；两款官方都是在 4 张 NVIDIA GB300 上测的，vLLM 用例只开了 32,768 token 的服务上限。Agnes 3.1：Flash 的 BF16 约需 84GB 显存 + 41GB 主机内存，官方给的可行配置是"一张 180GB 显卡或两张 80GB 显卡"，并建议先用短输入再往上加；Pro 约 345GB 显存 + 100GB 主机内存，第三方估算最小可用配置约 121GB 显存起跳，实际按 8 卡准备更现实。拿这些数字对一下租价就明白了：四张 GB300 级别的机器按时租用，一天的成本通常已超过把同样的 token 量走托管 API 的花费，所以自建只在两种情况下划算——数据不能出内网，或你要做的是微调而不是推理。还有一个成本常被忽略：这些基座都没做指令微调，你省下的 API 费要先拿去买标注数据和训练时间。</p>
+      <span class="tag">852GB / 340GB</span><span class="tag">84GB + 41GB 主机内存</span><span class="tag">自建仅在私有化时划算</span>
+    </div>
+  </section>
+
+  <!-- 三、GitHub 热门 -->
+  <section class="block">
+    <h2><span class="badge repo">GitHub 热门</span> 与 AI 相关的热门开源项目</h2>
+
+    <div class="item">
+      <h3><a href="https://github.com/opendatalab/MinerU" target="_blank">opendatalab/MinerU 冲到日榜第 4：把复杂 PDF 与扫描件转成 LLM 能吃的 Markdown</a></h3>
+      <span class="src">来源：HotRepo 日榜（01-02 07:00 更新，日榜第 4）/ Upstar 周榜（01-01，周 +5,174）· 总星约 9.1 万</span>
+      <p>MinerU 是这批榜单里最不"性感"也最实用的一个：把复杂 PDF、扫描件与 Office 文档解析成适合大模型使用的 Markdown 或结构化 JSON，周内新增 5,174 星、日榜升到第 4。它上榜的时机说明了一件事——2027 年 agent 真正卡住的地方不是模型推理，而是"资料进不来"：表格跨页、公式、双栏、批注、扫描件的轻微倾斜，每一项都能让 RAG 的召回率掉一截。它值得装的理由是评测方式很朴素：拿你自己最脏的那批 PDF 跑一遍，看公式和表格有没有被拍平成一行文字、图片说明有没有和正文错位，比看星数有意义得多。同一批里 huggingface/speech-to-speech（回榜第 14，把 VAD、ASR、LLM、TTS 串成本地低延迟语音智能体并提供 OpenAI Realtime 接口）和 unslothai/unsloth（回榜第 13，本地微调大模型与扩散模型的桌面应用）走的是同一条思路：把"最后一公里"的胶水做成能直接跑的东西。</p>
+      <span class="tag">日榜第 4</span><span class="tag">周 +5,174</span><span class="tag">PDF → Markdown</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://github.com/bytedance/deer-flow" target="_blank">bytedance/deer-flow 回到日榜第 8：用子智能体、记忆、沙箱与技能做长时任务</a></h3>
+      <span class="src">来源：HotRepo 日榜（01-02 07:00 更新，日榜第 8，当日 +376）/ GitHub 仓库页 · Python</span>
+      <p>deer-flow 是字节开源的一套"超级智能体"运行框架，核心不是某个模型，而是编排：子智能体分工、跨轮次记忆、执行沙箱、可扩展技能包，目标是撑住几十分钟到几小时的研究与编程任务。它今天回榜，和前两天 Orion、Decepticon 那批项目形成有意思的对照——2026 年底的榜单几乎被"agent 的操作系统层"占满，大家都在解同一组问题：任务怎么拆、上下文怎么省、工具输出怎么截、失败怎么重试、沙箱怎么隔离。评判这类框架别只看 demo 视频跑得通不通，看三件事就够了：子任务的产出有没有结构化的验收条件、记忆是写入可检索的存储还是塞回上下文、以及沙箱是真的隔离还是只做了路径限制。这三条里任何一条缺，长时任务跑到第 40 分钟就会开始"自我说服"。</p>
+      <span class="tag">日榜第 8</span><span class="tag">+376</span><span class="tag">长时任务编排</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://github.com/soxoj/maigret" target="_blank">soxoj/maigret 一天升 15 位到日榜第 6：按用户名横扫数千个网站的账号 OSINT 工具</a></h3>
+      <span class="src">来源：HotRepo 日榜（01-02 07:00 更新，日榜第 6，升 15 位）/ Upstar 日榜数据（01-01，24h +152）· Python，6 年前创建</span>
+      <p>maigret 不是新项目——2019 年就在，但这两天以 24 小时 +152 星、日榜升 15 位的方式回到第 6：给定一个用户名，检索它在数千个网站上的注册痕迹并生成调查档案。它突然变热的原因大概是行业性的：AI 智能体做"公开信息收集"时最缺的正是这种开箱即用的横向检索层，而榜单上成熟的老工具会被反复捞起来当组件用。用之前必须把边界写清楚：只对自有账号、经授权的品牌保护、以及安全研究场景使用；批量扫他人用户名在很多司法辖区会落到个人信息保护与骚扰条款里，平台条款也普遍禁止。技术上值得借鉴的是它的"结果可信度"处理——命中要区分确定、可能、误报，靠页面特征而不是状态码来判断账号是否存在，这个思路比工具本身更有迁移价值。</p>
+      <span class="tag">日榜第 6</span><span class="tag">24h +152</span><span class="tag">仅限授权与自有资产</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://upstar.dev/t/coding-agents?n=100" target="_blank">hindsightai/flywheel 拿下编码智能体周榜第一：以"记忆优先"重构 agent 运行时</a></h3>
+      <span class="src">来源：Upstar 编码智能体周榜（12-26 至 01-01，01-01 19:52 UTC 更新）/ 平台记录其 83 星时即被发现 · 周 +1,943 / 24h +1,351</span>
+      <p>Upstar 这份只统计编码智能体及其插件、指令文件的周榜里，flywheel 以周增 1,943 星排第一、24 小时内 +1,351，总星 1,958——最值得注意的是它被收录时只有 83 星，属于"星数翻倍前就被抓到"的早期项目。它的定位是 "memory-first agentic operating system"：不是再做一个写代码的 agent，而是把记忆当作一等公民来做运行时——什么进长期存储、什么留在工作区、什么时候召回、召回多少。这和近期整个方向的判断一致：上下文窗口在变大，但"该记什么"的问题没有因此变简单，反而更难，因为塞进去的东西越多，判断越容易被无关历史污染。同一周的另外两个值得记：AgentlyLabs/OpenFactory（周 +1,489）把 Claude Code、Codex、Grok 等终端串成一个"一个 AI 写、另一个 AI 审、人来决策"的流水线，卖点是跑在你已经付费的订阅上——这是今年最省钱的 agent 用法之一；LeoBernazzoli/co-op（周 +1,011）做的是团队级的合并冲突预判，在编码智能体把冲突写出来之前就发现它。</p>
+      <span class="tag">编码 agent 周榜第一</span><span class="tag">周 +1,943</span><span class="tag">记忆优先运行时</span>
+    </div>
+
+    <div class="item">
+      <h3><a href="https://gh-trending-cn.pages.dev/newsletter/2027-01-01/" target="_blank">01-01 日榜全景：11 个项目合计 +7,981 星，4 个单期破千，5 个新面孔</a></h3>
+      <span class="src">来源：GitHub 热榜回顾 01-01（抓取窗口 01-01 08:28 Asia/Shanghai）/ RepositoryStats 三日增量（01-02 读取）· 数据截至 2026-12-31 ~ 2027-01-01</span>
+      <p>把 01-01 的整体结构看一眼，比逐条读项目更有信息量：当天日榜 11 个项目合计新增 7,981 星，4 个项目单期破千，5 个是此前未进日榜前 15 的新面孔，语言分布是 Python 5 个、TypeScript 3 个、Shell 1 个。领跑的仍是 0x0funky/agent-sprite-forge（+1,260，四连冠）与 physicsdolphin/nv-uefi-unlocker（+1,774，当日涨幅最大），mattpocock/skills 当日 +1,489、总星已到 36 万量级，"给 agent 补一门手艺"这类 Markdown 技能包依旧是最稳的流量。三日维度上另有几个不在日榜视野里的：anomalyco/blood 三天 +9,029（C 写的"极快语言"，用来做设计工具与编译器）、stablyai/orca 三天 +5,051（用你自己的订阅跑一群 bot）、Ray-lea/Argus 三天 +3,850（Rust + GPUI 写的 Windows 任务管理器）、zhinea/tinydroid 周 +5,215（50MB 内存里跑 Android 11，不用虚拟机）。一个观察：本周增长最快的不是能力最强的项目，而是"把已有订阅、已有硬件、已有资料盘活"的项目——省钱这件事已经变成开源项目的核心卖点。</p>
+      <span class="tag">11 项合计 +7,981</span><span class="tag">4 项破千</span><span class="tag">省钱成为卖点</span>
+    </div>
+  </section>
+
+  <p style="font-size:12px;color:#6b7280;margin-top:26px;">说明：内容基于公开网络资讯整理，仅作信息汇总，不构成任何使用建议；价格、额度、许可证与硬件门槛以各厂商官方实时页面为准。</p>
+</main>
+
+<footer class="container">
+  <p>由豆包定时任务自动生成 · 内容基于公开网络资讯整理，仅供学习参考</p>
+</footer>
+</body>
+</html>
